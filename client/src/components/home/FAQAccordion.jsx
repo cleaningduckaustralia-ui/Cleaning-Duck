@@ -6,12 +6,36 @@ import { generateFAQSchema } from '../../utils/seoData';
 import { Helmet } from 'react-helmet-async';
 
 const fallbackFAQs = [
-  { _id: '1', question: 'What areas do you service?', answer: 'Cleaning Duck Australia provides cleaning services throughout Brisbane, Logan, Ipswich, Gold Coast, and the Sunshine Coast. Our team works with homeowners, tenants, landlords, and businesses across All over QLD.' },
-  { _id: '2', question: 'How do I get a quote?', answer: 'Getting a quote is easy! Submit a request through our online quote form, call us on 0430 614 643, or send us an email. We typically respond within 2 business hours.' },
-  { _id: '3', question: 'Are you insured?', answer: 'Yes, Cleaning Duck Australia is fully insured with public liability insurance. Our team members are background-checked and professionally trained.' },
-  { _id: '4', question: 'Do you charge extra for weekend or evening bookings?', answer: 'We offer flexible time slots including morning, evening, and weekends. Please contact us for weekend and after-hours pricing.' },
-  { _id: '5', question: 'Do you bring your own cleaning equipment and products?', answer: "Yes! We arrive fully equipped with all professional cleaning products and commercial-grade equipment. You don't need to provide anything." },
-  { _id: '6', question: 'How long have you been operating?', answer: 'Cleaning Duck Australia has been serving All over QLD since 2024. We are proud to be trusted by over 745+ happy clients and have completed more than 745+ jobs.' },
+  {
+    _id: '1',
+    question: 'How does your 100% Full Bond-Back Guarantee work?',
+    answer: 'We clean to strict REIQ real estate inspection checklists across Brisbane, Gold Coast, and the Sunshine Coast. If your property manager or landlord identifies any cleaning issue within 72 hours of your inspection, we return and re-clean those areas completely free of charge so you get your full bond back.',
+  },
+  {
+    _id: '2',
+    question: 'What is included in a Full Bond / End of Lease Clean?',
+    answer: 'Our full bond clean covers every room top to bottom: kitchen (oven, rangehood, stovetop, cupboards inside and out), bathrooms and toilets scrubbed and descaled, interior windows, tracks and sills, skirting boards, light switches, fans, wall spot cleaning, and all floors vacuumed and mopped.',
+  },
+  {
+    _id: '3',
+    question: 'What is the difference between Pre-Construction and Post-Construction Cleaning?',
+    answer: 'Pre-Construction Cleaning prepares a property, renovation site, or rough-in stage before new trades, painting, cabinetry, or fit-outs begin. Post-Construction Cleaning is the detailed builder handover clean done after trades finish—removing fine silica and plaster dust, paint splatters, silicone smears, stickers, and grout haze.',
+  },
+  {
+    _id: '4',
+    question: 'Which suburbs in Brisbane, Gold Coast, and Sunshine Coast do you service?',
+    answer: 'We cover all Greater Brisbane suburbs (including CBD, New Farm, West End, Chermside, Carindale, Logan, and Ipswich), Gold Coast (Surfers Paradise, Broadbeach, Southport, Robina, Coomera to Coolangatta), and Sunshine Coast (Maroochydore, Mooloolaba, Caloundra, Aura, Buderim, Noosa).',
+  },
+  {
+    _id: '5',
+    question: 'Do you bring your own commercial-grade equipment and products?',
+    answer: 'Yes! Our fully insured technicians arrive with commercial HEPA vacuums, heavy-duty degreasers, non-scratch scrapers, and eco-friendly cleaning products. You do not need to supply anything.',
+  },
+  {
+    _id: '6',
+    question: 'How quickly can I get a quote and book?',
+    answer: 'Submit our online quote form or call 0430 614 643. We respond within 2 business hours with an upfront, fixed quote and offer same-week availability for urgent move-out or builder handover deadlines.',
+  },
 ];
 
 const FAQItem = ({ faq, isOpen, onToggle }) => (
@@ -63,7 +87,13 @@ const FAQAccordion = ({ limit, featured }) => {
     const params = new URLSearchParams();
     if (featured) params.set('featured', 'true');
     api.get(`/faqs?${params}`).then(({ data }) => {
-      if (data.data?.length) setFaqs(data.data);
+      if (data.data?.length) {
+        // Only use API FAQs if they match our focused services (avoid stale exterior/carpet FAQs)
+        const relevant = data.data.filter(
+          (f) => !/roof|gutter|solar|pressure|exterior house|spring/i.test(`${f.question} ${f.answer}`)
+        );
+        if (relevant.length >= 3) setFaqs(relevant);
+      }
     }).catch(() => {});
   }, [featured]);
 
@@ -90,7 +120,7 @@ const FAQAccordion = ({ limit, featured }) => {
           <span className="section-label">FAQ</span>
           <h2 className="section-title mt-2">Frequently Asked Questions</h2>
           <p className="section-subtitle mx-auto mt-4">
-            Everything you need to know about our cleaning services in Brisbane and All over QLD.
+            Everything you need to know about our Full Bond Cleaning, Pre-Construction, and Post-Construction Cleaning across Brisbane, Gold Coast &amp; Sunshine Coast.
           </p>
         </motion.div>
 

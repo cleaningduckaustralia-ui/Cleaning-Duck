@@ -58,8 +58,7 @@ const Navbar = () => {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-7" ref={dropdownRef}>
             {NAV_LINKS.map((link) => {
-              if (link.grouped) {
-                /* ── Mega grouped dropdown ── */
+              if (link.children) {
                 return (
                   <div key={link.label} className="relative">
                     <button
@@ -68,10 +67,7 @@ const Navbar = () => {
                       aria-expanded={dropdown === link.label}
                     >
                       {link.label}
-                      <svg
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdown === link.label ? 'rotate-180' : ''}`}
-                        fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                      >
+                      <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdown === link.label ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
@@ -82,87 +78,37 @@ const Navbar = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                           transition={{ duration: 0.18 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden z-50"
-                          style={{ width: 700 }}
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-80 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden z-50"
                         >
-                          {/* Header bar */}
-                          <div className="px-5 py-3 bg-gradient-to-r from-orange-700 to-orange-500 flex items-center justify-between">
-                            <span className="text-white font-semibold text-sm tracking-wide">Our Services</span>
+                          <div className="px-4 py-3 bg-gradient-to-r from-orange-700 to-orange-500 flex items-center justify-between">
+                            <span className="text-white font-semibold text-xs uppercase tracking-wider">Our Core Services</span>
                             <Link
                               to="/services"
                               onClick={() => setDropdown(null)}
-                              className="text-orange-200 text-xs hover:text-white transition-colors font-medium"
+                              className="text-orange-100 text-xs hover:text-white transition-colors font-medium"
                             >
-                              View All Services →
+                              View All →
                             </Link>
                           </div>
-                          {/* 4-column grid */}
-                          <div className="grid grid-cols-4 divide-x divide-neutral-100 p-4 gap-0">
-                            {link.groups.map((group) => (
-                              <div key={group.heading} className="px-3 py-1">
-                                <div className="flex items-center gap-1.5 mb-3">
-                                  <span className="text-base leading-none">{group.icon}</span>
-                                  <span className="text-xs font-bold text-orange-600 uppercase tracking-wider">
-                                    {group.heading}
-                                  </span>
-                                </div>
-                                <ul className="space-y-0.5">
-                                  {group.items.map((item) => (
-                                    <li key={item.href}>
-                                      <Link
-                                        to={item.href}
-                                        onClick={() => setDropdown(null)}
-                                        className="flex items-start gap-2 px-2 py-1.5 rounded-lg text-sm text-neutral-700 hover:bg-orange-50 hover:text-orange-600 transition-all duration-150 font-medium group/item"
-                                      >
-                                        <span className="mt-1.5 w-1 h-1 rounded-full bg-orange-300 group-hover/item:bg-orange-500 transition-colors flex-shrink-0" />
-                                        {item.label}
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              }
-
-              if (link.children) {
-                /* ── Simple flat dropdown (fallback) ── */
-                return (
-                  <div key={link.label} className="relative">
-                    <button
-                      onClick={() => setDropdown(dropdown === link.label ? null : link.label)}
-                      className="nav-link flex items-center gap-1"
-                      aria-expanded={dropdown === link.label}
-                    >
-                      {link.label}
-                      <svg className={`w-3.5 h-3.5 transition-transform ${dropdown === link.label ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                    <AnimatePresence>
-                      {dropdown === link.label && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-card-lg overflow-hidden border border-neutral-100"
-                        >
-                          <div className="p-2">
+                          <div className="p-2.5 space-y-1">
                             {link.children.map((child) => (
                               <Link
                                 key={child.href}
                                 to={child.href}
                                 onClick={() => setDropdown(null)}
-                                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-neutral-700 hover:bg-primary hover:text-white transition-all duration-200 font-medium group"
+                                className="flex items-start gap-3 px-3 py-2.5 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-700 transition-all duration-150 group"
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:bg-white transition-colors" />
-                                {child.label}
+                                <span className="text-xl leading-none mt-0.5">{child.icon}</span>
+                                <div className="min-w-0">
+                                  <div className="text-sm font-semibold text-neutral-800 group-hover:text-orange-700">
+                                    {child.label}
+                                  </div>
+                                  {child.badge && (
+                                    <div className="text-xs text-orange-600 font-medium mt-0.5">
+                                      {child.badge}
+                                    </div>
+                                  )}
+                                </div>
                               </Link>
                             ))}
                           </div>
@@ -173,7 +119,6 @@ const Navbar = () => {
                 );
               }
 
-              /* ── Plain NavLink ── */
               return (
                 <NavLink
                   key={link.href}
@@ -229,7 +174,7 @@ const Navbar = () => {
             <div className="p-6 pt-24 pb-10">
               <nav className="space-y-1">
                 {NAV_LINKS.map((link) => {
-                  if (link.grouped) {
+                  if (link.children) {
                     return (
                       <div key={link.label}>
                         <Link
@@ -238,25 +183,15 @@ const Navbar = () => {
                         >
                           {link.label}
                         </Link>
-                        <div className="ml-3 mt-1 mb-3 space-y-3">
-                          {link.groups.map((group) => (
-                            <div key={group.heading} className="border-l-2 border-white/20 pl-4">
-                              <div className="flex items-center gap-1.5 py-1 mb-0.5">
-                                <span className="text-sm">{group.icon}</span>
-                                <span className="text-xs font-bold text-orange-200 uppercase tracking-wider">
-                                  {group.heading}
-                                </span>
-                              </div>
-                              {group.items.map((item) => (
-                                <Link
-                                  key={item.href}
-                                  to={item.href}
-                                  className="block py-1.5 pl-2 text-sm text-white/75 hover:text-white transition-colors"
-                                >
-                                  {item.label}
-                                </Link>
-                              ))}
-                            </div>
+                        <div className="ml-3 mt-1 mb-3 border-l-2 border-white/20 pl-4 space-y-1">
+                          {link.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              to={child.href}
+                              className="block py-2 pl-2 text-sm text-white/85 hover:text-white transition-colors font-medium"
+                            >
+                              {child.icon} {child.label}
+                            </Link>
                           ))}
                         </div>
                       </div>

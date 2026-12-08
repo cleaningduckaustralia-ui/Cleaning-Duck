@@ -15,12 +15,12 @@ const CTABanner = () => (
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <div className="text-5xl mb-4">✨</div>
+        <div className="text-5xl mb-4">🛡️</div>
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Ready for a Sparkling Clean?
+          Need a Full Bond or Construction Clean?
         </h2>
-        <p className="text-white/80 text-lg max-w-xl mx-auto mb-8">
-          Get your free, no-obligation quote today. We respond within 2 business hours.
+        <p className="text-white/85 text-lg max-w-2xl mx-auto mb-8">
+          Backed by our 100% Full Bond-Back Guarantee. Get your free, upfront quote within 2 business hours.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link to="/request-quote" className="btn bg-white text-accent hover:bg-neutral-100 shadow-lg font-bold btn-lg w-full sm:w-auto">
@@ -30,8 +30,8 @@ const CTABanner = () => (
             Call {BRAND.phone.primary}
           </a>
         </div>
-        <p className="text-white/60 text-sm mt-5">
-          ABN {BRAND.abn} · Brisbane, Logan, Ipswich, Gold Coast, Sunshine Coast
+        <p className="text-white/70 text-sm mt-5">
+          ABN {BRAND.abn} · Brisbane, Gold Coast &amp; Sunshine Coast Suburbs
         </p>
       </motion.div>
     </div>

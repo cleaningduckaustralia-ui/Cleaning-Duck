@@ -1,14 +1,19 @@
-import { BRAND } from './constants';
+import { BRAND, SUBURB_REGIONS } from './constants';
 
-// ─── LocalBusiness Schema (AI SEO — enables Google AI answers) ────────────────
+const allSuburbs = SUBURB_REGIONS.flatMap((r) => r.suburbs);
+
+// ─── LocalBusiness Schema (AI SEO / GEO — enables Google AI answers & ChatGPT/Perplexity citations) ─
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': 'https://cleaningduckaustralia.com.au/#business',
   name: 'Cleaning Duck Australia',
-  alternateName: 'Cleaning Duck',
-  description: 'Professional cleaning services in Brisbane & All over QLD. Carpet cleaning, bond cleaning, roof cleaning, upholstery, pressure cleaning, gutter cleaning, solar panel cleaning and more.',
+  alternateName: ['Cleaning Duck', 'Cleaning Duck Full Bond Cleaners'],
+  slogan: '100% Full Bond-Back Guarantee — Brisbane, Gold Coast & Sunshine Coast',
+  description:
+    'Cleaning Duck Australia is a trusted Full Bond Cleaner across Brisbane, Gold Coast & Sunshine Coast offering a 100% Full Bond-Back Guarantee, plus Pre-Construction Cleaning and Post-Construction Cleaning.',
   url: 'https://cleaningduckaustralia.com.au',
+  image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg',
   telephone: '+61430614643',
   email: 'cleaningduckaustralia@gmail.com',
   address: {
@@ -24,13 +29,23 @@ export const localBusinessSchema = {
   },
   areaServed: [
     { '@type': 'City', name: 'Brisbane' },
-    { '@type': 'City', name: 'Logan' },
-    { '@type': 'City', name: 'Ipswich' },
     { '@type': 'City', name: 'Gold Coast' },
     { '@type': 'City', name: 'Sunshine Coast' },
+    { '@type': 'City', name: 'Logan' },
+    { '@type': 'City', name: 'Ipswich' },
+    ...allSuburbs.map((s) => ({ '@type': 'Place', name: `${s}, QLD, Australia` })),
+  ],
+  knowsAbout: [
+    'Bond Cleaning',
+    'End of Lease Cleaning',
+    'Full Bond-Back Guarantee',
+    'REIQ Exit Cleaning Checklist',
+    'Pre-Construction Cleaning',
+    'Post-Construction Cleaning',
+    'Builder Handover Cleaning',
   ],
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '07:00', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '17:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday'], opens: '08:00', closes: '17:00' },
   ],
   priceRange: '$$',
@@ -43,18 +58,32 @@ export const localBusinessSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Cleaning Services Brisbane',
+    name: 'Bond & Construction Cleaning Services Brisbane, Gold Coast & Sunshine Coast',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Bond Cleaning / End of Lease Cleaning', url: 'https://cleaningduckaustralia.com.au/services/end-of-lease-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Carpet Steam Cleaning', url: 'https://cleaningduckaustralia.com.au/services/carpet-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Upholstery Cleaning', url: 'https://cleaningduckaustralia.com.au/services/upholstery-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Roof Cleaning', url: 'https://cleaningduckaustralia.com.au/services/roof-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Pressure Cleaning', url: 'https://cleaningduckaustralia.com.au/services/pressure-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Gutter Cleaning', url: 'https://cleaningduckaustralia.com.au/services/gutter-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Solar Panel Cleaning', url: 'https://cleaningduckaustralia.com.au/services/solar-panel-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Exterior House Washing', url: 'https://cleaningduckaustralia.com.au/services/exterior-house-washing' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Post Construction Cleaning', url: 'https://cleaningduckaustralia.com.au/services/post-construction-cleaning' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Pre Sale Cleaning', url: 'https://cleaningduckaustralia.com.au/services/pre-sale-cleaning' } },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Bond / End of Lease Cleaning (100% Full Bond-Back Guarantee)',
+          url: 'https://cleaningduckaustralia.com.au/services/end-of-lease-cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Pre-Construction Cleaning',
+          url: 'https://cleaningduckaustralia.com.au/services/pre-construction-cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Post-Construction Cleaning',
+          url: 'https://cleaningduckaustralia.com.au/services/post-construction-cleaning',
+        },
+      },
     ],
   },
   sameAs: [
@@ -74,7 +103,7 @@ export const generateServiceSchema = (service) => ({
   name: service.title,
   description: service.shortDescription,
   provider: { '@type': 'LocalBusiness', name: 'Cleaning Duck Australia', '@id': 'https://cleaningduckaustralia.com.au/#business' },
-  areaServed: service.serviceAreas?.map((area) => ({ '@type': 'City', name: area })) || [],
+  areaServed: (service.serviceAreas || BRAND.serviceAreas).map((area) => ({ '@type': 'City', name: area })),
   ...(service.pricing?.from && {
     offers: {
       '@type': 'Offer',
@@ -108,7 +137,7 @@ export const generateReviewSchema = (testimonials) => ({
     author: { '@type': 'Person', name: t.name },
     reviewRating: { '@type': 'Rating', ratingValue: t.rating, bestRating: '5' },
     reviewBody: t.review,
-    datePublished: t.reviewDate || '2024-01-01',
+    datePublished: t.reviewDate || '2025-01-01',
   })),
 });
 
@@ -124,7 +153,7 @@ export const generateBreadcrumbSchema = (crumbs) => ({
   })),
 });
 
-// ─── Speakable Schema (AI Search — Google SGE / Bing Copilot) ─────────────────
+// ─── Speakable Schema (AI Search — Google AI Overviews / Voice / Copilot) ────
 export const generateSpeakableSchema = (selectors = []) => ({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -135,18 +164,15 @@ export const generateSpeakableSchema = (selectors = []) => ({
   url: typeof window !== 'undefined' ? window.location.href : '',
 });
 
-// ─── WebSite Schema (Sitelinks SearchBox) ────────────────────────────────────
+// ─── WebSite Schema ───────────────────────────────────────────────────────────
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   url: 'https://cleaningduckaustralia.com.au',
   name: 'Cleaning Duck Australia',
-  description: 'Professional cleaning services in Brisbane & All over QLD',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: 'https://cleaningduckaustralia.com.au/search?q={search_term_string}' },
-    'query-input': 'required name=search_term_string',
-  },
+  description:
+    'Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with 100% Full Bond-Back Guarantee, Pre-Construction Cleaning & Post-Construction Cleaning.',
+  inLanguage: 'en-AU',
 };
 
 // ─── HowTo Schema (for service pages) ────────────────────────────────────────
@@ -162,13 +188,13 @@ export const generateHowToSchema = (title, steps) => ({
   })),
 });
 
-// ─── BlogPosting Schema (for blog article pages — enables Rich Results) ───────
+// ─── BlogPosting Schema (for blog article pages — enables Rich Results & GEO) ─
 export const generateBlogPostingSchema = (blog, imageUrl) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: blog.title,
   description: blog.excerpt || blog.title,
-  image: imageUrl || 'https://cleaningduckaustralia.com.au/images/exterior-house.jpg',
+  image: imageUrl || 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg',
   datePublished: blog.createdAt || new Date().toISOString(),
   dateModified: blog.updatedAt || blog.createdAt || new Date().toISOString(),
   author: {
@@ -182,15 +208,25 @@ export const generateBlogPostingSchema = (blog, imageUrl) => ({
     url: 'https://cleaningduckaustralia.com.au',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://cleaningduckaustralia.com.au/wp-content/uploads/2025/12/cropped-Untitled-design23-270x270.png',
+      url: 'https://cleaningduckaustralia.com.au/logo.png',
     },
   },
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': `https://cleaningduckaustralia.com.au/blog/${blog.slug}`,
   },
+  about: [
+    { '@type': 'Thing', name: 'Bond Cleaning' },
+    { '@type': 'Thing', name: 'Pre-Construction Cleaning' },
+    { '@type': 'Thing', name: 'Post-Construction Cleaning' },
+  ],
+  spatialCoverage: [
+    { '@type': 'City', name: 'Brisbane, QLD' },
+    { '@type': 'City', name: 'Gold Coast, QLD' },
+    { '@type': 'City', name: 'Sunshine Coast, QLD' },
+  ],
   keywords: (blog.tags || []).join(', '),
-  articleSection: 'Cleaning Tips & Guides',
+  articleSection: blog.category || 'Bond & Construction Cleaning Guides',
   inLanguage: 'en-AU',
 });
 
@@ -210,20 +246,19 @@ export const generateDetailedServiceSchema = (service) => ({
   },
   areaServed: [
     { '@type': 'City', name: 'Brisbane' },
-    { '@type': 'City', name: 'Logan' },
-    { '@type': 'City', name: 'Ipswich' },
     { '@type': 'City', name: 'Gold Coast' },
     { '@type': 'City', name: 'Sunshine Coast' },
+    { '@type': 'City', name: 'Logan' },
+    { '@type': 'City', name: 'Ipswich' },
   ],
   url: `https://cleaningduckaustralia.com.au/services/${service.slug}`,
   image: service.image,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: `${service.title} Packages`,
+    name: `${service.title} Checklist`,
     itemListElement: (service.features || []).map((f) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: f },
     })),
   },
 });
-

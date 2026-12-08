@@ -1,7 +1,7 @@
 {
   "name": "Cleaning Duck Australia",
   "short_name": "Cleaning Duck",
-  "description": "Professional cleaning services in Brisbane & All over QLD. Carpet, bond, roof, upholstery & pressure cleaning.",
+  "description": "Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee, Pre-Construction Cleaning & Post-Construction Cleaning.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -19,16 +19,16 @@
   "categories": ["business", "utilities"],
   "shortcuts": [
     {
-      "name": "Get a Free Quote",
+      "name": "Get a Free Bond Quote",
       "short_name": "Free Quote",
-      "description": "Request a free cleaning quote",
+      "description": "Request a free bond or construction cleaning quote",
       "url": "/request-quote",
       "icons": [{ "src": "/logo.png", "sizes": "270x270" }]
     },
     {
-      "name": "Our Services",
+      "name": "Our Specialist Services",
       "short_name": "Services",
-      "description": "View all cleaning services",
+      "description": "Bond Cleaning, Pre-Construction & Post-Construction Cleaning",
       "url": "/services",
       "icons": [{ "src": "/logo.png", "sizes": "270x270" }]
     }

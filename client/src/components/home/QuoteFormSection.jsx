@@ -82,7 +82,7 @@ const QuoteFormSection = () => {
               {[
                 { icon: '📞', label: 'Phone', value: BRAND.phone.primary, href: BRAND.phoneHref.primary },
                 { icon: '✉️', label: 'Email', value: BRAND.email, href: `mailto:${BRAND.email}` },
-                { icon: '📍', label: 'Service Area', value: 'Brisbane & All over QLD', href: '#' },
+                { icon: '📍', label: 'Service Area', value: 'Brisbane, Gold Coast & Sunshine Coast', href: '#' },
               ].map(({ icon, label, value, href }) => (
                 <a key={value} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
                   className="flex items-center gap-4 p-4 rounded-xl bg-white/10 hover:bg-white/15 transition-colors border border-white/10 group">
@@ -209,7 +209,7 @@ const QuoteFormSection = () => {
                 <div>
                   <label className="form-label" htmlFor="address">Property Address</label>
                   <input id="address" name="address" type="text" value={form.address} onChange={handleChange}
-                    className="form-input" placeholder="123 Example St, Brisbane QLD" autoComplete="street-address" />
+                    className="form-input" placeholder="123 Example St, Brisbane / Gold Coast / Sunshine Coast QLD" autoComplete="street-address" />
                 </div>
 
                 {/* Message */}

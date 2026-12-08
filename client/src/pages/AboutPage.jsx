@@ -4,20 +4,21 @@ import SEOHead from '../components/common/SEOHead';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import { BRAND } from '../utils/constants';
 import { generateBreadcrumbSchema } from '../utils/seoData';
+import { publicAsset } from '../utils/pathHelpers';
 
 const milestones = [
-  { year: '2024', event: 'Founded Cleaning Duck Australia in Brisbane' },
-  { year: '2024', event: 'Completed our first 500 jobs across Brisbane and Logan' },
-  { year: '2025', event: 'Expanded to Gold Coast and Sunshine Coast' },
-  { year: '2025', event: 'Reached 745+ completed jobs and 745+ satisfied clients' },
-  { year: '2026', event: 'Growing team of 10+ certified cleaning technicians' },
+  { year: '2024', event: 'Founded Cleaning Duck Australia in Brisbane with a focus on spotless rental and handover cleaning' },
+  { year: '2024', event: 'Completed our first 500+ bond and builder cleans across Brisbane and Logan' },
+  { year: '2025', event: 'Expanded full bond & construction cleaning teams to Gold Coast and Sunshine Coast' },
+  { year: '2025', event: 'Reached 745+ completed cleans with a 5-star Google rating and 100% Bond-Back Guarantee' },
+  { year: '2026', event: 'Dedicated exclusively to Bond / End of Lease, Pre-Construction & Post-Construction Cleaning' },
 ];
 
 const values = [
-  { icon: '🏆', title: 'Excellence', desc: 'We use commercial-grade equipment and proven techniques to deliver outstanding results every time.' },
-  { icon: '🤝', title: 'Integrity', desc: 'Transparent pricing, honest communication, and no hidden fees — ever.' },
-  { icon: '🌿', title: 'Care', desc: 'Eco-friendly products, careful handling of your belongings, and a team that genuinely cares.' },
-  { icon: '⚡', title: 'Reliability', desc: 'On time, every time. We respect your schedule and your home.' },
+  { icon: '🛡️', title: '100% Bond-Back Focus', desc: 'Every end-of-lease clean follows REIQ real estate checklists and includes our free 72-hour re-clean guarantee.' },
+  { icon: '🤝', title: 'Transparent Pricing', desc: 'Fixed, honest upfront quotes for tenants, homeowners, and builders with zero hidden fees.' },
+  { icon: '🏗️', title: 'Builder & Site Ready', desc: 'Specialist equipment and safe techniques for Pre-Construction prep and Post-Construction handover cleans.' },
+  { icon: '⚡', title: 'Reliable SEQ Coverage', desc: 'On-time teams operating across Brisbane, Gold Coast, and the Sunshine Coast 6 days a week.' },
 ];
 
 const AboutPage = () => {
@@ -26,9 +27,14 @@ const AboutPage = () => {
   return (
     <>
       <SEOHead
-        title="About Cleaning Duck Australia | Brisbane Cleaning Experts"
-        description="Learn about Cleaning Duck Australia — a Brisbane-based professional cleaning company serving All over QLD since 2024. Meet our team, our values, and our mission."
-        keywords={['about cleaning duck australia', 'Brisbane cleaning company', 'professional cleaners Brisbane']}
+        title="About Cleaning Duck Australia | Full Bond & Construction Cleaners"
+        description="Meet Cleaning Duck Australia — Brisbane, Gold Coast & Sunshine Coast's specialist Full Bond Cleaners (100% Full Bond-Back Guarantee), Pre-Construction & Post-Construction Cleaning team."
+        keywords={[
+          'about cleaning duck australia',
+          'full bond cleaner Brisbane',
+          'bond cleaners Gold Coast',
+          'construction cleaners Sunshine Coast',
+        ]}
         canonical="/about"
         structuredData={[breadcrumb]}
       />
@@ -40,8 +46,8 @@ const AboutPage = () => {
             About Cleaning Duck Australia
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="text-white/70 text-lg max-w-xl mx-auto">
-            Brisbane's trusted cleaning professionals — committed to excellence since 2024.
+            className="text-white/80 text-lg max-w-2xl mx-auto">
+            Brisbane, Gold Coast &amp; Sunshine Coast&apos;s Full Bond Cleaning, Pre-Construction &amp; Post-Construction Cleaning specialists.
           </motion.p>
           <nav aria-label="Breadcrumb" className="mt-4">
             <ol className="flex items-center justify-center gap-2 text-sm text-white/50">
@@ -59,41 +65,42 @@ const AboutPage = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
               <span className="section-label">Our Story</span>
-              <h2 className="section-title mt-2 mb-6">Passionate About Clean</h2>
+              <h2 className="section-title mt-2 mb-6">Dedicated to Bond-Back &amp; Handover Excellence</h2>
               <div className="space-y-4 text-neutral-600 leading-relaxed" data-speakable="true">
                 <p>
-                  Cleaning Duck Australia was founded with one simple mission: to provide reliable,
-                  high-quality cleaning services that homeowners and businesses across Brisbane and
-                  All over QLD can count on.
+                  Cleaning Duck Australia was built around a clear promise: deliver inspection-ready,
+                  handover-quality cleaning that tenants, property managers, and builders across South East
+                  Queensland can rely on without hesitation.
                 </p>
                 <p>
-                  Starting from humble beginnings in 2024, we've grown into a team of over 10
-                  certified cleaning technicians, serving thousands of satisfied clients across
-                  Brisbane, Logan, Ipswich, Gold Coast, and the Sunshine Coast.
+                  Today we focus exclusively on three high-precision services:{' '}
+                  <strong>Bond / End of Lease Cleaning</strong> (known across the region as trusted{' '}
+                  <strong>Full Bond Cleaners</strong> with a <strong>100% Full Bond-Back Guarantee</strong>),{' '}
+                  <strong>Pre-Construction Cleaning</strong>, and <strong>Post-Construction Cleaning</strong>.
                 </p>
                 <p>
-                  We believe that a clean home is a happy home. Whether you're moving out of a rental
-                  and need your bond back, or simply want fresh carpets and spotless upholstery — we
-                  bring the same dedication and professional-grade equipment to every job.
+                  From inner-city Brisbane apartments to Gold Coast coastal homes and Sunshine Coast new
+                  builds, our insured, uniformed technicians bring commercial-grade equipment and strict
+                  checklists to every single job.
                 </p>
               </div>
               <div className="flex gap-4 mt-8">
                 <Link to="/request-quote" className="btn-primary">Get Free Quote</Link>
-                <Link to="/contact" className="btn-outline-primary">Contact Us</Link>
+                <Link to="/services/end-of-lease-cleaning" className="btn-outline-primary">Bond Guarantee</Link>
               </div>
             </motion.div>
 
             <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
               <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-card-lg">
                 <img
-                  src="https://cleaningduckaustralia.com.au/wp-content/uploads/2026/02/6-1.png"
-                  alt="Cleaning Duck Australia team at work"
+                  src={publicAsset('/images/BondEnd of lease/IMG_3067.jpg')}
+                  alt="Cleaning Duck Australia full bond cleaning result"
                   className="w-full h-full object-cover"
                   loading="lazy"
-                  onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'; }}
+                  onError={(e) => { e.target.src = publicAsset('/images/BondEnd of lease/IMG_3259.jpg'); }}
                 />
                 {/* ABN badge */}
-                <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-xl px-4 py-3 shadow">
+                <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3 shadow">
                   <div className="text-xs text-neutral-500">Registered Australian Business</div>
                   <div className="text-sm font-bold text-primary">ABN {BRAND.abn}</div>
                 </div>
@@ -134,7 +141,7 @@ const AboutPage = () => {
         <div className="container-custom">
           <div className="text-center mb-12">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-accent mb-3 px-4 py-1.5 rounded-full bg-accent/20">Our Journey</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Growing From Strength to Strength</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Growing Across Brisbane, Gold Coast &amp; Sunshine Coast</h2>
           </div>
           <div className="max-w-2xl mx-auto">
             {milestones.map((m, i) => (

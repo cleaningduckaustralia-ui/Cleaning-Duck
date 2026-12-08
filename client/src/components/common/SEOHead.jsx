@@ -1,19 +1,17 @@
 import { Helmet } from 'react-helmet-async';
 import { localBusinessSchema, websiteSchema } from '../../utils/seoData';
-import { BRAND } from '../../utils/constants';
 
 const SITE_NAME = 'Cleaning Duck Australia';
 const BASE_URL = 'https://cleaningduckaustralia.com.au';
-const DEFAULT_OG_IMAGE = `${BASE_URL}/images/exterior-house.jpg`;
-const DEFAULT_DESC = 'Professional cleaning services in Brisbane & All over QLD. Carpet cleaning, bond cleaning, roof washing, upholstery & pressure cleaning. 5-star rated. Free quote: 0430 614 643.';
+const DEFAULT_OG_IMAGE = `${BASE_URL}/images/BondEnd%20of%20lease/IMG_3067.jpg`;
+const DEFAULT_DESC =
+  'Trusted Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Pre-Construction & Post-Construction Cleaning. Call 0430 614 643.';
 
-/**
- * Safely build a page title WITHOUT double-appending " | Cleaning Duck Australia".
- * If the raw title already contains the site name, use it as-is.
- */
 const buildTitle = (rawTitle) => {
-  if (!rawTitle) return `Professional Cleaning Services Brisbane & QLD | ${SITE_NAME}`;
-  if (rawTitle.includes(SITE_NAME)) return rawTitle; // already has site name — don't double up
+  if (!rawTitle) {
+    return `Full Bond Cleaners Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee | ${SITE_NAME}`;
+  }
+  if (rawTitle.includes(SITE_NAME)) return rawTitle;
   return `${rawTitle} | ${SITE_NAME}`;
 };
 
@@ -27,21 +25,21 @@ const SEOHead = ({
   structuredData = [],
   type = 'website',
   speakableSelectors = [],
-  publishedTime,   // ISO string — for article/blog pages
-  modifiedTime,    // ISO string
-  author,          // string — for blog pages
+  publishedTime,
+  modifiedTime,
+  author,
 }) => {
   const fullTitle = buildTitle(title);
   const metaDesc = description || DEFAULT_DESC;
-  const ogImg = ogImage || DEFAULT_OG_IMAGE;
+  const ogImg = ogImage
+    ? (ogImage.startsWith('http') ? ogImage : `${BASE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
+    : DEFAULT_OG_IMAGE;
   const canonicalUrl = canonical
     ? `${BASE_URL}${canonical}`
     : typeof window !== 'undefined' ? window.location.href : '';
 
-  // Always include global schemas; add page-specific ones
   const allSchemas = [localBusinessSchema, websiteSchema, ...structuredData];
 
-  // Add speakable schema if selectors provided (helps Google AI / SGE read key text)
   if (speakableSelectors.length > 0) {
     allSchemas.push({
       '@context': 'https://schema.org',
@@ -83,7 +81,6 @@ const SEOHead = ({
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="en_AU" />
 
-      {/* Article-specific OG (blog posts) */}
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}
       {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
       {author && <meta property="article:author" content={author} />}
@@ -96,20 +93,20 @@ const SEOHead = ({
       <meta name="twitter:image" content={ogImg} />
       <meta name="twitter:image:alt" content={title || SITE_NAME} />
 
-      {/* ── Geo Meta (local SEO) ──────────────────────────────────────────── */}
+      {/* ── Geo Meta (Local SEO — Brisbane, Gold Coast & Sunshine Coast) ─── */}
       <meta name="geo.region" content="AU-QLD" />
-      <meta name="geo.placename" content="Brisbane, Queensland, Australia" />
+      <meta name="geo.placename" content="Brisbane, Gold Coast, Sunshine Coast, Queensland, Australia" />
       <meta name="geo.position" content="-27.4705;153.0260" />
       <meta name="ICBM" content="-27.4705, 153.0260" />
 
-      {/* ── AI / LLM SEO Hints ────────────────────────────────────────────── */}
+      {/* ── AI / GEO SEO Hints ────────────────────────────────────────────── */}
       <meta name="language" content="English" />
       <meta name="content-language" content="en-AU" />
       <meta name="revisit-after" content="7 days" />
 
       {/* Business info for AI crawlers */}
       <meta name="business:contact_data:phone_number" content="+61430614643" />
-      <meta name="business:contact_data:locality" content="Brisbane" />
+      <meta name="business:contact_data:locality" content="Brisbane, Gold Coast, Sunshine Coast" />
       <meta name="business:contact_data:region" content="QLD" />
       <meta name="business:contact_data:country_name" content="Australia" />
 

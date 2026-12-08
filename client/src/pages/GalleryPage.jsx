@@ -13,6 +13,14 @@ const isVideo = (src) => {
   return lower.endsWith('.mp4') || lower.endsWith('.mov') || lower.endsWith('.webm');
 };
 
+const ALLOWED_CATEGORIES = ['BondEnd of lease', 'Post construction'];
+
+const CATEGORY_LABELS = {
+  'All': 'All Work',
+  'BondEnd of lease': 'Bond / End of Lease Cleaning',
+  'Post construction': 'Pre & Post-Construction Cleaning',
+};
+
 const GalleryPage = () => {
   const [filter, setFilter] = useState('All');
   const [selectedImage, setSelectedImage] = useState(null);
@@ -29,15 +37,16 @@ const GalleryPage = () => {
       setLoading(true);
       try {
         const { data } = await api.get('/media?folder=cleaning-duck/gallery');
-        // Map DB images to match the UI format, preferring secureUrl
-        const formatted = data.data.map(img => ({
-          src: img.secureUrl || img.url,
-          category: img.tags?.[0] || 'Gallery', // If we use tags for category
-          id: img._id
-        }));
+        const formatted = (data.data || [])
+          .map((img) => ({
+            src: img.secureUrl || img.url,
+            category: img.tags?.[0] || 'Gallery',
+            id: img._id,
+          }))
+          .filter((img) => ALLOWED_CATEGORIES.includes(img.category));
         setDbImages(formatted);
-      } catch (err) {
-        console.error('Failed to fetch gallery images', err);
+      } catch {
+        // Fallback silently to local focused gallery
       } finally {
         setLoading(false);
       }
@@ -46,19 +55,23 @@ const GalleryPage = () => {
   }, []);
 
   const activeImages = dbImages.length > 0 ? dbImages : galleryImagesLocal;
-  
-  // Dynamically extract categories
-  const categories = ['All', ...new Set(activeImages.map(img => img.category).filter(Boolean))];
+
+  const categories = ['All', ...new Set(activeImages.map((img) => img.category).filter((c) => ALLOWED_CATEGORIES.includes(c)))];
 
   const filteredImages = filter === 'All'
     ? activeImages
-    : activeImages.filter(img => img.category === filter);
+    : activeImages.filter((img) => img.category === filter);
 
   return (
     <>
       <SEOHead
-        title="Our Work Gallery - Cleaning Duck Australia"
-        description="View our extensive gallery of before and after cleaning jobs in Brisbane, including bond cleaning, carpet cleaning, roof washing, and pressure cleaning."
+        title="Bond & Construction Cleaning Gallery | Brisbane, Gold Coast & Sunshine Coast"
+        description="View our before and after gallery of Bond / End of Lease Cleaning, Pre-Construction, and Post-Construction Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        keywords={[
+          'bond cleaning photos Brisbane',
+          'end of lease cleaning results Gold Coast',
+          'post construction cleaning gallery Sunshine Coast',
+        ]}
         canonical="/gallery"
         structuredData={[breadcrumb]}
       />
@@ -72,7 +85,7 @@ const GalleryPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-white mb-4"
           >
-            Our Work Gallery
+            Bond &amp; Construction Work Gallery
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -80,7 +93,7 @@ const GalleryPage = () => {
             transition={{ delay: 0.1 }}
             className="text-white/80 max-w-2xl mx-auto text-lg"
           >
-            Browse through our extensive portfolio of cleaning projects. Seeing is believing.
+            Real results from our Bond / End of Lease, Pre-Construction, and Post-Construction cleans across Brisbane, Gold Coast &amp; Sunshine Coast.
           </motion.p>
         </div>
       </section>
@@ -94,13 +107,13 @@ const GalleryPage = () => {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
                   filter === cat
                     ? 'bg-primary text-white shadow-md'
                     : 'bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200'
                 }`}
               >
-                {cat}
+                {CATEGORY_LABELS[cat] || cat}
               </button>
             ))}
           </div>
@@ -111,7 +124,6 @@ const GalleryPage = () => {
             </div>
           ) : (
             <>
-              {/* Image Grid */}
               <motion.div layout className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
                 <AnimatePresence>
                   {filteredImages.map((image, index) => (
@@ -137,7 +149,7 @@ const GalleryPage = () => {
                       ) : (
                         <img
                           src={cdnUrl(image.src, { width: 600 })}
-                          alt={`${image.category} cleaning example`}
+                          alt={`${CATEGORY_LABELS[image.category] || image.category} example`}
                           className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-700"
                           loading="lazy"
                         />
@@ -201,13 +213,13 @@ const GalleryPage = () => {
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
                 src={cdnUrl(selectedImage.src, { width: 1400 })}
-                alt={selectedImage.category}
+                alt={CATEGORY_LABELS[selectedImage.category] || selectedImage.category}
                 className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               />
             )}
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white font-medium bg-black/50 px-6 py-2 rounded-full backdrop-blur-md">
-              {selectedImage.category}
+              {CATEGORY_LABELS[selectedImage.category] || selectedImage.category}
             </div>
           </motion.div>
         )}

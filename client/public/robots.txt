@@ -15,7 +15,6 @@ Disallow: /api/
 Allow: /services/
 Allow: /blog/
 Allow: /gallery
-Allow: /packages/
 Allow: /about
 Allow: /contact
 Allow: /request-quote
@@ -23,8 +22,11 @@ Allow: /request-quote
 # Sitemap
 Sitemap: https://cleaningduckaustralia.com.au/sitemap.xml
 
-# Allow major AI/LLM crawlers
+# Allow major AI/LLM crawlers (GEO optimisation)
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: Google-Extended

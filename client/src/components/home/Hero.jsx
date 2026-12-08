@@ -6,37 +6,37 @@ import { publicAsset } from '../../utils/pathHelpers';
 
 const heroSlides = [
   {
-    url: publicAsset('/images/exterior-house.jpg'),
-    alt: 'Professional exterior house washing',
-    link: '/services/exterior-house-washing',
-  },
-  {
     url: publicAsset('/images/BondEnd of lease/IMG_3067.jpg'),
-    alt: 'Detailed end of lease cleaning',
+    alt: 'Full bond and end of lease kitchen cleaning in Brisbane',
     link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/Exterior Roof/IMG_2788.PNG'),
-    alt: 'Pressure washing roof and solar panels',
-    link: '/services/roof-cleaning',
+    url: publicAsset('/images/BondEnd of lease/IMG_3259.jpg'),
+    alt: 'Real estate inspection-ready bond cleaning with 100% bond-back guarantee',
+    link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
-    alt: 'Professional carpet steam cleaning',
-    link: '/services/carpet-cleaning',
+    url: publicAsset('/images/BondEnd of lease/IMG_2811.jpg'),
+    alt: 'Spotless end of lease bathroom and fixture bond clean',
+    link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/Exterior Drivwway/e8b10b9b-721e-4c77-b6ae-57bd5c2d8f42.JPG'),
-    alt: 'Driveway pressure cleaning',
-    link: '/services/pressure-cleaning',
+    url: publicAsset('/images/Post construction/IMG_3239.jpg'),
+    alt: 'Pre-construction and post-construction builder cleaning specialists',
+    link: '/services/post-construction-cleaning',
+  },
+  {
+    url: publicAsset('/images/BondEnd of lease/IMG_3398.jpg'),
+    alt: 'Full bond clean across Brisbane, Gold Coast and Sunshine Coast',
+    link: '/services/end-of-lease-cleaning',
   },
 ];
 
 const trustBadges = [
+  { icon: '🛡️', text: '100% Full Bond-Back Guarantee' },
   { icon: '⭐', text: '5-Star Google Rated' },
-  { icon: '🛡️', text: 'Fully Insured' },
-  { icon: '✅', text: '745+ Jobs Done' },
-  { icon: '🗓️', text: 'Trusted Since 2024' },
+  { icon: '✅', text: 'REIQ-Approved Checklist' },
+  { icon: '🏗️', text: 'Pre & Post-Construction Pros' },
 ];
 
 const Hero = () => {
@@ -70,24 +70,24 @@ const Hero = () => {
               src={heroSlides[current].url}
               alt={heroSlides[current].alt}
               className="w-full h-full object-cover transform-gpu"
-              loading={current === 0 ? "eager" : "lazy"}
-              fetchPriority={current === 0 ? "high" : "low"}
+              loading={current === 0 ? 'eager' : 'lazy'}
+              fetchPriority={current === 0 ? 'high' : 'low'}
               decoding="async"
-              onError={(e) => { e.target.src = publicAsset('/images/exterior-house.jpg'); }}
+              onError={(e) => { e.target.src = publicAsset('/images/BondEnd of lease/IMG_3067.jpg'); }}
             />
           </motion.div>
         </AnimatePresence>
 
         {/* Dark overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/35" />
         {/* Orange brand accent overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-orange-900/20 via-transparent to-black/60" />
-        
+        <div className="absolute inset-0 bg-gradient-to-b from-orange-900/25 via-transparent to-black/65" />
+
         {/* Clickable overlay link */}
-        <Link 
-          to={heroSlides[current].link} 
-          className="absolute inset-0 z-10" 
-          aria-label={`View ${heroSlides[current].alt}`} 
+        <Link
+          to={heroSlides[current].link}
+          className="absolute inset-0 z-10"
+          aria-label={`View ${heroSlides[current].alt}`}
         />
       </div>
 
@@ -108,7 +108,7 @@ const Hero = () => {
       </div>
 
       {/* Hero content */}
-      <div className="container-custom relative z-10 text-center py-32">
+      <div className="container-custom relative z-20 text-center py-32 pointer-events-none">
         {/* Logo mark */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -131,8 +131,8 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="flex items-center justify-center gap-2 mb-5"
         >
-          <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-500/20 backdrop-blur-sm border border-orange-400/40 text-orange-300 text-sm font-medium tracking-wide">
-            ✨ Brisbane's Trusted Cleaning Experts
+          <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-500/25 backdrop-blur-sm border border-orange-400/50 text-orange-200 text-sm font-semibold tracking-wide">
+            🛡️ 100% Full Bond-Back Guarantee · Brisbane, Gold Coast &amp; Sunshine Coast
           </span>
         </motion.div>
 
@@ -144,22 +144,23 @@ const Hero = () => {
           className="hero-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 max-w-5xl mx-auto"
           data-speakable="true"
         >
-          Professional{' '}
+          Brisbane, Gold Coast &amp; Sunshine Coast&apos;s{' '}
           <span className="text-orange-400">
-            Cleaning Services
-          </span>{' '}
-          In Brisbane &amp; All over QLD
+            Full Bond Cleaners
+          </span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-white/85 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
           data-speakable="true"
         >
-          Discover the difference our expert cleaning services can make. Commercial-grade
-          equipment, proven results — no stain, dirt, or grime is too tough for us.
+          Specialists in <strong>Bond / End of Lease Cleaning</strong> with a{' '}
+          <strong>100% Full Bond-Back Guarantee</strong>, alongside{' '}
+          <strong>Pre-Construction</strong> and <strong>Post-Construction Cleaning</strong>{' '}
+          across all Brisbane, Gold Coast &amp; Sunshine Coast suburbs.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -167,13 +168,13 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 flex-wrap"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 flex-wrap pointer-events-auto"
         >
           <Link to="/request-quote" className="btn-primary btn-lg group w-full sm:w-auto">
             <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
             </svg>
-            Get Free Quote
+            Get Free Bond Quote
           </Link>
           <a href={BRAND.phoneHref.primary} className="btn-outline btn-lg group w-full sm:w-auto">
             <svg className="w-5 h-5 transition-transform group-hover:rotate-12" fill="currentColor" viewBox="0 0 24 24">
@@ -188,12 +189,12 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-wrap items-center justify-center gap-4 md:gap-6"
+          className="flex flex-wrap items-center justify-center gap-3 md:gap-5"
         >
           {trustBadges.map(({ icon, text }) => (
             <div
               key={text}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-white text-sm font-medium"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-medium"
             >
               <span>{icon}</span>
               <span>{text}</span>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BRAND, NAV_LINKS } from '../../utils/constants';
+import { BRAND, NAV_LINKS, SUBURB_REGIONS } from '../../utils/constants';
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -17,13 +17,17 @@ const Footer = () => {
               <img src={BRAND.logoUrl} alt="Cleaning Duck Australia" className="w-12 h-12 rounded-full object-cover ring-2 ring-white/20" width="48" height="48" loading="lazy" />
               <div>
                 <div className="text-white font-bold leading-tight">Cleaning Duck Australia</div>
-                <div className="text-white/50 text-xs">Professional Cleaning Services</div>
+                <div className="text-orange-200 text-xs">Full Bond &amp; Construction Cleaners</div>
               </div>
             </Link>
-            <p className="text-white/60 text-sm leading-relaxed mb-5">
-              Trusted cleaning professionals serving Brisbane and All over QLD since 2024.
-              745+ satisfied clients. 5-star Google rated.
+            <p className="text-white/70 text-sm leading-relaxed mb-4">
+              Brisbane, Gold Coast &amp; Sunshine Coast&apos;s trusted Full Bond Cleaners with a{' '}
+              <strong className="text-white">100% Full Bond-Back Guarantee</strong>. Specialising in
+              Bond / End of Lease, Pre-Construction &amp; Post-Construction Cleaning.
             </p>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 mb-5">
+              ✅ 100% Full Bond-Back Guarantee
+            </span>
             {/* Social icons */}
             <div className="flex gap-3">
               {[
@@ -47,29 +51,50 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Column 2 — Services */}
+          {/* Column 2 — Specialist Services & Quick Links */}
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5">Our Services</h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2.5 mb-6">
               {services.map((s) => (
                 <li key={s.href}>
-                  <Link to={s.href} className="text-white/60 text-sm hover:text-accent transition-colors duration-200 flex items-center gap-2 group">
-                    <span className="w-1 h-1 rounded-full bg-accent/50 group-hover:bg-accent transition-colors" />
+                  <Link to={s.href} className="text-white/75 text-sm hover:text-accent transition-colors duration-200 flex items-center gap-2 group">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent/70 group-hover:bg-accent transition-colors" />
                     {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h4 className="text-white/70 font-semibold text-xs uppercase tracking-wider mb-3">Quick Links</h4>
+            <ul className="space-y-2">
+              {[
+                { label: 'Get Free Quote', href: '/request-quote' },
+                { label: 'Work Gallery', href: '/gallery' },
+                { label: 'Suburb Guides & Blog', href: '/blog' },
+                { label: 'About Us', href: '/about' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link to={link.href} className="text-white/60 text-sm hover:text-accent transition-colors duration-200 flex items-center gap-2">
+                    <span className="w-1 h-1 rounded-full bg-white/40" />
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3 — Service Areas */}
+          {/* Column 3 — Service Areas & Suburbs */}
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5">Service Areas</h3>
-            <ul className="space-y-2.5">
-              {BRAND.serviceAreas.map((area) => (
-                <li key={area} className="flex items-center gap-2 text-white/60 text-sm">
-                  <span className="w-1 h-1 rounded-full bg-accent/50 flex-shrink-0" />
-                  {area}
+            <ul className="space-y-3.5">
+              {SUBURB_REGIONS.map((item) => (
+                <li key={item.region} className="text-white/70 text-xs leading-relaxed">
+                  <div className="text-white font-semibold text-sm flex items-center gap-2 mb-0.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                    {item.region}
+                  </div>
+                  <p className="text-white/55 pl-3.5">
+                    {item.suburbs.slice(0, 6).join(', ')} &amp; surrounds
+                  </p>
                 </li>
               ))}
             </ul>
@@ -82,7 +107,7 @@ const Footer = () => {
               {[
                 { icon: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z', text: BRAND.phone.primary, href: BRAND.phoneHref.primary },
                 { icon: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z', text: BRAND.email, href: `mailto:${BRAND.email}` },
-                { icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z', text: BRAND.address, href: BRAND.googleMapsUrl },
+                { icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z', text: 'Brisbane · Gold Coast · Sunshine Coast', href: BRAND.googleMapsUrl },
               ].map(({ icon, text, href }) => (
                 <li key={text}>
                   <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className="flex items-start gap-3 text-white/60 text-sm hover:text-accent transition-colors group">
@@ -122,7 +147,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container-custom py-5 flex flex-col items-center justify-center">
           <p className="text-white/40 text-xs text-center">
-            © {year} Cleaning Duck Australia · ABN {BRAND.abn}. All rights reserved.
+            © {year} Cleaning Duck Australia · ABN {BRAND.abn}. Full Bond Cleaning, Pre-Construction &amp; Post-Construction Cleaning Specialists.
           </p>
         </div>
       </div>

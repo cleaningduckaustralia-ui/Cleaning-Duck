@@ -7,7 +7,6 @@ import GalleryMarquee from '../components/home/GalleryMarquee';
 import TestimonialsSlider from '../components/home/TestimonialsSlider';
 import ServiceAreasSection from '../components/home/ServiceAreasSection';
 import FAQAccordion from '../components/home/FAQAccordion';
-
 import CTABanner from '../components/home/CTABanner';
 import { generateBreadcrumbSchema } from '../utils/seoData';
 
@@ -18,8 +17,19 @@ const HomePage = () => {
     <>
       <SEOHead
         title={null}
-        description="Professional cleaning services in Brisbane & All over QLD. Carpet cleaning, bond cleaning, roof washing, upholstery, gutter & pressure cleaning. 5-star rated. Call 0430 614 643 for a free quote."
-        keywords={['cleaning services Brisbane', 'carpet cleaning Brisbane', 'bond cleaning Brisbane', 'roof cleaning Brisbane', 'pressure cleaning Brisbane', 'upholstery cleaning Brisbane', 'gutter cleaning Brisbane']}
+        description="Brisbane, Gold Coast & Sunshine Coast's trusted Full Bond Cleaners with a 100% Full Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Pre-Construction Cleaning & Post-Construction Cleaning. Call 0430 614 643."
+        keywords={[
+          'full bond cleaner Brisbane',
+          'bond cleaning Brisbane',
+          'end of lease cleaning Brisbane',
+          '100% bond back guarantee',
+          'bond cleaning Gold Coast',
+          'bond cleaning Sunshine Coast',
+          'pre construction cleaning Brisbane',
+          'post construction cleaning Brisbane',
+          'builder clean Gold Coast',
+          'builder clean Sunshine Coast',
+        ]}
         canonical="/"
         structuredData={[breadcrumb]}
         speakableSelectors={['.hero-headline', '[data-speakable="true"]', '.section-title']}
@@ -33,7 +43,6 @@ const HomePage = () => {
         <TestimonialsSlider />
         <ServiceAreasSection />
         <FAQAccordion limit={6} featured />
-
         <CTABanner />
       </main>
     </>

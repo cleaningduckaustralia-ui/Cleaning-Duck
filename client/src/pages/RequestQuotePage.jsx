@@ -13,9 +13,9 @@ const RequestQuotePage = () => {
   return (
     <>
       <SEOHead
-        title="Request a Free Quote | Cleaning Duck Australia Brisbane"
-        description="Get your free, no-obligation cleaning quote from Cleaning Duck Australia. Bond cleaning, carpet, roof, upholstery & more across Brisbane, Logan, Gold Coast & Sunshine Coast."
-        keywords={['free cleaning quote Brisbane', 'carpet cleaning quote', 'bond cleaning quote Brisbane', 'roof cleaning quote Brisbane']}
+        title="Request a Free Bond or Construction Cleaning Quote | Cleaning Duck Australia"
+        description="Get your free, no-obligation quote for Bond / End of Lease Cleaning (100% Full Bond-Back Guarantee), Pre-Construction, or Post-Construction Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        keywords={['free bond cleaning quote Brisbane', 'end of lease quote Gold Coast', 'post construction cleaning quote Sunshine Coast']}
         canonical="/request-quote"
         structuredData={[breadcrumb]}
       />

@@ -47,9 +47,9 @@ const ContactPage = () => {
   return (
     <>
       <SEOHead
-        title="Contact Us | Cleaning Duck Australia Brisbane"
-        description="Get in touch with Cleaning Duck Australia. Call 0430 614 643, WhatsApp, or fill our contact form. We respond within 2 business hours. Serving Brisbane & All over QLD."
-        keywords={['contact cleaning duck australia', 'Brisbane cleaning service contact', 'cleaning quote Brisbane']}
+        title="Contact Us | Full Bond & Construction Cleaners Brisbane, Gold Coast & Sunshine Coast"
+        description="Contact Cleaning Duck Australia for Bond / End of Lease Cleaning (100% Full Bond-Back Guarantee), Pre-Construction, or Post-Construction Cleaning across Brisbane, Gold Coast & Sunshine Coast. Call 0430 614 643."
+        keywords={['contact cleaning duck australia', 'bond cleaner contact Brisbane', 'construction cleaning quote Gold Coast', 'bond cleaning Sunshine Coast']}
         canonical="/contact"
         structuredData={[breadcrumb]}
       />

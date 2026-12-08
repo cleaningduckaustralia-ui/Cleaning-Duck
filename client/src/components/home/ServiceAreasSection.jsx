@@ -1,64 +1,11 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
-import { BRAND } from '../../utils/constants';
-
-const areas = [
-  {
-    name: 'Brisbane',
-    desc: 'CBD, Southside, Northside, Eastern & Western suburbs',
-    suburbs: '130+ suburbs',
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Logan',
-    desc: 'Logan Central, Springwood, Beenleigh, Loganholme & surrounds',
-    suburbs: '40+ suburbs',
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Ipswich',
-    desc: 'Ipswich CBD, Springfield, Redbank Plains, Goodna & surrounds',
-    suburbs: '35+ suburbs',
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Gold Coast',
-    desc: 'Surfers Paradise, Broadbeach, Robina, Coomera & northern GC',
-    suburbs: '60+ suburbs',
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Sunshine Coast',
-    desc: 'Noosa, Maroochydore, Caloundra, Nambour & surrounding suburbs',
-    suburbs: '50+ suburbs',
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-      </svg>
-    ),
-  },
-];
+import { BRAND, SUBURB_REGIONS } from '../../utils/constants';
 
 const stats = [
-  { value: '315+', label: 'Suburbs Covered' },
-  { value: '745+', label: 'Jobs Completed' },
+  { value: '300+', label: 'SEQ Suburbs Covered' },
+  { value: '100%', label: 'Full Bond-Back Guarantee' },
   { value: '5 ★', label: 'Google Rating' },
 ];
 
@@ -83,7 +30,6 @@ const ServiceAreasSection = () => {
           className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full opacity-30"
           style={{ background: 'radial-gradient(circle, #fdba74 0%, transparent 70%)' }}
         />
-        {/* Subtle dot grid */}
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{
@@ -103,23 +49,18 @@ const ServiceAreasSection = () => {
         >
           <span className="section-label">📍 Where We Work</span>
 
-          <h2
-            className="section-title mt-3 mb-0 max-w-4xl mx-auto leading-tight"
-          >
-            From Brisbane to the Gold Coast and up to the{' '}
-            <span className="text-accent">Sunshine Coast</span> — our professional cleaning teams
-            are ready to serve you{' '}
-            <span className="relative inline-block">
-              <span className="relative z-10 text-accent">across All over QLD.</span>
-              <span
-                className="absolute bottom-1 left-0 right-0 h-2 -z-0 rounded"
-                style={{ background: 'rgba(234,88,12,0.12)' }}
-              />
-            </span>
+          <h2 className="section-title mt-3 mb-0 max-w-4xl mx-auto leading-tight">
+            Full Bond Cleaners &amp; Construction Cleaning Across{' '}
+            <span className="text-accent">Brisbane</span>,{' '}
+            <span className="text-accent">Gold Coast</span> &amp;{' '}
+            <span className="text-accent">Sunshine Coast</span>
           </h2>
+          <p className="section-subtitle mx-auto mt-4">
+            Local teams servicing apartments, family homes, and construction sites in every major suburb across South East Queensland.
+          </p>
 
           {/* Inline stats */}
-          <div className="flex flex-wrap items-center justify-center gap-6 mt-10">
+          <div className="flex flex-wrap items-center justify-center gap-6 mt-8">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}
@@ -135,36 +76,47 @@ const ServiceAreasSection = () => {
           </div>
         </motion.div>
 
-        {/* ── Area Cards ── */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
-          {areas.map((area, i) => (
+        {/* ── 3 Flagship Region Cards with Suburb Tags ── */}
+        <div className="grid lg:grid-cols-3 gap-6 mb-14">
+          {SUBURB_REGIONS.map((region, i) => (
             <motion.div
-              key={area.name}
+              key={region.region}
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 + i * 0.09 }}
-              whileHover={{ y: -4, scale: 1.02 }}
-              className="group relative bg-white rounded-2xl p-6 border border-orange-100 shadow-sm hover:shadow-lg hover:border-orange-300 transition-all duration-300 cursor-default overflow-hidden"
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
+              className="group relative bg-white rounded-3xl p-6 border border-orange-100 shadow-sm hover:shadow-xl hover:border-orange-300 transition-all duration-300 overflow-hidden flex flex-col"
             >
-              {/* Top accent bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-gradient-to-r from-orange-400 to-amber-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r from-orange-400 to-amber-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-              <div className="flex items-start gap-4">
-                {/* Pin icon */}
-                <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-orange-50 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all duration-300 shadow-sm">
-                  {area.icon}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2 mb-1 flex-wrap">
-                    <h3 className="font-bold text-primary text-base group-hover:text-accent transition-colors duration-200">
-                      {area.name}
-                    </h3>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-accent border border-orange-200 whitespace-nowrap">
-                      {area.suburbs}
-                    </span>
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-orange-50 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                    </svg>
                   </div>
-                  <p className="text-neutral-500 text-sm leading-relaxed">{area.desc}</p>
+                  <h3 className="font-bold text-primary text-lg group-hover:text-accent transition-colors">
+                    {region.region}
+                  </h3>
                 </div>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-accent border border-orange-200 whitespace-nowrap">
+                  {region.suburbsCount}
+                </span>
+              </div>
+
+              <p className="text-neutral-500 text-xs leading-relaxed mb-4">
+                {region.shortDesc}
+              </p>
+
+              <div className="flex flex-wrap gap-1.5 mt-auto">
+                {region.suburbs.map((suburb) => (
+                  <span
+                    key={suburb}
+                    className="text-xs px-2.5 py-1 rounded-full bg-orange-50/70 text-neutral-700 border border-orange-100"
+                  >
+                    {suburb}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}
@@ -177,7 +129,6 @@ const ServiceAreasSection = () => {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="flex flex-col items-center gap-5"
         >
-          {/* Primary button */}
           <Link
             to="/request-quote"
             className="group inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-bold text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
@@ -186,32 +137,21 @@ const ServiceAreasSection = () => {
               boxShadow: '0 6px 24px rgba(234,88,12,0.28)',
             }}
           >
-            <svg
-              className="w-5 h-5 transition-transform group-hover:scale-110"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
             </svg>
             Get Your Free Quote
-            <svg
-              className="w-4 h-4 transition-transform group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </Link>
 
-          {/* Divider */}
           <div className="flex items-center gap-4 w-full max-w-xs">
             <div className="flex-1 h-px bg-orange-200" />
             <span className="text-xs text-neutral-400">or call us directly</span>
             <div className="flex-1 h-px bg-orange-200" />
           </div>
 
-          {/* Phone button */}
           <div className="flex justify-center">
             <a
               href={BRAND.phoneHref.primary}

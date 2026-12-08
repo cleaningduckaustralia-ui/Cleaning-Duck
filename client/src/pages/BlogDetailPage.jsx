@@ -5,24 +5,7 @@ import SEOHead from '../components/common/SEOHead';
 import { generateBreadcrumbSchema, generateBlogPostingSchema } from '../utils/seoData';
 import api from '../services/api';
 import { BRAND } from '../utils/constants';
-import { publicAsset } from '../utils/pathHelpers';
-
-// Map blog tags to contextually relevant photos
-const getBlogImage = (blog) => {
-  if (blog.featuredImage?.url) return blog.featuredImage.url;
-  const tags = (blog.tags || []).map(t => t.toLowerCase()).join(' ');
-  if (tags.includes('carpet')) return publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg');
-  if (tags.includes('upholstery') || tags.includes('sofa')) return publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg');
-  if (tags.includes('bond') || tags.includes('lease') || tags.includes('moving')) return publicAsset('/images/BondEnd of lease/IMG_3067.jpg');
-  if (tags.includes('roof')) return publicAsset('/images/Exterior Roof/IMG_2788.PNG');
-  if (tags.includes('gutter')) return publicAsset('/images/Exterior Gutter/29768303-e678-4624-aba9-ed2acb7d2dd7.JPG');
-  if (tags.includes('solar')) return publicAsset('/images/Exterior Solar/05a118f6-76ce-4a1e-a0c6-5aa514cca7e3.JPG');
-  if (tags.includes('driveway') || tags.includes('pressure')) return publicAsset('/images/Exterior Drivwway/80fff1e8-5098-4dde-ad47-45b979652525.JPG');
-  if (tags.includes('post') || tags.includes('construction')) return publicAsset('/images/Post construction/IMG_3239.jpg');
-  if (tags.includes('pre-sale') || tags.includes('presale') || tags.includes('real estate')) return publicAsset('/images/Presale/IMG_3341.jpg');
-  if (tags.includes('exterior') || tags.includes('house wash')) return publicAsset('/images/exterior-house.jpg');
-  return publicAsset('/images/BondEnd of lease/IMG_2811.jpg');
-};
+import { STATIC_BLOGS, getBlogImage } from '../data/blogsData';
 
 const BlogDetailPage = () => {
   const { slug } = useParams();
@@ -31,16 +14,19 @@ const BlogDetailPage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
+    const localMatch = STATIC_BLOGS.find((b) => b.slug === slug);
+
     const fetchBlog = async () => {
       try {
         const { data } = await api.get(`/blogs/${slug}`);
         setBlog(data.data);
-        
-        // Fetch recent blogs for the sidebar
-        const recentRes = await api.get('/blogs?limit=3');
-        setRecentBlogs(recentRes.data.data.filter(b => b.slug !== slug).slice(0, 3));
-      } catch (err) {
-        console.error('Failed to fetch blog', err);
+        const recentRes = await api.get('/blogs?limit=4');
+        const list = (recentRes.data.data || []).filter((b) => b.slug !== slug);
+        setRecentBlogs(list.length ? list.slice(0, 3) : STATIC_BLOGS.filter((b) => b.slug !== slug).slice(0, 3));
+      } catch {
+        setBlog(localMatch || null);
+        setRecentBlogs(STATIC_BLOGS.filter((b) => b.slug !== slug).slice(0, 3));
       } finally {
         setLoading(false);
       }
@@ -80,20 +66,21 @@ const BlogDetailPage = () => {
         modifiedTime={blog.updatedAt || blog.createdAt}
         structuredData={[breadcrumb, blogPosting]}
         type="article"
+        speakableSelectors={['h1', '.prose h2', '.prose p']}
       />
 
       {/* Hero Section */}
       <div className="relative min-h-[400px] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src={getBlogImage(blog)}
+            src={blogImage}
             alt={blog.title}
             className="w-full h-full object-cover"
             loading="eager"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
-        
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/25" />
+
         <div className="container-custom relative z-10 pb-16 pt-24">
           <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex items-center gap-2 text-sm text-white/60">
@@ -108,7 +95,7 @@ const BlogDetailPage = () => {
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             {blog.tags?.length > 0 && (
               <div className="flex gap-2 flex-wrap mb-4">
-                {blog.tags.map(tag => (
+                {blog.tags.map((tag) => (
                   <span key={tag} className="bg-orange-500/20 text-orange-300 border border-orange-500/30 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm">
                     {tag}
                   </span>
@@ -123,12 +110,12 @@ const BlogDetailPage = () => {
                 <span className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold">
                   {blog.author?.name?.charAt(0) || 'C'}
                 </span>
-                <span>{blog.author?.name || 'Cleaning Duck'}</span>
+                <span>{blog.author?.name || 'Cleaning Duck Australia'}</span>
               </div>
               <span>•</span>
               <span>{new Date(blog.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
               <span>•</span>
-              <span>{blog.views || 0} Views</span>
+              <span>{blog.readTime || 5} min read</span>
             </div>
           </motion.div>
         </div>
@@ -138,14 +125,29 @@ const BlogDetailPage = () => {
       <section className="section bg-neutral-50">
         <div className="container-custom">
           <div className="grid lg:grid-cols-3 gap-12">
-            
+
             {/* Left - Article */}
             <div className="lg:col-span-2">
               <div className="bg-white rounded-3xl p-6 md:p-10 shadow-soft border border-neutral-100">
-                <div 
+                <div
                   className="prose prose-lg md:prose-xl max-w-none prose-headings:text-neutral-800 prose-a:text-orange-600 hover:prose-a:text-orange-500 prose-img:rounded-2xl"
                   dangerouslySetInnerHTML={{ __html: blog.content }}
                 />
+
+                {/* In-article Bond Guarantee CTA */}
+                <div className="mt-10 p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="font-bold text-neutral-800 text-lg">
+                      🛡️ Need a Guaranteed Bond or Construction Clean?
+                    </div>
+                    <p className="text-neutral-600 text-sm mt-1">
+                      Servicing Brisbane, Gold Coast &amp; Sunshine Coast with our 100% Full Bond-Back Guarantee.
+                    </p>
+                  </div>
+                  <Link to="/request-quote" className="btn-primary whitespace-nowrap">
+                    Get Free Quote
+                  </Link>
+                </div>
               </div>
 
               {/* Share block */}
@@ -162,11 +164,15 @@ const BlogDetailPage = () => {
 
             {/* Right - Sidebar */}
             <div className="space-y-8">
-              {/* Quick Quote Widget */}
               <div className="rounded-3xl overflow-hidden shadow-xl" style={{ background: 'linear-gradient(135deg, #7c3200, #c05411)' }}>
                 <div className="p-6">
-                  <h3 className="text-white font-bold text-xl mb-3">Need Professional Cleaning?</h3>
-                  <p className="text-white/80 text-sm mb-6">Get your home or business looking pristine with our expert team.</p>
+                  <span className="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 text-orange-100 px-3 py-1 rounded-full mb-3">
+                    100% Bond-Back Guarantee
+                  </span>
+                  <h3 className="text-white font-bold text-xl mb-3">Book Your Full Bond or Builder Clean</h3>
+                  <p className="text-white/80 text-sm mb-6">
+                    Fast quotes across Brisbane, Gold Coast &amp; Sunshine Coast suburbs.
+                  </p>
                   <Link to="/request-quote" className="block w-full text-center bg-white text-orange-700 font-bold py-3 rounded-xl hover:bg-orange-50 transition-colors shadow-lg">
                     Request Free Quote
                   </Link>
@@ -176,16 +182,32 @@ const BlogDetailPage = () => {
                 </div>
               </div>
 
+              {/* Specialist Services Links */}
+              <div className="bg-white rounded-3xl p-6 shadow-soft border border-neutral-100">
+                <h3 className="font-bold text-lg text-neutral-800 mb-4">Our Specialist Services</h3>
+                <div className="space-y-2">
+                  {[
+                    { label: 'Bond / End of Lease Cleaning', to: '/services/end-of-lease-cleaning' },
+                    { label: 'Pre-Construction Cleaning', to: '/services/pre-construction-cleaning' },
+                    { label: 'Post-Construction Cleaning', to: '/services/post-construction-cleaning' },
+                  ].map((s) => (
+                    <Link key={s.to} to={s.to} className="block p-3 rounded-xl bg-orange-50/60 hover:bg-orange-100 text-sm font-semibold text-neutral-700 hover:text-orange-700 transition-colors">
+                      {s.label} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               {/* Recent Posts */}
               {recentBlogs.length > 0 && (
                 <div className="bg-white rounded-3xl p-6 shadow-soft border border-neutral-100">
-                  <h3 className="font-bold text-lg text-neutral-800 mb-5">Recent Articles</h3>
+                  <h3 className="font-bold text-lg text-neutral-800 mb-5">Related Articles</h3>
                   <div className="space-y-5">
-                    {recentBlogs.map(rb => (
-                      <Link key={rb._id} to={`/blog/${rb.slug}`} className="group flex gap-4">
+                    {recentBlogs.map((rb) => (
+                      <Link key={rb._id || rb.slug} to={`/blog/${rb.slug}`} className="group flex gap-4">
                         <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
-                          <img 
-                            src={getBlogImage(rb)} 
+                          <img
+                            src={getBlogImage(rb)}
                             alt={rb.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           />
@@ -195,7 +217,7 @@ const BlogDetailPage = () => {
                             {rb.title}
                           </h4>
                           <p className="text-xs text-neutral-400">
-                            {new Date(rb.createdAt).toLocaleDateString()}
+                            {new Date(rb.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </p>
                         </div>
                       </Link>

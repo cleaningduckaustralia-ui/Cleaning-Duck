@@ -1,7 +1,9 @@
-// Brand constants (extracted from cleaningduckaustralia.com.au)
+// Brand constants (Cleaning Duck Australia)
 export const BRAND = {
   name: 'Cleaning Duck Australia',
-  tagline: 'Professional Cleaning Services In Brisbane & All over QLD',
+  tagline: 'Full Bond Cleaning Specialists in Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee',
+  description:
+    'Trusted Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Pre-Construction Cleaning & Post-Construction Cleaning.',
   abn: '89 383 045 240',
   phone: { primary: '0430 614 643' },
   phoneHref: { primary: 'tel:0430614643' },
@@ -10,7 +12,7 @@ export const BRAND = {
   address: 'Brisbane, Queensland, Australia',
   businessHours: 'Mon–Sat: 7:00am – 5:00pm',
   googleReviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJIyityxQbHwQR55-2nOHlIwE',
-  serviceAreas: ['Brisbane', 'Logan', 'Ipswich', 'Gold Coast', 'Sunshine Coast'],
+  serviceAreas: ['Brisbane', 'Gold Coast', 'Sunshine Coast', 'Logan', 'Ipswich'],
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cleaning+Duck+Australia+Brisbane&query_place_id=ChIJIyityxQbHwQR55-2nOHlIwE',
   googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJIyityxQbHwQR55-2nOHlIwE',
   logoUrl: '/logo.png',
@@ -21,22 +23,52 @@ export const BRAND = {
   },
 };
 
+// Key South East Queensland suburbs for Local SEO & GEO
+export const SUBURB_REGIONS = [
+  {
+    region: 'Brisbane & Greater Brisbane',
+    shortDesc: 'CBD, Inner City, Northside, Southside, Eastern & Western Suburbs, Logan & Ipswich',
+    suburbsCount: '180+ suburbs',
+    suburbs: [
+      'Brisbane CBD', 'New Farm', 'Teneriffe', 'Fortitude Valley', 'West End',
+      'South Brisbane', 'Kangaroo Point', 'Paddington', 'Toowong', 'Indooroopilly',
+      'Chermside', 'Aspley', 'North Lakes', 'Carindale', 'Mount Gravatt',
+      'Sunnybank', 'Annerley', 'Coorparoo', 'Wynnum', 'Springwood', 'Springfield',
+    ],
+  },
+  {
+    region: 'Gold Coast',
+    shortDesc: 'Coastal high-rises, family homes, new estates & commercial builds from Coomera to Coolangatta',
+    suburbsCount: '65+ suburbs',
+    suburbs: [
+      'Surfers Paradise', 'Broadbeach', 'Southport', 'Main Beach', 'Robina',
+      'Varsity Lakes', 'Burleigh Heads', 'Mermaid Beach', 'Palm Beach', 'Coolangatta',
+      'Coomera', 'Upper Coomera', 'Helensvale', 'Hope Island', 'Nerang', 'Mudgeeraba',
+    ],
+  },
+  {
+    region: 'Sunshine Coast',
+    shortDesc: 'Coastal apartments, master-planned estates & renovations from Caloundra to Noosa',
+    suburbsCount: '55+ suburbs',
+    suburbs: [
+      'Maroochydore', 'Mooloolaba', 'Caloundra', 'Aura (Caloundra South)', 'Birtinya',
+      'Kawana Waters', 'Buderim', 'Sippy Downs', 'Noosa Heads', 'Noosaville',
+      'Coolum Beach', 'Peregian Springs', 'Nambour', 'Bli Bli', 'Currimundi',
+    ],
+  },
+];
+
 export const STATS = [
-  { value: 745, suffix: '+', label: 'Jobs Completed' },
-  { value: 10,   suffix: '+', label: 'Expert Technicians' },
-  { value: 745, suffix: '+', label: 'Satisfied Clients' },
-  { value: 5,    suffix: '★', label: 'Google Rating' },
+  { value: 745, suffix: '+', label: 'Bond & Builder Cleans' },
+  { value: 100, suffix: '%', label: 'Bond-Back Guarantee' },
+  { value: 300, suffix: '+', label: 'SEQ Suburbs Covered' },
+  { value: 5,   suffix: '★', label: 'Google Rating' },
 ];
 
 export const SERVICE_SLUGS = [
-  'bond-cleaning',
-  'carpet-cleaning',
-  'upholstery-cleaning',
-  'exterior-house-washing',
-  'roof-cleaning',
-  'pressure-cleaning',
-  'gutter-cleaning',
-  'solar-panel-cleaning',
+  'end-of-lease-cleaning',
+  'pre-construction-cleaning',
+  'post-construction-cleaning',
 ];
 
 export const NAV_LINKS = [
@@ -44,62 +76,25 @@ export const NAV_LINKS = [
   {
     label: 'Services',
     href: '/services',
-    // grouped: true means the dropdown renders with section headings
-    grouped: true,
-    groups: [
-      {
-        heading: 'Interior',
-        icon: '🏠',
-        items: [
-          { label: 'Carpet Cleaning',     href: '/services/carpet-cleaning' },
-          { label: 'Upholstery Cleaning', href: '/services/upholstery-cleaning' },
-        ],
-      },
-      {
-        heading: 'Exterior',
-        icon: '🏡',
-        items: [
-          { label: 'Roof Washing',               href: '/services/roof-cleaning' },
-          { label: 'House Washing',              href: '/services/exterior-house-washing' },
-          { label: 'Solar Cleaning',             href: '/services/solar-panel-cleaning' },
-          { label: 'Driveway Pressure Washing',  href: '/services/pressure-cleaning' },
-          { label: 'Gutter Cleaning',            href: '/services/gutter-cleaning' },
-        ],
-      },
-      {
-        heading: 'Packages',
-        icon: '📦',
-        items: [
-          { label: 'P1 – The High Duck',   href: '/packages/high-duck' },
-          { label: 'P2 – The Ground Duck', href: '/packages/ground-duck' },
-          { label: 'P3 – The Full Duck',   href: '/packages/full-duck' },
-        ],
-      },
-      {
-        heading: 'Specialised',
-        icon: '✨',
-        items: [
-          { label: 'End of Lease / Bond Cleaning', href: '/services/end-of-lease-cleaning' },
-          { label: 'Post Construction Cleaning',   href: '/services/post-construction-cleaning' },
-          { label: 'Pre Sale Cleaning',            href: '/services/pre-sale-cleaning' },
-        ],
-      },
-    ],
-    // flat children kept for mobile menu fallback
     children: [
-      { label: 'Carpet Cleaning',               href: '/services/carpet-cleaning' },
-      { label: 'Upholstery Cleaning',           href: '/services/upholstery-cleaning' },
-      { label: 'Roof Washing',                  href: '/services/roof-cleaning' },
-      { label: 'House Washing',                 href: '/services/exterior-house-washing' },
-      { label: 'Solar Cleaning',                href: '/services/solar-panel-cleaning' },
-      { label: 'Driveway Pressure Washing',     href: '/services/pressure-cleaning' },
-      { label: 'Gutter Cleaning',               href: '/services/gutter-cleaning' },
-      { label: 'P1 – The High Duck',            href: '/packages/high-duck' },
-      { label: 'P2 – The Ground Duck',          href: '/packages/ground-duck' },
-      { label: 'P3 – The Full Duck',            href: '/packages/full-duck' },
-      { label: 'End of Lease / Bond Cleaning',  href: '/services/end-of-lease-cleaning' },
-      { label: 'Post Construction Cleaning',    href: '/services/post-construction-cleaning' },
-      { label: 'Pre Sale Cleaning',             href: '/services/pre-sale-cleaning' },
+      {
+        label: 'Bond / End of Lease Cleaning',
+        href: '/services/end-of-lease-cleaning',
+        badge: '100% Bond-Back Guarantee',
+        icon: '🏠',
+      },
+      {
+        label: 'Pre-Construction Cleaning',
+        href: '/services/pre-construction-cleaning',
+        badge: 'Site & Pre-Build Prep',
+        icon: '📐',
+      },
+      {
+        label: 'Post-Construction Cleaning',
+        href: '/services/post-construction-cleaning',
+        badge: 'Handover Builder Clean',
+        icon: '🏗️',
+      },
     ],
   },
   { label: 'About Us', href: '/about' },
@@ -112,21 +107,16 @@ export const PROPERTY_TYPES = [
   { value: 'house',      label: 'House' },
   { value: 'apartment',  label: 'Apartment / Unit' },
   { value: 'townhouse',  label: 'Townhouse' },
-  { value: 'commercial', label: 'Commercial Property' },
+  { value: 'commercial', label: 'Commercial / Build Site' },
   { value: 'other',      label: 'Other' },
 ];
 
 export const SERVICE_OPTIONS = [
-  'Bond Cleaning / End of Lease',
-  'Carpet Steam Cleaning',
-  'Upholstery Cleaning',
-  'Exterior House Washing',
-  'Roof Cleaning',
-  'Pressure Cleaning',
-  'Gutter Cleaning',
-  'Solar Panel Cleaning',
-  'Full Duck Package',
-  'Multiple Services',
+  'Bond / End of Lease Cleaning (100% Bond-Back Guarantee)',
+  'Pre-Construction Cleaning',
+  'Post-Construction Cleaning (Builder Clean)',
+  'Bond Cleaning + Carpet Steam Clean Add-on',
+  'Pre & Post-Construction Full Package',
 ];
 
 export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
