@@ -9,8 +9,9 @@ import { STATIC_BLOGS, getBlogImage } from '../data/blogsData';
 const FILTER_TABS = [
   'All',
   'Bond Cleaning',
-  'Pre-Construction',
-  'Post-Construction',
+  'Post Construction',
+  'Pre Sale',
+  'Interior',
   'Brisbane',
   'Gold Coast',
   'Sunshine Coast',
@@ -18,7 +19,7 @@ const FILTER_TABS = [
 
 const isFocusedBlog = (blog) => {
   const text = `${blog.title || ''} ${(blog.tags || []).join(' ')}`.toLowerCase();
-  const offTopic = /(roof|gutter|solar|pressure|exterior house|spring cleaning|upholstery|pre-sale|presale|carpet stain)/i;
+  const offTopic = /(roof|gutter|solar|pressure|exterior house|spring cleaning|pre-construction)/i;
   return !offTopic.test(text);
 };
 
@@ -67,13 +68,13 @@ const BlogPage = () => {
   return (
     <>
       <SEOHead
-        title="Bond Cleaning, Pre & Post-Construction Guides | Brisbane, Gold Coast & Sunshine Coast"
-        description="Read expert guides on Full Bond Cleaning (100% Bond-Back Guarantee), Pre-Construction Cleaning & Post-Construction Cleaning across suburbs in Brisbane, Gold Coast & Sunshine Coast."
+        title="Bond Cleaning, Post Construction & Pre Sale Guides | Brisbane, Gold Coast & Sunshine Coast"
+        description="Read expert guides on Bond Cleaning (100% Bond-Back Guarantee), Post Construction Cleaning, Pre Sale Cleaning, and Interior Carpet & Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast."
         keywords={[
           'bond cleaning blog Brisbane',
           'end of lease guide Gold Coast',
           'bond cleaning Sunshine Coast suburbs',
-          'pre construction cleaning guide',
+          'pre sale cleaning guide',
           'post construction cleaning checklist',
         ]}
         canonical="/blog"
@@ -96,7 +97,7 @@ const BlogPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-white mb-4"
           >
-            Bond &amp; Construction Cleaning Blog
+            Bond, Post Construction &amp; Pre Sale Blog
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -104,7 +105,7 @@ const BlogPage = () => {
             transition={{ delay: 0.1 }}
             className="text-white/85 max-w-2xl mx-auto text-lg"
           >
-            Suburb-by-suburb guides on getting 100% of your bond back, plus pre-construction and post-construction cleaning checklists across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Suburb-by-suburb guides on getting your bond back, post-construction builder cleans, pre-sale presentation, and interior carpet &amp; upholstery care across Brisbane, Gold Coast &amp; Sunshine Coast.
           </motion.p>
         </div>
       </section>

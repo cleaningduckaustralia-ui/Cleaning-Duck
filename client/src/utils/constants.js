@@ -1,9 +1,11 @@
+import { publicAsset } from './pathHelpers';
+
 // Brand constants (Cleaning Duck Australia)
 export const BRAND = {
   name: 'Cleaning Duck Australia',
-  tagline: 'Full Bond Cleaning Specialists in Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee',
+  tagline: 'Bond Cleaning Specialists in Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee',
   description:
-    'Trusted Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Pre-Construction Cleaning & Post-Construction Cleaning.',
+    'Trusted Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
   abn: '89 383 045 240',
   phone: { primary: '0430 614 643' },
   phoneHref: { primary: 'tel:0430614643' },
@@ -15,7 +17,7 @@ export const BRAND = {
   serviceAreas: ['Brisbane', 'Gold Coast', 'Sunshine Coast', 'Logan', 'Ipswich'],
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cleaning+Duck+Australia+Brisbane&query_place_id=ChIJIyityxQbHwQR55-2nOHlIwE',
   googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJIyityxQbHwQR55-2nOHlIwE',
-  logoUrl: '/logo.png',
+  logoUrl: publicAsset('/logo.png'),
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61575881576884#',
     instagram: 'https://www.instagram.com/cleaningduck.au/',
@@ -67,8 +69,10 @@ export const STATS = [
 
 export const SERVICE_SLUGS = [
   'end-of-lease-cleaning',
-  'pre-construction-cleaning',
   'post-construction-cleaning',
+  'pre-sale-cleaning',
+  'carpet-cleaning',
+  'upholstery-cleaning',
 ];
 
 export const NAV_LINKS = [
@@ -76,6 +80,51 @@ export const NAV_LINKS = [
   {
     label: 'Services',
     href: '/services',
+    grouped: true,
+    groups: [
+      {
+        heading: 'Core Specialist Services',
+        icon: '✨',
+        items: [
+          {
+            label: 'Bond / End of Lease Cleaning',
+            href: '/services/end-of-lease-cleaning',
+            badge: '100% Bond-Back Guarantee',
+            icon: '🏠',
+          },
+          {
+            label: 'Post Construction Cleaning',
+            href: '/services/post-construction-cleaning',
+            badge: 'Builder Handover Clean',
+            icon: '🏗️',
+          },
+          {
+            label: 'Pre Sale Cleaning',
+            href: '/services/pre-sale-cleaning',
+            badge: 'Open Home & Photo Ready',
+            icon: '🏡',
+          },
+        ],
+      },
+      {
+        heading: 'Interior Services',
+        icon: '🛋️',
+        items: [
+          {
+            label: 'Carpet Cleaning',
+            href: '/services/carpet-cleaning',
+            badge: 'Steam & Stain Removal',
+            icon: '🧹',
+          },
+          {
+            label: 'Upholstery Cleaning',
+            href: '/services/upholstery-cleaning',
+            badge: 'Sofas, Lounges & Chairs',
+            icon: '🛋️',
+          },
+        ],
+      },
+    ],
     children: [
       {
         label: 'Bond / End of Lease Cleaning',
@@ -84,16 +133,28 @@ export const NAV_LINKS = [
         icon: '🏠',
       },
       {
-        label: 'Pre-Construction Cleaning',
-        href: '/services/pre-construction-cleaning',
-        badge: 'Site & Pre-Build Prep',
-        icon: '📐',
+        label: 'Post Construction Cleaning',
+        href: '/services/post-construction-cleaning',
+        badge: 'Builder Handover Clean',
+        icon: '🏗️',
       },
       {
-        label: 'Post-Construction Cleaning',
-        href: '/services/post-construction-cleaning',
-        badge: 'Handover Builder Clean',
-        icon: '🏗️',
+        label: 'Pre Sale Cleaning',
+        href: '/services/pre-sale-cleaning',
+        badge: 'Open Home & Photo Ready',
+        icon: '🏡',
+      },
+      {
+        label: 'Carpet Cleaning',
+        href: '/services/carpet-cleaning',
+        badge: 'Interior Service',
+        icon: '🧹',
+      },
+      {
+        label: 'Upholstery Cleaning',
+        href: '/services/upholstery-cleaning',
+        badge: 'Interior Service',
+        icon: '🛋️',
       },
     ],
   },
@@ -113,10 +174,11 @@ export const PROPERTY_TYPES = [
 
 export const SERVICE_OPTIONS = [
   'Bond / End of Lease Cleaning (100% Bond-Back Guarantee)',
-  'Pre-Construction Cleaning',
-  'Post-Construction Cleaning (Builder Clean)',
-  'Bond Cleaning + Carpet Steam Clean Add-on',
-  'Pre & Post-Construction Full Package',
+  'Post Construction Cleaning (Builder Clean)',
+  'Pre Sale Cleaning',
+  'Carpet Cleaning (Interior)',
+  'Upholstery Cleaning (Interior)',
+  'Bond Cleaning + Carpet Steam Clean Package',
 ];
 
 export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';

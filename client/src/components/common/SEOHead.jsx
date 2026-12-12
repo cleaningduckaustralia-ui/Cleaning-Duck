@@ -5,11 +5,11 @@ const SITE_NAME = 'Cleaning Duck Australia';
 const BASE_URL = 'https://cleaningduckaustralia.com.au';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/images/BondEnd%20of%20lease/IMG_3067.jpg`;
 const DEFAULT_DESC =
-  'Trusted Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Pre-Construction & Post-Construction Cleaning. Call 0430 614 643.';
+  'Trusted Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning. Call 0430 614 643.';
 
 const buildTitle = (rawTitle) => {
   if (!rawTitle) {
-    return `Full Bond Cleaners Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee | ${SITE_NAME}`;
+    return `Bond Cleaners Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee | ${SITE_NAME}`;
   }
   if (rawTitle.includes(SITE_NAME)) return rawTitle;
   return `${rawTitle} | ${SITE_NAME}`;

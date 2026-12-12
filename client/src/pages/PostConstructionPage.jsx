@@ -45,10 +45,10 @@ const PostConstructionPage = () => {
   const [openFaq, setOpenFaq] = useState(0);
 
   const serviceObj = {
-    title: 'Post-Construction Cleaning',
+    title: 'Post Construction Cleaning',
     slug: 'post-construction-cleaning',
     shortDescription: 'Specialist post-construction and builder handover cleaning across Brisbane, Gold Coast & Sunshine Coast.',
-    image: 'https://cleaningduckaustralia.com.au/images/Post%20construction/IMG_3252.jpg',
+    image: 'https://cleaningduckaustralia.com.au/images/Post%20construction/cda-post-01.jpg',
     features: features.map((f) => f.title),
     serviceAreas: BRAND.serviceAreas,
   };
@@ -86,7 +86,7 @@ const PostConstructionPage = () => {
       <div className="page-hero">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={publicAsset('/images/Post construction/IMG_3252.jpg')}
+            src={publicAsset('/images/Post construction/cda-post-01.jpg')}
             alt="Post construction cleaning Brisbane Gold Coast Sunshine Coast"
             className="w-full h-full object-cover"
           />
@@ -253,7 +253,7 @@ const PostConstructionPage = () => {
               .map((img, idx) => (
                 <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                   <img
-                    src={img.src}
+                    src={publicAsset(img.src)}
                     alt={`Post construction cleaning example ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"

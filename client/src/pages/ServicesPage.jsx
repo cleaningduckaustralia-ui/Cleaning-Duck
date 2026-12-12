@@ -11,14 +11,14 @@ const SPECIALIST_SERVICES = [
   {
     slug: 'end-of-lease-cleaning',
     title: 'Bond / End of Lease Cleaning',
-    subtitle: '100% Full Bond-Back Guarantee',
+    subtitle: '100% Bond-Back Guarantee',
     featured: true,
     description:
-      'Our flagship full bond cleaning service designed to pass strict REIQ real estate inspections across Brisbane, Gold Coast & Sunshine Coast. Every room, oven, rangehood, cupboard, window track, and bathroom is deep-cleaned — backed by our 100% Full Bond-Back Guarantee with free 72-hour re-clean.',
+      'Our flagship bond cleaning service designed to pass strict REIQ real estate inspections across Brisbane, Gold Coast & Sunshine Coast. Every room, oven, rangehood, cupboard, window track, and bathroom is deep-cleaned — backed by our 100% Bond-Back Guarantee with free 72-hour re-clean.',
     icon: '🏠',
-    image: publicAsset('/images/BondEnd of lease/IMG_3067.jpg'),
+    image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
     features: [
-      '100% Full Bond-Back Guarantee',
+      '100% Bond-Back Guarantee',
       'REIQ-approved inspection checklist',
       'Oven, rangehood & cabinetry',
       'Bathrooms, grout & shower screens',
@@ -27,32 +27,14 @@ const SPECIALIST_SERVICES = [
     ],
   },
   {
-    slug: 'pre-construction-cleaning',
-    title: 'Pre-Construction Cleaning',
-    subtitle: 'Site & Pre-Build Preparation',
-    featured: false,
-    description:
-      'Specialist pre-construction and pre-renovation cleaning for builders, developers, and property owners. We clear dust, trade debris, and surface residues ahead of fit-out, painting, tiling, cabinetry installation, or stage inspections so your site stays compliant and on schedule.',
-    icon: '📐',
-    image: publicAsset('/images/Post construction/IMG_3241.jpg'),
-    features: [
-      'Pre-build & renovation site prep',
-      'Rough-in & pre-paint dust clear',
-      'Slab & subfloor sweeping/vacuuming',
-      'Existing joinery & frame prep',
-      'Debris & packaging clearance',
-      'Flexible builder scheduling',
-    ],
-  },
-  {
     slug: 'post-construction-cleaning',
-    title: 'Post-Construction Cleaning',
-    subtitle: 'Handover Builder Clean',
+    title: 'Post Construction Cleaning',
+    subtitle: 'Builder Handover Clean',
     featured: false,
     description:
       'Complete builder handover cleaning for new builds, extensions, and renovations. We safely remove fine plaster and silica dust, paint splatters, silicone smears, adhesive stickers, and grout haze so the property is spotless and ready for client handover.',
     icon: '🏗️',
-    image: publicAsset('/images/Post construction/IMG_3239.jpg'),
+    image: publicAsset('/images/Post construction/cda-post-01.jpg'),
     features: [
       'Fine silica & plaster dust removal',
       'Paint splatter & adhesive removal',
@@ -60,6 +42,64 @@ const SPECIALIST_SERVICES = [
       'Tile, timber & grout haze clean',
       'New kitchen & joinery sanitise',
       'Handover-ready final polish',
+    ],
+  },
+  {
+    slug: 'pre-sale-cleaning',
+    title: 'Pre Sale Cleaning',
+    subtitle: 'Open Home & Photo Ready',
+    featured: false,
+    description:
+      'Presentation-ready pre-sale cleaning for homeowners and real estate agents preparing for listing photography, open homes, and buyer inspections across Brisbane, Gold Coast & Sunshine Coast.',
+    icon: '🏡',
+    image: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    features: [
+      'Listing photography presentation',
+      'Deep kitchen & bathroom sparkle',
+      'Windows, glass & tracks clean',
+      'Walls, skirting & fans detailed',
+      'Optional carpet & lounge steam clean',
+      'Fast pre-listing turnaround',
+    ],
+  },
+];
+
+// ─── Interior Services ────────────────────────────────────────────────────────
+const INTERIOR_SERVICES = [
+  {
+    slug: 'carpet-cleaning',
+    title: 'Carpet Cleaning',
+    subtitle: 'Interior · Steam Extraction',
+    featured: false,
+    description:
+      'Professional hot water extraction carpet cleaning removing deep stains, dirt, dust mites, allergens, and pet odours — leaving carpets fresh, sanitised, and fast-drying.',
+    icon: '🧹',
+    image: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
+    features: [
+      'Hot water extraction (steam clean)',
+      'Stain & high-traffic pre-treatment',
+      'Pet odour & urine enzyme treatment',
+      'Deodorising & sanitising',
+      'Fast 2–4 hour dry time',
+      'Safe for wool, nylon & polyester',
+    ],
+  },
+  {
+    slug: 'upholstery-cleaning',
+    title: 'Upholstery Cleaning',
+    subtitle: 'Interior · Sofas & Lounges',
+    featured: false,
+    description:
+      'Restore fabric sofas, leather lounges, armchairs, dining chairs, and ottomans with our gentle deep-clean upholstery service — lifting stains, odours, and allergens safely.',
+    icon: '🛋️',
+    image: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg'),
+    features: [
+      'Fabric & microfibre deep clean',
+      'Leather cleaning & conditioning',
+      'Targeted stain pre-treatment',
+      'Odour & allergen removal',
+      'Safe for kids & pets',
+      'Dining chairs, sofas & ottomans',
     ],
   },
 ];
@@ -77,7 +117,7 @@ const ServiceCard = ({ service, index }) => {
     >
       {service.featured && (
         <div className="absolute -top-3 left-6 z-20 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md">
-          ⭐ Flagship Service · Full Bond Cleaners
+          ⭐ Flagship Service · Bond Cleaners
         </div>
       )}
       <Link
@@ -143,17 +183,18 @@ const ServicesPage = () => {
   return (
     <>
       <SEOHead
-        title="Bond Cleaning, Pre & Post-Construction Cleaning | Brisbane, Gold Coast & Sunshine Coast"
-        description="Cleaning Duck Australia specialises exclusively in Bond / End of Lease Cleaning (100% Full Bond-Back Guarantee), Pre-Construction Cleaning & Post-Construction Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        title="Bond Cleaning, Post Construction, Pre Sale & Interior Services | Brisbane, Gold Coast & Sunshine Coast"
+        description="Cleaning Duck Australia specialises in Bond / End of Lease Cleaning (100% Bond-Back Guarantee), Post Construction Cleaning, Pre Sale Cleaning, plus Interior Carpet & Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast."
         keywords={[
-          'full bond cleaner Brisbane',
+          'bond cleaner Brisbane',
           'bond cleaning Brisbane',
           'end of lease cleaning Gold Coast',
           'bond cleaning Sunshine Coast',
           '100% bond back guarantee',
-          'pre construction cleaning Brisbane',
           'post construction cleaning Brisbane',
-          'builder clean Gold Coast',
+          'pre sale cleaning Brisbane',
+          'carpet cleaning Brisbane',
+          'upholstery cleaning Brisbane',
         ]}
         canonical="/services"
         structuredData={[breadcrumb]}
@@ -166,15 +207,15 @@ const ServicesPage = () => {
             <img src={BRAND.logoUrl} alt="Cleaning Duck Australia" className="w-16 h-16 rounded-full object-cover ring-4 ring-orange-400/60" />
           </motion.div>
           <motion.span initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-semibold">
-            🛡️ 100% Full Bond-Back Guarantee
+            🛡️ 100% Bond-Back Guarantee
           </motion.span>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold mb-4">
             Our Specialist Cleaning Services
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-white/80 text-lg max-w-2xl mx-auto">
-            Dedicated exclusively to <strong>Bond / End of Lease Cleaning</strong>,{' '}
-            <strong>Pre-Construction Cleaning</strong>, and{' '}
-            <strong>Post-Construction Cleaning</strong> across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Dedicated to <strong>Bond / End of Lease Cleaning</strong>,{' '}
+            <strong>Post Construction Cleaning</strong>, and{' '}
+            <strong>Pre Sale Cleaning</strong> — plus Interior <strong>Carpet &amp; Upholstery Cleaning</strong> across Brisbane, Gold Coast &amp; Sunshine Coast.
           </motion.p>
           <nav aria-label="Breadcrumb" className="mt-4">
             <ol className="flex items-center justify-center gap-2 text-sm text-white/50">
@@ -189,20 +230,41 @@ const ServicesPage = () => {
       {/* Services content */}
       <section className="section bg-neutral-50">
         <div className="container-custom">
+          <div className="mb-8">
+            <span className="section-label">Core Specialist Services</span>
+            <h2 className="text-2xl md:text-3xl font-bold text-neutral-800 mt-1">
+              Bond, Post Construction &amp; Pre Sale Cleaning
+            </h2>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
             {SPECIALIST_SERVICES.map((s, i) => (
               <ServiceCard key={s.slug} service={s} index={i} />
             ))}
           </div>
 
-          {/* Full Bond-Back Guarantee Callout */}
+          {/* Interior Services */}
+          <div className="mb-16">
+            <div className="mb-8">
+              <span className="section-label">Interior Services</span>
+              <h2 className="text-2xl md:text-3xl font-bold text-neutral-800 mt-1">
+                Carpet &amp; Upholstery Cleaning
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {INTERIOR_SERVICES.map((s, i) => (
+                <ServiceCard key={s.slug} service={s} index={i} />
+              ))}
+            </div>
+          </div>
+
+          {/* Bond-Back Guarantee Callout */}
           <div className="rounded-3xl bg-gradient-to-r from-orange-600 to-orange-700 p-8 md:p-10 text-white shadow-xl mb-16 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="inline-block text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-3">
-                Full Bond Cleaners
+                Bond Cleaners
               </span>
               <h2 className="text-2xl md:text-3xl font-bold mb-2">
-                Our 100% Full Bond-Back Guarantee
+                Our 100% Bond-Back Guarantee
               </h2>
               <p className="text-white/85 max-w-2xl text-sm md:text-base leading-relaxed">
                 We follow REIQ-compliant real estate checklists on every bond clean. If your property

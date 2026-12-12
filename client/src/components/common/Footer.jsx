@@ -17,16 +17,16 @@ const Footer = () => {
               <img src={BRAND.logoUrl} alt="Cleaning Duck Australia" className="w-12 h-12 rounded-full object-cover ring-2 ring-white/20" width="48" height="48" loading="lazy" />
               <div>
                 <div className="text-white font-bold leading-tight">Cleaning Duck Australia</div>
-                <div className="text-orange-200 text-xs">Full Bond &amp; Construction Cleaners</div>
+                <div className="text-orange-200 text-xs">Bond, Post Construction &amp; Pre Sale</div>
               </div>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
-              Brisbane, Gold Coast &amp; Sunshine Coast&apos;s trusted Full Bond Cleaners with a{' '}
-              <strong className="text-white">100% Full Bond-Back Guarantee</strong>. Specialising in
-              Bond / End of Lease, Pre-Construction &amp; Post-Construction Cleaning.
+              Brisbane, Gold Coast &amp; Sunshine Coast&apos;s trusted Bond Cleaners with a{' '}
+              <strong className="text-white">100% Bond-Back Guarantee</strong>. Specialising in
+              Bond / End of Lease, Post Construction &amp; Pre Sale Cleaning, plus Carpet &amp; Upholstery Cleaning.
             </p>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 mb-5">
-              ✅ 100% Full Bond-Back Guarantee
+              ✅ 100% Bond-Back Guarantee
             </span>
             {/* Social icons */}
             <div className="flex gap-3">
@@ -147,7 +147,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container-custom py-5 flex flex-col items-center justify-center">
           <p className="text-white/40 text-xs text-center">
-            © {year} Cleaning Duck Australia · ABN {BRAND.abn}. Full Bond Cleaning, Pre-Construction &amp; Post-Construction Cleaning Specialists.
+            © {year} Cleaning Duck Australia · ABN {BRAND.abn}. Bond Cleaning, Post Construction, Pre Sale &amp; Interior Cleaning Specialists.
           </p>
         </div>
       </div>

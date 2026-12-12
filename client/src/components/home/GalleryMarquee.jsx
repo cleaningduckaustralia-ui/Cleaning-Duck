@@ -5,54 +5,64 @@ import { publicAsset } from '../../utils/pathHelpers';
 
 const galleryImages = [
   {
-    src: publicAsset('/images/BondEnd of lease/IMG_3067.jpg'),
-    alt: 'Bond cleaning spotless kitchen and oven in Brisbane',
+    src: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
+    alt: 'Bond cleaning spotless kitchen and island in Brisbane',
     label: 'Bond / End of Lease Cleaning',
   },
   {
-    src: publicAsset('/images/Post construction/IMG_3239.jpg'),
-    alt: 'Post-construction builder clean on new residential build',
-    label: 'Post-Construction Cleaning',
+    src: publicAsset('/images/Post construction/cda-post-01.jpg'),
+    alt: 'Post-construction builder clean on new residential kitchen',
+    label: 'Post Construction Cleaning',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/IMG_2811.jpg'),
-    alt: 'Full bond clean bathroom sanitisation Gold Coast',
-    label: 'Full Bond Clean — Bathroom',
+    src: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    alt: 'Pre-sale home presentation cleaning living area',
+    label: 'Pre Sale Cleaning',
   },
   {
-    src: publicAsset('/images/Post construction/IMG_3240.jpg'),
-    alt: 'Pre-construction and handover surface detailing',
-    label: 'Pre & Post-Construction Clean',
+    src: publicAsset('/images/BondEnd of lease/cda-bond-08.jpg'),
+    alt: 'Bond clean bathroom sanitisation Gold Coast',
+    label: 'Bond Clean — Bathroom',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/IMG_3259.jpg'),
-    alt: 'Real estate inspection-ready end of lease clean',
-    label: '100% Bond-Back Ready',
+    src: publicAsset('/images/Presale/cda-presale-03.jpg'),
+    alt: 'Pre-sale dining and kitchen presentation clean',
+    label: 'Pre Sale — Open Home Ready',
   },
   {
-    src: publicAsset('/images/Post construction/IMG_3241.jpg'),
-    alt: 'New build floor and joinery construction clean',
+    src: publicAsset('/images/Post construction/cda-post-03.jpg'),
+    alt: 'New build kitchen and appliance post-construction clean',
     label: 'Builder Handover Clean',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/IMG_3398.jpg'),
-    alt: 'End of lease kitchen cabinetry and benchtop detailing',
+    src: publicAsset('/images/BondEnd of lease/cda-bond-10.jpg'),
+    alt: 'End of lease kitchen cabinetry and stone benchtop detailing',
     label: 'End of Lease Kitchen Detail',
   },
   {
-    src: publicAsset('/images/Post construction/IMG_3252.jpg'),
-    alt: 'Post-renovation dust and paint splatter removal',
-    label: 'Renovation & Builder Clean',
+    src: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
+    alt: 'Interior carpet steam cleaning Brisbane',
+    label: 'Interior — Carpet Cleaning',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/IMG_3016.jpg'),
+    src: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg'),
+    alt: 'Interior upholstery and lounge cleaning',
+    label: 'Interior — Upholstery Cleaning',
+  },
+  {
+    src: publicAsset('/images/BondEnd of lease/cda-bond-19.jpg'),
     alt: 'Bond cleaning shower glass and tile scrub Sunshine Coast',
     label: 'Bond Clean — Shower & Tiles',
   },
   {
-    src: publicAsset('/images/Post construction/IMG_3450.jpg'),
-    alt: 'Post-construction window and floor finish Brisbane',
-    label: 'Construction Site Finish',
+    src: publicAsset('/images/Presale/cda-presale-05.jpg'),
+    alt: 'Pre-sale bathroom presentation detail',
+    label: 'Pre Sale — Bathroom Detail',
+  },
+  {
+    src: publicAsset('/images/Post construction/cda-post-04.jpg'),
+    alt: 'Post-construction new build kitchen and living clean',
+    label: 'Post Construction Finish',
   },
 ];
 
@@ -62,14 +72,15 @@ const row2 = [...galleryImages.slice(4), ...galleryImages, ...galleryImages.slic
 
 const GalleryCard = ({ image }) => (
   <div
-    className="gallery-card group flex-shrink-0 relative overflow-hidden rounded-2xl cursor-zoom-in"
+    className="gallery-card group flex-shrink-0 relative overflow-hidden rounded-2xl cursor-zoom-in bg-neutral-100"
     style={{ width: 280, height: 200 }}
   >
     <img
       src={image.src}
       alt={image.alt}
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-      loading="lazy"
+      loading="eager"
+      decoding="async"
     />
     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
@@ -120,9 +131,9 @@ const GalleryMarquee = () => {
           className="text-center"
         >
           <span className="section-label">Our Work</span>
-          <h2 className="section-title mt-2">Real Bond &amp; Construction Clean Results</h2>
+          <h2 className="section-title mt-2">Real Cleaning Results Across SEQ</h2>
           <p className="section-subtitle mx-auto mt-4">
-            A glimpse of the bond-back and builder handover transformations we deliver across Brisbane, Gold Coast, and the Sunshine Coast.
+            A glimpse of our Bond / End of Lease, Post Construction, Pre Sale, and Interior Carpet &amp; Upholstery cleaning transformations across Brisbane, Gold Coast, and the Sunshine Coast.
           </p>
         </motion.div>
       </div>

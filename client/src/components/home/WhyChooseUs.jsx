@@ -10,7 +10,7 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
     ),
-    title: '100% Full Bond-Back Guarantee',
+    title: '100% Bond-Back Guarantee',
     description: 'If your property manager flags any cleaning item during inspection, we return within 72 hours and re-clean it completely free.',
   },
   {
@@ -28,8 +28,8 @@ const features = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
       </svg>
     ),
-    title: 'Pre & Post-Construction Experts',
-    description: 'Equipped for fine plaster dust, paint overspray, adhesives, and full site handover cleans for builders and renovators.',
+    title: 'Post Construction & Pre Sale Experts',
+    description: 'Equipped for builder handover dust, paint overspray, and photo-ready pre-sale property presentation plus carpet & upholstery care.',
   },
   {
     icon: (
@@ -80,16 +80,16 @@ const WhyChooseUs = () => {
           >
             <div className="relative rounded-3xl overflow-hidden shadow-card-lg aspect-[4/3]">
               <img
-                src={publicAsset('/images/BondEnd of lease/IMG_3259.jpg')}
+                src={publicAsset('/images/BondEnd of lease/cda-bond-08.jpg')}
                 alt="Spotless bond cleaning inspection result by Cleaning Duck Australia"
                 className="w-full h-full object-cover"
-                loading="lazy"
+                loading="eager"
                 width="600" height="450"
                 onError={(e) => {
                   e.target.src = publicAsset('/images/BondEnd of lease/IMG_3067.jpg');
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/35 to-transparent" />
 
               {/* Floating stat card */}
               <motion.div
@@ -99,7 +99,7 @@ const WhyChooseUs = () => {
                 className="absolute bottom-4 right-4 glass-dark rounded-2xl px-4 py-3 shadow-lg border border-white/10"
               >
                 <div className="text-2xl font-bold text-white">100%</div>
-                <div className="text-white/75 text-xs">Full Bond-Back Guarantee</div>
+                <div className="text-white/75 text-xs">Bond-Back Guarantee</div>
                 <div className="flex gap-0.5 mt-1">
                   {'★★★★★'.split('').map((s, i) => <span key={i} className="text-yellow-400 text-sm">{s}</span>)}
                 </div>
@@ -126,14 +126,14 @@ const WhyChooseUs = () => {
           >
             <span className="section-label">Why Choose Us</span>
             <h2 className="section-title mt-2 mb-4">
-              Your Full Bond &amp; Construction Cleaning Specialists
+              Your Bond, Post Construction &amp; Pre Sale Specialists
             </h2>
             <p className="text-neutral-500 leading-relaxed mb-8" data-speakable="true">
               Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast
-              as a dedicated <strong>Full Bond Cleaner</strong> backed by a{' '}
-              <strong>100% Full Bond-Back Guarantee</strong>, as well as a trusted partner for{' '}
-              <strong>Pre-Construction</strong> and <strong>Post-Construction Cleaning</strong>.
-              No distractions — just thorough, inspection-ready results every time.
+              as a dedicated <strong>Bond Cleaner</strong> backed by a{' '}
+              <strong>100% Bond-Back Guarantee</strong>, as well as a trusted partner for{' '}
+              <strong>Post Construction Cleaning</strong>, <strong>Pre Sale Cleaning</strong>,
+              and Interior <strong>Carpet &amp; Upholstery Cleaning</strong>.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-5">

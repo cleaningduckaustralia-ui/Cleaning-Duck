@@ -7,18 +7,35 @@ import CTABanner from '../components/home/CTABanner';
 import api from '../services/api';
 import { cdnUrl } from '../utils/cloudinaryHelpers';
 
+import { publicAsset } from '../utils/pathHelpers';
+
 const isVideo = (src) => {
   if (!src) return false;
   const lower = src.toLowerCase();
   return lower.endsWith('.mp4') || lower.endsWith('.mov') || lower.endsWith('.webm');
 };
 
-const ALLOWED_CATEGORIES = ['BondEnd of lease', 'Post construction'];
+const resolveMediaSrc = (src) => {
+  if (!src) return '';
+  if (/^https?:\/\//i.test(src)) return cdnUrl(src, { width: 600 });
+  return publicAsset(src);
+};
+
+const ALLOWED_CATEGORIES = [
+  'BondEnd of lease',
+  'Post construction',
+  'Presale',
+  'Carpet cleaning',
+  'Upholstery',
+];
 
 const CATEGORY_LABELS = {
   'All': 'All Work',
   'BondEnd of lease': 'Bond / End of Lease Cleaning',
-  'Post construction': 'Pre & Post-Construction Cleaning',
+  'Post construction': 'Post Construction Cleaning',
+  'Presale': 'Pre Sale Cleaning',
+  'Carpet cleaning': 'Carpet Cleaning',
+  'Upholstery': 'Upholstery Cleaning',
 };
 
 const GalleryPage = () => {
@@ -65,12 +82,14 @@ const GalleryPage = () => {
   return (
     <>
       <SEOHead
-        title="Bond & Construction Cleaning Gallery | Brisbane, Gold Coast & Sunshine Coast"
-        description="View our before and after gallery of Bond / End of Lease Cleaning, Pre-Construction, and Post-Construction Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        title="Bond, Post Construction & Pre Sale Cleaning Gallery | Brisbane, Gold Coast & Sunshine Coast"
+        description="View our gallery of Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, Carpet Cleaning, and Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast."
         keywords={[
           'bond cleaning photos Brisbane',
           'end of lease cleaning results Gold Coast',
           'post construction cleaning gallery Sunshine Coast',
+          'pre sale cleaning photos Brisbane',
+          'carpet cleaning gallery Brisbane',
         ]}
         canonical="/gallery"
         structuredData={[breadcrumb]}
@@ -85,7 +104,7 @@ const GalleryPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-white mb-4"
           >
-            Bond &amp; Construction Work Gallery
+            Our Cleaning Work Gallery
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -93,7 +112,7 @@ const GalleryPage = () => {
             transition={{ delay: 0.1 }}
             className="text-white/80 max-w-2xl mx-auto text-lg"
           >
-            Real results from our Bond / End of Lease, Pre-Construction, and Post-Construction cleans across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Real results from our Bond / End of Lease, Post Construction, Pre Sale, Carpet, and Upholstery cleans across Brisbane, Gold Coast &amp; Sunshine Coast.
           </motion.p>
         </div>
       </section>
@@ -139,7 +158,7 @@ const GalleryPage = () => {
                     >
                       {isVideo(image.src) ? (
                         <video
-                          src={cdnUrl(image.src, { width: 600 })}
+                          src={resolveMediaSrc(image.src)}
                           className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-700"
                           autoPlay
                           muted
@@ -148,7 +167,7 @@ const GalleryPage = () => {
                         />
                       ) : (
                         <img
-                          src={cdnUrl(image.src, { width: 600 })}
+                          src={resolveMediaSrc(image.src)}
                           alt={`${CATEGORY_LABELS[image.category] || image.category} example`}
                           className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-700"
                           loading="lazy"
@@ -200,7 +219,7 @@ const GalleryPage = () => {
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                src={cdnUrl(selectedImage.src, { width: 1400 })}
+                src={/^https?:\/\//i.test(selectedImage.src) ? cdnUrl(selectedImage.src, { width: 1400 }) : publicAsset(selectedImage.src)}
                 className="max-w-full max-h-[85vh] rounded-lg shadow-2xl"
                 controls
                 autoPlay
@@ -212,7 +231,7 @@ const GalleryPage = () => {
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                src={cdnUrl(selectedImage.src, { width: 1400 })}
+                src={/^https?:\/\//i.test(selectedImage.src) ? cdnUrl(selectedImage.src, { width: 1400 }) : publicAsset(selectedImage.src)}
                 alt={CATEGORY_LABELS[selectedImage.category] || selectedImage.category}
                 className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
                 onClick={(e) => e.stopPropagation()}

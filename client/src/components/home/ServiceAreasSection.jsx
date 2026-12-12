@@ -5,7 +5,7 @@ import { BRAND, SUBURB_REGIONS } from '../../utils/constants';
 
 const stats = [
   { value: '300+', label: 'SEQ Suburbs Covered' },
-  { value: '100%', label: 'Full Bond-Back Guarantee' },
+  { value: '100%', label: 'Bond-Back Guarantee' },
   { value: '5 ★', label: 'Google Rating' },
 ];
 
@@ -50,7 +50,7 @@ const ServiceAreasSection = () => {
           <span className="section-label">📍 Where We Work</span>
 
           <h2 className="section-title mt-3 mb-0 max-w-4xl mx-auto leading-tight">
-            Full Bond Cleaners &amp; Construction Cleaning Across{' '}
+            Bond, Post Construction &amp; Pre Sale Cleaners Across{' '}
             <span className="text-accent">Brisbane</span>,{' '}
             <span className="text-accent">Gold Coast</span> &amp;{' '}
             <span className="text-accent">Sunshine Coast</span>

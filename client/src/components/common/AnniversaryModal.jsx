@@ -69,7 +69,7 @@ const AnniversaryModal = () => {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="3rd Anniversary Special Offer"
+            aria-label="Early Booking Discount Offer"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -79,7 +79,7 @@ const AnniversaryModal = () => {
             {/* Close Button */}
             <button
               onClick={handleClose}
-              aria-label="Close anniversary announcement"
+              aria-label="Close early booking discount announcement"
               className="absolute top-3 right-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all duration-200 shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -94,9 +94,9 @@ const AnniversaryModal = () => {
               className="block group relative overflow-hidden focus:outline-none"
             >
               <img
-                src={publicAsset('/images/anniversary-banner.jpg')}
-                alt="Cleaning Duck Australia 3rd Anniversary Special — Up to 20% OFF on any cleaning services"
-                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                src={publicAsset('/images/early-booking-banner.jpg')}
+                alt="Cleaning Duck Australia Early Booking Discount — Book Ahead, Save More! Valid until the end of January"
+                className="w-full h-auto block object-cover transition-transform duration-300 group-hover:scale-[1.01]"
                 loading="eager"
               />
             </Link>
@@ -105,10 +105,10 @@ const AnniversaryModal = () => {
             <div className="p-3.5 sm:p-5 bg-gradient-to-r from-orange-50 via-white to-orange-50 border-t border-orange-100 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="text-center sm:text-left">
                 <p className="text-xs font-semibold text-orange-600 uppercase tracking-wider">
-                  🎉 Limited Time Celebration
+                  🎉 Early Booking Discount · Valid Until End of January
                 </p>
                 <p className="text-sm font-bold text-neutral-800">
-                  Enjoy up to 20% OFF on all cleaning services!
+                  Book ahead &amp; save more on your cleaning service!
                 </p>
               </div>
 

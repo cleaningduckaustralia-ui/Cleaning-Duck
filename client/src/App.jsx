@@ -16,8 +16,8 @@ import HomePage from './pages/HomePage';
 const ServicesPage            = lazy(() => import('./pages/ServicesPage'));
 const ServiceDetailPage       = lazy(() => import('./pages/ServiceDetailPage'));
 const EndOfLeasePage          = lazy(() => import('./pages/EndOfLeasePage'));
-const PreConstructionPage     = lazy(() => import('./pages/PreConstructionPage'));
 const PostConstructionPage    = lazy(() => import('./pages/PostConstructionPage'));
+const PreSalePage             = lazy(() => import('./pages/PreSalePage'));
 const GalleryPage             = lazy(() => import('./pages/GalleryPage'));
 const BlogPage                = lazy(() => import('./pages/BlogPage'));
 const BlogDetailPage          = lazy(() => import('./pages/BlogDetailPage'));
@@ -58,8 +58,9 @@ const App = () => (
           <Route path="/services"                            element={<PublicLayout><ServicesPage /></PublicLayout>} />
           <Route path="/services/end-of-lease-cleaning"      element={<PublicLayout><EndOfLeasePage /></PublicLayout>} />
           <Route path="/services/bond-cleaning"              element={<Navigate to="/services/end-of-lease-cleaning" replace />} />
-          <Route path="/services/pre-construction-cleaning"  element={<PublicLayout><PreConstructionPage /></PublicLayout>} />
           <Route path="/services/post-construction-cleaning" element={<PublicLayout><PostConstructionPage /></PublicLayout>} />
+          <Route path="/services/pre-sale-cleaning"          element={<PublicLayout><PreSalePage /></PublicLayout>} />
+          <Route path="/services/pre-construction-cleaning"  element={<Navigate to="/services/pre-sale-cleaning" replace />} />
           <Route path="/services/:slug"                      element={<PublicLayout><ServiceDetailPage /></PublicLayout>} />
           <Route path="/gallery"                             element={<PublicLayout><GalleryPage /></PublicLayout>} />
           <Route path="/blog"                                element={<PublicLayout><BlogPage /></PublicLayout>} />

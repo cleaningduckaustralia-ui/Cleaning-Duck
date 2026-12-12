@@ -138,10 +138,10 @@ const BlogDetailPage = () => {
                 <div className="mt-10 p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
                     <div className="font-bold text-neutral-800 text-lg">
-                      🛡️ Need a Guaranteed Bond or Construction Clean?
+                      🛡️ Need a Guaranteed Bond, Post Construction or Pre Sale Clean?
                     </div>
                     <p className="text-neutral-600 text-sm mt-1">
-                      Servicing Brisbane, Gold Coast &amp; Sunshine Coast with our 100% Full Bond-Back Guarantee.
+                      Servicing Brisbane, Gold Coast &amp; Sunshine Coast with our 100% Bond-Back Guarantee.
                     </p>
                   </div>
                   <Link to="/request-quote" className="btn-primary whitespace-nowrap">
@@ -169,7 +169,7 @@ const BlogDetailPage = () => {
                   <span className="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 text-orange-100 px-3 py-1 rounded-full mb-3">
                     100% Bond-Back Guarantee
                   </span>
-                  <h3 className="text-white font-bold text-xl mb-3">Book Your Full Bond or Builder Clean</h3>
+                  <h3 className="text-white font-bold text-xl mb-3">Book Your Bond, Builder or Pre Sale Clean</h3>
                   <p className="text-white/80 text-sm mb-6">
                     Fast quotes across Brisbane, Gold Coast &amp; Sunshine Coast suburbs.
                   </p>
@@ -188,8 +188,10 @@ const BlogDetailPage = () => {
                 <div className="space-y-2">
                   {[
                     { label: 'Bond / End of Lease Cleaning', to: '/services/end-of-lease-cleaning' },
-                    { label: 'Pre-Construction Cleaning', to: '/services/pre-construction-cleaning' },
-                    { label: 'Post-Construction Cleaning', to: '/services/post-construction-cleaning' },
+                    { label: 'Post Construction Cleaning', to: '/services/post-construction-cleaning' },
+                    { label: 'Pre Sale Cleaning', to: '/services/pre-sale-cleaning' },
+                    { label: 'Carpet Cleaning (Interior)', to: '/services/carpet-cleaning' },
+                    { label: 'Upholstery Cleaning (Interior)', to: '/services/upholstery-cleaning' },
                   ].map((s) => (
                     <Link key={s.to} to={s.to} className="block p-3 rounded-xl bg-orange-50/60 hover:bg-orange-100 text-sm font-semibold text-neutral-700 hover:text-orange-700 transition-colors">
                       {s.label} →

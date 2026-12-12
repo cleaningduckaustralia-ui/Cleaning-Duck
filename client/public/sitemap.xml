@@ -12,8 +12,8 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg</image:loc>
-      <image:title>Full Bond Cleaners Brisbane, Gold Coast &amp; Sunshine Coast — Cleaning Duck Australia</image:title>
+      <image:loc>https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-07.jpg</image:loc>
+      <image:title>Bond Cleaners Brisbane, Gold Coast &amp; Sunshine Coast — Cleaning Duck Australia</image:title>
     </image:image>
   </url>
 
@@ -60,107 +60,114 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3259.jpg</image:loc>
-      <image:title>Bond &amp; End of Lease Cleaning — 100% Full Bond-Back Guarantee</image:title>
-    </image:image>
-  </url>
-
-  <url>
-    <loc>https://cleaningduckaustralia.com.au/services/pre-construction-cleaning</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://cleaningduckaustralia.com.au/images/Post%20construction/IMG_3241.jpg</image:loc>
-      <image:title>Pre-Construction Cleaning Brisbane, Gold Coast &amp; Sunshine Coast</image:title>
+      <image:loc>https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-08.jpg</image:loc>
+      <image:title>Bond &amp; End of Lease Cleaning — 100% Bond-Back Guarantee</image:title>
     </image:image>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/services/post-construction-cleaning</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://cleaningduckaustralia.com.au/images/Post%20construction/IMG_3239.jpg</image:loc>
-      <image:title>Post-Construction Cleaning Brisbane, Gold Coast &amp; Sunshine Coast</image:title>
+      <image:loc>https://cleaningduckaustralia.com.au/images/Post%20construction/cda-post-01.jpg</image:loc>
+      <image:title>Post Construction Cleaning Brisbane, Gold Coast &amp; Sunshine Coast</image:title>
     </image:image>
+  </url>
+
+  <url>
+    <loc>https://cleaningduckaustralia.com.au/services/pre-sale-cleaning</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cleaningduckaustralia.com.au/images/Presale/cda-presale-01.jpg</image:loc>
+      <image:title>Pre Sale Cleaning Brisbane, Gold Coast &amp; Sunshine Coast</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://cleaningduckaustralia.com.au/services/carpet-cleaning</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://cleaningduckaustralia.com.au/services/upholstery-cleaning</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- ══ Blog ════════════════════════════════════════════════════════════ -->
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://cleaningduckaustralia.com.au/blog/full-bond-cleaning-brisbane-100-bond-back-guarantee</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://cleaningduckaustralia.com.au/blog/bond-cleaning-brisbane-100-bond-back-guarantee</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog/end-of-lease-cleaning-gold-coast-suburbs-checklist</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog/bond-cleaning-sunshine-coast-caloundra-maroochydore-noosa</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog/top-10-reasons-tenants-lose-bond-qld</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://cleaningduckaustralia.com.au/blog/pre-construction-cleaning-guide-brisbane-gold-coast-sunshine-coast</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://cleaningduckaustralia.com.au/blog/pre-sale-cleaning-guide-brisbane-gold-coast-sunshine-coast</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog/post-construction-cleaning-checklist-brisbane-builders</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog/post-construction-cleaning-gold-coast-builder-handover</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://cleaningduckaustralia.com.au/blog/pre-construction-vs-post-construction-cleaning-sunshine-coast</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://cleaningduckaustralia.com.au/blog/carpet-upholstery-cleaning-bond-pre-sale-seq</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://cleaningduckaustralia.com.au/blog/brisbane-apartment-bond-cleaning-guide-cbd-west-end</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://cleaningduckaustralia.com.au/blog/rough-in-pre-paint-cleaning-seq-builders</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

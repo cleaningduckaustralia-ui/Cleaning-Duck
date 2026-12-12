@@ -30,7 +30,7 @@ const IntroVideoModal = ({ onComplete }) => {
     setIsOpen(false);
     setIsPlaying(false);
 
-    // After video modal is closed, trigger the 3rd Anniversary banner pop-up
+    // After video modal is closed, trigger the Early Booking Discount banner pop-up
     setTimeout(() => {
       if (onComplete) onComplete();
       window.dispatchEvent(new CustomEvent('open-anniversary-modal'));

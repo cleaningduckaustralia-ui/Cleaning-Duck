@@ -1,4 +1,8 @@
 export const publicAsset = (path) => {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
   const base = import.meta.env.BASE_URL ?? '/';
-  return `${base}${path.replace(/^\/+/, '')}`;
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanPath = path.replace(/^\/+/, '');
+  return encodeURI(`${normalizedBase}${cleanPath}`);
 };

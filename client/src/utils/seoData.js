@@ -8,12 +8,12 @@ export const localBusinessSchema = {
   '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': 'https://cleaningduckaustralia.com.au/#business',
   name: 'Cleaning Duck Australia',
-  alternateName: ['Cleaning Duck', 'Cleaning Duck Full Bond Cleaners'],
-  slogan: '100% Full Bond-Back Guarantee — Brisbane, Gold Coast & Sunshine Coast',
+  alternateName: ['Cleaning Duck', 'Cleaning Duck Bond Cleaners'],
+  slogan: '100% Bond-Back Guarantee — Brisbane, Gold Coast & Sunshine Coast',
   description:
-    'Cleaning Duck Australia is a trusted Full Bond Cleaner across Brisbane, Gold Coast & Sunshine Coast offering a 100% Full Bond-Back Guarantee, plus Pre-Construction Cleaning and Post-Construction Cleaning.',
+    'Cleaning Duck Australia is a trusted Bond Cleaner across Brisbane, Gold Coast & Sunshine Coast offering a 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
   url: 'https://cleaningduckaustralia.com.au',
-  image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg',
+  image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-07.jpg',
   telephone: '+61430614643',
   email: 'cleaningduckaustralia@gmail.com',
   address: {
@@ -38,11 +38,12 @@ export const localBusinessSchema = {
   knowsAbout: [
     'Bond Cleaning',
     'End of Lease Cleaning',
-    'Full Bond-Back Guarantee',
+    'Bond-Back Guarantee',
     'REIQ Exit Cleaning Checklist',
-    'Pre-Construction Cleaning',
-    'Post-Construction Cleaning',
-    'Builder Handover Cleaning',
+    'Post Construction Cleaning',
+    'Pre Sale Cleaning',
+    'Carpet Cleaning',
+    'Upholstery Cleaning',
   ],
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '17:00' },
@@ -58,13 +59,13 @@ export const localBusinessSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Bond & Construction Cleaning Services Brisbane, Gold Coast & Sunshine Coast',
+    name: 'Bond, Post Construction, Pre Sale & Interior Cleaning Services',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Bond / End of Lease Cleaning (100% Full Bond-Back Guarantee)',
+          name: 'Bond / End of Lease Cleaning (100% Bond-Back Guarantee)',
           url: 'https://cleaningduckaustralia.com.au/services/end-of-lease-cleaning',
         },
       },
@@ -72,16 +73,32 @@ export const localBusinessSchema = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Pre-Construction Cleaning',
-          url: 'https://cleaningduckaustralia.com.au/services/pre-construction-cleaning',
+          name: 'Post Construction Cleaning',
+          url: 'https://cleaningduckaustralia.com.au/services/post-construction-cleaning',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Post-Construction Cleaning',
-          url: 'https://cleaningduckaustralia.com.au/services/post-construction-cleaning',
+          name: 'Pre Sale Cleaning',
+          url: 'https://cleaningduckaustralia.com.au/services/pre-sale-cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Carpet Cleaning',
+          url: 'https://cleaningduckaustralia.com.au/services/carpet-cleaning',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Upholstery Cleaning',
+          url: 'https://cleaningduckaustralia.com.au/services/upholstery-cleaning',
         },
       },
     ],
@@ -171,7 +188,7 @@ export const websiteSchema = {
   url: 'https://cleaningduckaustralia.com.au',
   name: 'Cleaning Duck Australia',
   description:
-    'Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with 100% Full Bond-Back Guarantee, Pre-Construction Cleaning & Post-Construction Cleaning.',
+    'Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, Carpet & Upholstery Cleaning.',
   inLanguage: 'en-AU',
 };
 
@@ -217,8 +234,8 @@ export const generateBlogPostingSchema = (blog, imageUrl) => ({
   },
   about: [
     { '@type': 'Thing', name: 'Bond Cleaning' },
-    { '@type': 'Thing', name: 'Pre-Construction Cleaning' },
-    { '@type': 'Thing', name: 'Post-Construction Cleaning' },
+    { '@type': 'Thing', name: 'Post Construction Cleaning' },
+    { '@type': 'Thing', name: 'Pre Sale Cleaning' },
   ],
   spatialCoverage: [
     { '@type': 'City', name: 'Brisbane, QLD' },
@@ -226,7 +243,7 @@ export const generateBlogPostingSchema = (blog, imageUrl) => ({
     { '@type': 'City', name: 'Sunshine Coast, QLD' },
   ],
   keywords: (blog.tags || []).join(', '),
-  articleSection: blog.category || 'Bond & Construction Cleaning Guides',
+  articleSection: blog.category || 'Bond, Post Construction & Pre Sale Cleaning Guides',
   inLanguage: 'en-AU',
 });
 

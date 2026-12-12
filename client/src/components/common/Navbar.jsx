@@ -78,10 +78,10 @@ const Navbar = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                           transition={{ duration: 0.18 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-80 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden z-50"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[480px] bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden z-50"
                         >
-                          <div className="px-4 py-3 bg-gradient-to-r from-orange-700 to-orange-500 flex items-center justify-between">
-                            <span className="text-white font-semibold text-xs uppercase tracking-wider">Our Core Services</span>
+                          <div className="px-5 py-3 bg-gradient-to-r from-orange-700 to-orange-500 flex items-center justify-between">
+                            <span className="text-white font-semibold text-xs uppercase tracking-wider">Our Cleaning Services</span>
                             <Link
                               to="/services"
                               onClick={() => setDropdown(null)}
@@ -90,26 +90,36 @@ const Navbar = () => {
                               View All →
                             </Link>
                           </div>
-                          <div className="p-2.5 space-y-1">
-                            {link.children.map((child) => (
-                              <Link
-                                key={child.href}
-                                to={child.href}
-                                onClick={() => setDropdown(null)}
-                                className="flex items-start gap-3 px-3 py-2.5 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-700 transition-all duration-150 group"
-                              >
-                                <span className="text-xl leading-none mt-0.5">{child.icon}</span>
-                                <div className="min-w-0">
-                                  <div className="text-sm font-semibold text-neutral-800 group-hover:text-orange-700">
-                                    {child.label}
-                                  </div>
-                                  {child.badge && (
-                                    <div className="text-xs text-orange-600 font-medium mt-0.5">
-                                      {child.badge}
-                                    </div>
-                                  )}
+                          <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {(link.groups || [{ heading: 'Services', icon: '✨', items: link.children }]).map((group) => (
+                              <div key={group.heading}>
+                                <div className="flex items-center gap-1.5 px-2 pb-2 mb-1.5 border-b border-orange-100 text-xs font-bold uppercase tracking-wider text-orange-600">
+                                  <span>{group.icon}</span>
+                                  <span>{group.heading}</span>
                                 </div>
-                              </Link>
+                                <div className="space-y-1">
+                                  {group.items.map((child) => (
+                                    <Link
+                                      key={child.href}
+                                      to={child.href}
+                                      onClick={() => setDropdown(null)}
+                                      className="flex items-start gap-2.5 px-2.5 py-2 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-700 transition-all duration-150 group"
+                                    >
+                                      <span className="text-lg leading-none mt-0.5">{child.icon}</span>
+                                      <div className="min-w-0">
+                                        <div className="text-sm font-semibold text-neutral-800 group-hover:text-orange-700 leading-snug">
+                                          {child.label}
+                                        </div>
+                                        {child.badge && (
+                                          <div className="text-[11px] text-orange-600 font-medium mt-0.5">
+                                            {child.badge}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
                             ))}
                           </div>
                         </motion.div>
@@ -183,15 +193,24 @@ const Navbar = () => {
                         >
                           {link.label}
                         </Link>
-                        <div className="ml-3 mt-1 mb-3 border-l-2 border-white/20 pl-4 space-y-1">
-                          {link.children.map((child) => (
-                            <Link
-                              key={child.href}
-                              to={child.href}
-                              className="block py-2 pl-2 text-sm text-white/85 hover:text-white transition-colors font-medium"
-                            >
-                              {child.icon} {child.label}
-                            </Link>
+                        <div className="ml-3 mt-1 mb-3 border-l-2 border-white/20 pl-4 space-y-3">
+                          {(link.groups || [{ heading: 'Services', items: link.children }]).map((group) => (
+                            <div key={group.heading}>
+                              <div className="text-[11px] uppercase tracking-wider text-orange-200 font-bold mb-1 pl-2">
+                                {group.heading}
+                              </div>
+                              <div className="space-y-1">
+                                {group.items.map((child) => (
+                                  <Link
+                                    key={child.href}
+                                    to={child.href}
+                                    className="block py-1.5 pl-2 text-sm text-white/85 hover:text-white transition-colors font-medium"
+                                  >
+                                    {child.icon} {child.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
                           ))}
                         </div>
                       </div>

@@ -15,15 +15,15 @@ const isVideo = (src) => {
   return lower.endsWith('.mp4') || lower.endsWith('.mov') || lower.endsWith('.webm');
 };
 
-// ─── Static fallback service data (focused exclusively on our 3 core services) ─
+// ─── Static fallback service data (core specialist & interior services) ──────
 const STATIC_SERVICES = {
   'end-of-lease-cleaning': {
     title: 'Bond / End of Lease Cleaning',
     slug: 'end-of-lease-cleaning',
-    shortDescription: 'Full bond cleaning across Brisbane, Gold Coast & Sunshine Coast — backed by our 100% Full Bond-Back Guarantee and REIQ checklist.',
-    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a dedicated Full Bond Cleaner. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Full Bond-Back Guarantee with a free 72-hour re-clean warranty if your property manager raises any item.</p>',
+    shortDescription: 'Bond cleaning across Brisbane, Gold Coast & Sunshine Coast — backed by our 100% Bond-Back Guarantee and REIQ checklist.',
+    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a dedicated Bond Cleaner. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free 72-hour re-clean warranty if your property manager raises any item.</p>',
     features: [
-      '100% Full Bond-Back Guarantee (free 72hr re-clean)',
+      '100% Bond-Back Guarantee (free 72hr re-clean)',
       'Kitchen — oven, stovetop, rangehood, cupboards inside & out',
       'Bathrooms & toilets scrubbed, descaled & sanitised',
       'Interior windows, tracks, flyscreens & sills',
@@ -31,37 +31,17 @@ const STATIC_SERVICES = {
       'Wall spot cleaning & cobweb removal',
       'All rooms vacuumed & mopped top to bottom',
     ],
-    benefits: ['100% Full Bond-Back Guarantee', 'REIQ-approved checklist', 'Same-week availability', 'Fully insured team'],
-    image: publicAsset('/images/BondEnd of lease/IMG_3067.jpg'),
+    benefits: ['100% Bond-Back Guarantee', 'REIQ-approved checklist', 'Same-week availability', 'Fully insured team'],
+    image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
     galleryCategories: ['BondEnd of lease'],
     faq: [
-      { question: 'Do you offer a 100% Full Bond-Back Guarantee?', answer: 'Yes! If your property manager or landlord finds any cleaning issue within 72 hours of inspection, we return and re-clean it free of charge.' },
-      { question: 'How long does a full bond clean take?', answer: 'A standard 3-bedroom house takes approximately 4–7 hours depending on size and condition.' },
+      { question: 'Do you offer a 100% Bond-Back Guarantee?', answer: 'Yes! If your property manager or landlord finds any cleaning issue within 72 hours of inspection, we return and re-clean it free of charge.' },
+      { question: 'How long does a bond clean take?', answer: 'A standard 3-bedroom house takes approximately 4–7 hours depending on size and condition.' },
       { question: 'Do I need to be present during the clean?', answer: 'No, simply arrange key access or a lockbox code and we will lock up when finished.' },
     ],
   },
-  'pre-construction-cleaning': {
-    title: 'Pre-Construction Cleaning',
-    slug: 'pre-construction-cleaning',
-    shortDescription: 'Thorough pre-construction, rough-in, and pre-renovation cleaning across Brisbane, Gold Coast & Sunshine Coast.',
-    longDescription: '<p>Our pre-construction cleaning prepares residential and commercial sites before trades, painting, cabinetry, or flooring commence. We clear debris, dust, and surface residues so builders and renovators stay safe and on schedule.</p>',
-    features: [
-      'Pre-build & pre-renovation site clearance',
-      'Rough-in stage HEPA vacuuming',
-      'Slab, subfloor & framing dust clearing',
-      'Pre-paint wall & architrave wipe-down',
-      'Window frame & track preparation',
-      'Debris & packaging removal',
-    ],
-    benefits: ['Keeps build schedule on track', 'Better paint & flooring adhesion', 'Safer dust-free site', 'Flexible builder scheduling'],
-    image: publicAsset('/images/Post construction/IMG_3241.jpg'),
-    galleryCategories: ['Post construction'],
-    faq: [
-      { question: 'When should Pre-Construction Cleaning be booked?', answer: 'Before renovation strip-outs, prior to painting/plastering, or before new cabinetry and flooring installations.' },
-    ],
-  },
   'post-construction-cleaning': {
-    title: 'Post-Construction Cleaning',
+    title: 'Post Construction Cleaning',
     slug: 'post-construction-cleaning',
     shortDescription: 'Specialist builder clean removing fine dust, paint splatters, adhesives, and grout haze — leaving new builds handover-ready.',
     longDescription: '<p>After construction or renovation finishes, fine silica dust, paint flecks, silicone smears, and adhesive residue settle everywhere. Our post-construction cleaning team delivers a spotless, scratch-free handover finish across Brisbane, Gold Coast, and the Sunshine Coast.</p>',
@@ -74,10 +54,72 @@ const STATIC_SERVICES = {
       'Final handover sparkle polish',
     ],
     benefits: ['Handover-ready finish', 'Builder standard compliance', 'Safe on new stone & tapware', 'Fast turnaround'],
-    image: publicAsset('/images/Post construction/IMG_3239.jpg'),
+    image: publicAsset('/images/Post construction/cda-post-01.jpg'),
     galleryCategories: ['Post construction'],
     faq: [
       { question: 'How long does post-construction cleaning take?', answer: 'Depending on the build size, a typical 3-bedroom new build takes 4–8 hours.' },
+    ],
+  },
+  'pre-sale-cleaning': {
+    title: 'Pre Sale Cleaning',
+    slug: 'pre-sale-cleaning',
+    shortDescription: 'Presentation-ready pre-sale cleaning for listing photography, open homes, and faster sales across Brisbane, Gold Coast & Sunshine Coast.',
+    longDescription: '<p>First impressions sell homes. Our pre-sale cleaning service prepares every room, kitchen, bathroom, window, and floor to showroom standard ahead of photography shoots and buyer inspections across Brisbane, Gold Coast, and the Sunshine Coast.</p>',
+    features: [
+      'Full interior presentation deep clean',
+      'Kitchen, oven, rangehood & stone benchtops',
+      'Bathrooms, mirrors & shower screens detailed',
+      'Interior windows, tracks & sliding doors',
+      'Skirting boards, fans & wall spot cleaning',
+      'Optional carpet & upholstery steam clean add-on',
+    ],
+    benefits: ['Photo-ready presentation', 'Stronger buyer impressions', 'Flexible pre-listing scheduling', 'Fully insured team'],
+    image: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    galleryCategories: ['Presale'],
+    faq: [
+      { question: 'When should Pre Sale Cleaning be booked?', answer: 'Book 1–2 days before your listing photography shoot or first open home for maximum impact.' },
+    ],
+  },
+  'carpet-cleaning': {
+    title: 'Carpet Cleaning',
+    slug: 'carpet-cleaning',
+    shortDescription: 'Professional steam carpet cleaning removing deep stains, allergens, and pet odours — leaving carpets fresh and sanitised.',
+    longDescription: '<p>Our hot water extraction method penetrates deep into carpet fibres, loosening and removing dirt, bacteria, allergens, and stains that regular vacuuming cannot reach. Safe for wool, nylon, and polyester carpets — ideal standalone or paired with your bond or pre-sale clean.</p>',
+    features: [
+      'Hot water extraction (steam cleaning)',
+      'Pre-treatment of stains and high-traffic areas',
+      'Pet odour & urine enzyme treatment',
+      'Deodorising & sanitising',
+      'Fast dry time (2–4 hours)',
+      'Eco-friendly, family-safe solutions',
+    ],
+    benefits: ['Removes deep stains & bacteria', 'Allergy-friendly process', 'Bond inspection compliant', 'Extends carpet life'],
+    image: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
+    pricing: { from: 'Starts from $33', displayText: 'Starts from $33' },
+    galleryCategories: ['Carpet cleaning'],
+    faq: [
+      { question: 'How long until carpets dry?', answer: 'Carpets typically dry within 2–4 hours depending on humidity and ventilation.' },
+      { question: 'Can I bundle Carpet Cleaning with my Bond Clean?', answer: 'Yes! Bundling carpet steam cleaning with your Bond / End of Lease clean saves time and satisfies real estate carpet receipts.' },
+    ],
+  },
+  'upholstery-cleaning': {
+    title: 'Upholstery Cleaning',
+    slug: 'upholstery-cleaning',
+    shortDescription: 'Restore sofas, lounges, chairs, and fabric surfaces with our safe deep-clean upholstery service.',
+    longDescription: '<p>We clean all types of upholstery including fabric sofas, leather lounges, dining chairs, and ottomans. Our gentle yet effective process removes stains, odours, dust mites, and bacteria without damaging delicate fabrics.</p>',
+    features: [
+      'All fabric types — microfibre, linen, velvet, cotton',
+      'Leather cleaning & conditioning',
+      'Stain pre-treatment & deodorising',
+      'Safe for kids & pets',
+      'Sofas, sectionals, dining chairs & ottomans',
+    ],
+    benefits: ['Extends furniture life', 'Removes allergens & odours', 'Restores fresh appearance', 'Fast drying'],
+    image: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg'),
+    pricing: { from: 'Starts from $33', displayText: 'Starts from $33' },
+    galleryCategories: ['Upholstery'],
+    faq: [
+      { question: 'Is upholstery cleaning safe for leather and delicate fabrics?', answer: 'Yes, we inspect fabric tags first and use specialist pH-balanced fabric or leather-safe cleaners.' },
     ],
   },
 };
@@ -97,7 +139,21 @@ const ServiceDetailPage = () => {
       return;
     }
     api.get(`/services/${slug}`)
-      .then(({ data }) => setService(data.data))
+      .then(({ data }) => {
+        const apiService = data.data;
+        if (apiService) {
+          setService({
+            ...STATIC_SERVICES[slug],
+            ...apiService,
+            galleryCategories: apiService.galleryCategories?.length
+              ? apiService.galleryCategories
+              : STATIC_SERVICES[slug].galleryCategories,
+            image: STATIC_SERVICES[slug].image || apiService.image,
+          });
+        } else {
+          setService(STATIC_SERVICES[slug]);
+        }
+      })
       .catch(() => {
         setService(STATIC_SERVICES[slug]);
       })
@@ -290,7 +346,7 @@ const ServiceDetailPage = () => {
                         <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                           {isVideo(img.src) ? (
                             <video
-                              src={img.src}
+                              src={publicAsset(img.src)}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                               autoPlay
                               muted
@@ -299,7 +355,7 @@ const ServiceDetailPage = () => {
                             />
                           ) : (
                             <img
-                              src={img.src}
+                              src={publicAsset(img.src)}
                               alt={`${service.title} example ${idx + 1}`}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                               loading="lazy"

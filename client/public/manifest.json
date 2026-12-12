@@ -1,7 +1,7 @@
 {
   "name": "Cleaning Duck Australia",
   "short_name": "Cleaning Duck",
-  "description": "Full Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee, Pre-Construction Cleaning & Post-Construction Cleaning.",
+  "description": "Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, Carpet & Upholstery Cleaning.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -28,7 +28,7 @@
     {
       "name": "Our Specialist Services",
       "short_name": "Services",
-      "description": "Bond Cleaning, Pre-Construction & Post-Construction Cleaning",
+      "description": "Bond Cleaning, Post Construction, Pre Sale, Carpet & Upholstery Cleaning",
       "url": "/services",
       "icons": [{ "src": "/logo.png", "sizes": "270x270" }]
     }

@@ -9,6 +9,8 @@ import ServiceAreasSection from '../components/home/ServiceAreasSection';
 import FAQAccordion from '../components/home/FAQAccordion';
 import CTABanner from '../components/home/CTABanner';
 import { generateBreadcrumbSchema } from '../utils/seoData';
+import { Link } from 'react-router-dom';
+import { publicAsset } from '../utils/pathHelpers';
 
 const HomePage = () => {
   const breadcrumb = generateBreadcrumbSchema([{ name: 'Home', path: '/' }]);
@@ -17,18 +19,18 @@ const HomePage = () => {
     <>
       <SEOHead
         title={null}
-        description="Brisbane, Gold Coast & Sunshine Coast's trusted Full Bond Cleaners with a 100% Full Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Pre-Construction Cleaning & Post-Construction Cleaning. Call 0430 614 643."
+        description="Brisbane, Gold Coast & Sunshine Coast's trusted Bond Cleaners with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning. Call 0430 614 643."
         keywords={[
-          'full bond cleaner Brisbane',
+          'bond cleaner Brisbane',
           'bond cleaning Brisbane',
           'end of lease cleaning Brisbane',
           '100% bond back guarantee',
           'bond cleaning Gold Coast',
           'bond cleaning Sunshine Coast',
-          'pre construction cleaning Brisbane',
           'post construction cleaning Brisbane',
-          'builder clean Gold Coast',
-          'builder clean Sunshine Coast',
+          'pre sale cleaning Brisbane',
+          'carpet cleaning Brisbane',
+          'upholstery cleaning Brisbane',
         ]}
         canonical="/"
         structuredData={[breadcrumb]}
@@ -38,6 +40,25 @@ const HomePage = () => {
         <Hero />
         <StatsCounter />
         <ServicesGrid />
+
+        {/* Early Booking Discount Promo Banner on Homepage */}
+        <section className="py-12 bg-gradient-to-b from-orange-50/70 to-white" aria-label="Early Booking Discount">
+          <div className="container-custom max-w-5xl">
+            <Link
+              to="/request-quote"
+              className="block rounded-3xl overflow-hidden shadow-xl border border-orange-200/70 hover:shadow-2xl transition-all duration-300 group"
+              aria-label="Claim Early Booking Discount — Book Ahead Save More"
+            >
+              <img
+                src={publicAsset('/images/early-booking-banner.jpg')}
+                alt="Cleaning Duck Australia Early Booking Discount — Book Ahead, Save More! Valid until the end of January"
+                className="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                loading="eager"
+              />
+            </Link>
+          </div>
+        </section>
+
         <WhyChooseUs />
         <GalleryMarquee />
         <TestimonialsSlider />

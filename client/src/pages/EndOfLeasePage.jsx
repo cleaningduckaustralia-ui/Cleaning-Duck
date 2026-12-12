@@ -10,7 +10,7 @@ import galleryImages from '../data/galleryImages.json';
 import { publicAsset } from '../utils/pathHelpers';
 
 const features = [
-  { icon: '🛡️', title: '100% Full Bond-Back Guarantee', desc: 'If your property manager or agent flags any cleaning item within 72 hours, we return and re-clean it completely free of charge.' },
+  { icon: '🛡️', title: '100% Bond-Back Guarantee', desc: 'If your property manager or agent flags any cleaning item within 72 hours, we return and re-clean it completely free of charge.' },
   { icon: '🏠', title: 'All Rooms & Living Areas', desc: 'Every bedroom, hallway, living room, and study detailed top to bottom — fans, air-con vents, wardrobes, and doors.' },
   { icon: '🍳', title: 'Kitchen, Oven & Rangehood', desc: 'Deep degrease inside and outside the oven, racks, stovetop, rangehood filters, splashback, and inside all cupboards and drawers.' },
   { icon: '🛁', title: 'Bathrooms, Tiles & Grout', desc: 'Showers, glass screens, soap scum, vanity units, mirrors, exhaust fans, tiles, grout, and toilets thoroughly scrubbed and sanitised.' },
@@ -27,7 +27,7 @@ const process = [
 
 const bondFaqs = [
   {
-    question: 'What is covered by your 100% Full Bond-Back Guarantee?',
+    question: 'What is covered by your 100% Bond-Back Guarantee?',
     answer: 'Every bond clean includes a free 72-hour re-clean warranty. If your real estate agent or landlord sends a rectification report for any item included in our clean, we return promptly and re-clean it at zero extra cost.',
   },
   {
@@ -35,7 +35,7 @@ const bondFaqs = [
     answer: 'Yes. Our end-of-lease checklists are built directly around Queensland RTA and REIQ exit inspection standards used by property managers across Brisbane, Gold Coast, and the Sunshine Coast.',
   },
   {
-    question: 'How long does a full bond clean take?',
+    question: 'How long does a bond clean take?',
     answer: 'A 1–2 bedroom unit typically takes 3–4 hours, while a 3–4 bedroom house takes 5–8 hours with a multi-cleaner team depending on property condition.',
   },
   {
@@ -51,8 +51,8 @@ const EndOfLeasePage = () => {
   const serviceObj = {
     title: 'Bond / End of Lease Cleaning',
     slug: 'end-of-lease-cleaning',
-    shortDescription: 'Full bond cleaning in Brisbane, Gold Coast & Sunshine Coast backed by a 100% Full Bond-Back Guarantee and REIQ-approved checklist.',
-    image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg',
+    shortDescription: 'Bond cleaning in Brisbane, Gold Coast & Sunshine Coast backed by a 100% Bond-Back Guarantee and REIQ-approved checklist.',
+    image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-07.jpg',
     features: features.map((f) => f.title),
     serviceAreas: BRAND.serviceAreas,
   };
@@ -66,10 +66,10 @@ const EndOfLeasePage = () => {
   return (
     <>
       <SEOHead
-        title="Full Bond Cleaner Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee"
-        description="Trusted Full Bond Cleaners across Brisbane, Gold Coast & Sunshine Coast with a 100% Full Bond-Back Guarantee. REIQ-approved end of lease cleaning checklist. Call 0430 614 643."
+        title="Bond Cleaner Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee"
+        description="Trusted Bond Cleaners across Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. REIQ-approved end of lease cleaning checklist. Call 0430 614 643."
         keywords={[
-          'full bond cleaner Brisbane',
+          'bond cleaner Brisbane',
           'bond cleaning Brisbane',
           'end of lease cleaning Brisbane',
           '100% bond back guarantee Brisbane',
@@ -79,7 +79,7 @@ const EndOfLeasePage = () => {
           'end of lease cleaning Sunshine Coast',
           'exit cleaning SEQ',
         ]}
-        ogImage="https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3259.jpg"
+        ogImage="https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-08.jpg"
         canonical="/services/end-of-lease-cleaning"
         structuredData={[
           breadcrumb,
@@ -93,25 +93,25 @@ const EndOfLeasePage = () => {
       <div className="page-hero">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={publicAsset('/images/BondEnd of lease/IMG_3259.jpg')}
-            alt="Full bond and end of lease cleaning Brisbane Gold Coast Sunshine Coast"
+            src={publicAsset('/images/BondEnd of lease/cda-bond-08.jpg')}
+            alt="Bond and end of lease cleaning Brisbane Gold Coast Sunshine Coast"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
         </div>
         <div className="container-custom relative z-10 text-center text-white">
           <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex justify-center mb-4">
             <img src={BRAND.logoUrl} alt="Cleaning Duck Australia" className="w-16 h-16 rounded-full object-cover ring-4 ring-orange-400/60" />
           </motion.div>
           <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-5 py-2 mb-5 rounded-full bg-orange-500/25 backdrop-blur-sm border border-orange-400/50 text-orange-200 text-sm font-semibold">
-            🛡️ 100% Full Bond-Back Guarantee · 72-Hour Free Re-Clean
+            🛡️ 100% Bond-Back Guarantee · 72-Hour Free Re-Clean
           </motion.span>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
             Bond / End of Lease Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/85 text-lg max-w-2xl mx-auto mb-8">
-            Recognised across Brisbane, Gold Coast &amp; Sunshine Coast as dedicated Full Bond Cleaners.
-            We clean to strict REIQ real estate inspection standards with a <strong>100% Full Bond-Back Guarantee</strong>.
+            Recognised across Brisbane, Gold Coast &amp; Sunshine Coast as dedicated Bond Cleaners.
+            We clean to strict REIQ real estate inspection standards with a <strong>100% Bond-Back Guarantee</strong>.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/request-quote" className="btn-primary btn-lg">Get Free Bond Quote</Link>
@@ -134,9 +134,9 @@ const EndOfLeasePage = () => {
         <div className="container-custom">
           <div className="text-center mb-14">
             <span className="section-label">REIQ Checklist</span>
-            <h2 className="section-title mt-2">Complete Full Bond Cleaning Checklist</h2>
+            <h2 className="section-title mt-2">Complete Bond Cleaning Checklist</h2>
             <p className="section-subtitle mx-auto mt-4">
-              Every item on your property manager&apos;s exit inspection report — cleaned thoroughly and backed by our 100% Full Bond-Back Guarantee.
+              Every item on your property manager&apos;s exit inspection report — cleaned thoroughly and backed by our 100% Bond-Back Guarantee.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -228,7 +228,7 @@ const EndOfLeasePage = () => {
               .map((img, idx) => (
                 <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                   <img
-                    src={img.src}
+                    src={publicAsset(img.src)}
                     alt={`Bond cleaning inspection result ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
@@ -281,9 +281,9 @@ const EndOfLeasePage = () => {
         <div className="container-custom text-center" ref={ref}>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }}>
             <span className="text-4xl mb-4 block">🛡️</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Get Your Full Bond Back?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Get Your Bond Back?</h2>
             <p className="text-white/85 text-lg max-w-xl mx-auto mb-8">
-              Book with Cleaning Duck Australia today. Our 100% Full Bond-Back Guarantee means you can hand back the keys with complete peace of mind.
+              Book with Cleaning Duck Australia today. Our 100% Bond-Back Guarantee means you can hand back the keys with complete peace of mind.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/request-quote" className="bg-white text-orange-700 font-bold px-8 py-3.5 rounded-2xl hover:bg-orange-50 transition-colors">

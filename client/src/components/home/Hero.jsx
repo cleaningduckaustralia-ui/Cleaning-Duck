@@ -6,37 +6,37 @@ import { publicAsset } from '../../utils/pathHelpers';
 
 const heroSlides = [
   {
-    url: publicAsset('/images/BondEnd of lease/IMG_3067.jpg'),
-    alt: 'Full bond and end of lease kitchen cleaning in Brisbane',
+    url: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
+    alt: 'Bond and end of lease kitchen cleaning in Brisbane',
     link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/BondEnd of lease/IMG_3259.jpg'),
-    alt: 'Real estate inspection-ready bond cleaning with 100% bond-back guarantee',
-    link: '/services/end-of-lease-cleaning',
+    url: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    alt: 'Pre-sale home presentation cleaning across Brisbane, Gold Coast and Sunshine Coast',
+    link: '/services/pre-sale-cleaning',
   },
   {
-    url: publicAsset('/images/BondEnd of lease/IMG_2811.jpg'),
+    url: publicAsset('/images/Post construction/cda-post-01.jpg'),
+    alt: 'Post-construction builder handover cleaning specialists',
+    link: '/services/post-construction-cleaning',
+  },
+  {
+    url: publicAsset('/images/BondEnd of lease/cda-bond-08.jpg'),
     alt: 'Spotless end of lease bathroom and fixture bond clean',
     link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/Post construction/IMG_3239.jpg'),
-    alt: 'Pre-construction and post-construction builder cleaning specialists',
-    link: '/services/post-construction-cleaning',
-  },
-  {
-    url: publicAsset('/images/BondEnd of lease/IMG_3398.jpg'),
-    alt: 'Full bond clean across Brisbane, Gold Coast and Sunshine Coast',
-    link: '/services/end-of-lease-cleaning',
+    url: publicAsset('/images/Presale/cda-presale-03.jpg'),
+    alt: 'Inspection-ready pre-sale dining and living area cleaning',
+    link: '/services/pre-sale-cleaning',
   },
 ];
 
 const trustBadges = [
-  { icon: '🛡️', text: '100% Full Bond-Back Guarantee' },
+  { icon: '🛡️', text: '100% Bond-Back Guarantee' },
   { icon: '⭐', text: '5-Star Google Rated' },
   { icon: '✅', text: 'REIQ-Approved Checklist' },
-  { icon: '🏗️', text: 'Pre & Post-Construction Pros' },
+  { icon: '✨', text: 'Bond · Post-Construction · Pre-Sale' },
 ];
 
 const Hero = () => {
@@ -56,11 +56,11 @@ const Hero = () => {
       id="hero"
     >
       {/* Sliding background images with Ken Burns left-to-right */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden bg-neutral-900">
         <AnimatePresence mode="sync">
           <motion.div
             key={current}
-            className="absolute inset-0"
+            className="absolute inset-0 w-full h-full"
             initial={{ opacity: 0, scale: 1.08, x: '-3%' }}
             animate={{ opacity: 1, scale: 1.0, x: '0%' }}
             exit={{ opacity: 0, scale: 1.0 }}
@@ -69,19 +69,19 @@ const Hero = () => {
             <img
               src={heroSlides[current].url}
               alt={heroSlides[current].alt}
-              className="w-full h-full object-cover transform-gpu"
-              loading={current === 0 ? 'eager' : 'lazy'}
-              fetchPriority={current === 0 ? 'high' : 'low'}
+              className="w-full h-full object-cover object-center transform-gpu"
+              loading="eager"
+              fetchPriority={current === 0 ? 'high' : 'auto'}
               decoding="async"
               onError={(e) => { e.target.src = publicAsset('/images/BondEnd of lease/IMG_3067.jpg'); }}
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Dark overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/35" />
+        {/* Balanced overlay gradient so hero photos remain crisp & visible */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25" />
         {/* Orange brand accent overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-orange-900/25 via-transparent to-black/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-orange-950/25 via-transparent to-black/55" />
 
         {/* Clickable overlay link */}
         <Link
@@ -132,7 +132,7 @@ const Hero = () => {
           className="flex items-center justify-center gap-2 mb-5"
         >
           <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-orange-500/25 backdrop-blur-sm border border-orange-400/50 text-orange-200 text-sm font-semibold tracking-wide">
-            🛡️ 100% Full Bond-Back Guarantee · Brisbane, Gold Coast &amp; Sunshine Coast
+            🛡️ 100% Bond-Back Guarantee · Brisbane, Gold Coast &amp; Sunshine Coast
           </span>
         </motion.div>
 
@@ -146,7 +146,7 @@ const Hero = () => {
         >
           Brisbane, Gold Coast &amp; Sunshine Coast&apos;s{' '}
           <span className="text-orange-400">
-            Full Bond Cleaners
+            Bond Cleaners
           </span>
         </motion.h1>
 
@@ -158,9 +158,9 @@ const Hero = () => {
           data-speakable="true"
         >
           Specialists in <strong>Bond / End of Lease Cleaning</strong> with a{' '}
-          <strong>100% Full Bond-Back Guarantee</strong>, alongside{' '}
-          <strong>Pre-Construction</strong> and <strong>Post-Construction Cleaning</strong>{' '}
-          across all Brisbane, Gold Coast &amp; Sunshine Coast suburbs.
+          <strong>100% Bond-Back Guarantee</strong>, alongside{' '}
+          <strong>Post Construction Cleaning</strong> and <strong>Pre Sale Cleaning</strong>,
+          plus interior <strong>Carpet &amp; Upholstery Cleaning</strong> across Brisbane, Gold Coast &amp; Sunshine Coast.
         </motion.p>
 
         {/* CTA Buttons */}
