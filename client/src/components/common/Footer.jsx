@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BRAND, NAV_LINKS, SUBURB_REGIONS } from '../../utils/constants';
+import { AREAS } from '../../data/areasData';
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -91,7 +92,7 @@ const Footer = () => {
                 <li key={item.region} className="text-white/70 text-xs leading-relaxed">
                   <div className="text-white font-semibold text-sm flex items-center gap-2 mb-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                    {item.region}
+                    <Link to={AREAS.find((a) => item.region.startsWith(a.name)).path} className="hover:text-accent">{item.region}</Link>
                   </div>
                   <p className="text-white/55 pl-3.5">
                     {item.suburbs.slice(0, 6).join(', ')} &amp; surrounds
@@ -147,7 +148,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container-custom py-5 flex flex-col items-center justify-center">
           <p className="text-white/40 text-xs text-center">
-            © {year} Cleaning Duck Australia · ABN {BRAND.abn}. Bond Cleaning, Post Construction, Pre Sale &amp; Interior Cleaning Specialists.
+            © <span suppressHydrationWarning>{year}</span> Cleaning Duck Australia · ABN {BRAND.abn}. Bond Cleaning, Post Construction, Pre Sale &amp; Interior Cleaning Specialists.
           </p>
         </div>
       </div>

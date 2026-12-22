@@ -2,28 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { publicAsset } from '../../utils/pathHelpers';
 
-// In-memory flag so internal route changes don't re-trigger the pop-up
-let hasShownVideoModal = false;
-
+// Opens from the floating video button only. A pop-up on page load hides the content
+// from visitors and can lower mobile search rankings.
 const IntroVideoModal = ({ onComplete }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
 
-  useEffect(() => {
-    // If already seen in this session, don't re-open on simple page changes
-    if (hasShownVideoModal) return;
-
-    // Show video pop-up ~500ms after entering website
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   const handleClose = () => {
-    hasShownVideoModal = true;
     if (videoRef.current) {
       videoRef.current.pause();
     }

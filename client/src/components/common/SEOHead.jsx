@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { localBusinessSchema, websiteSchema } from '../../utils/seoData';
+import { originalAsset } from '../../utils/pathHelpers';
 
 const SITE_NAME = 'Cleaning Duck Australia';
 const BASE_URL = 'https://cleaningduckaustralia.com.au';
@@ -9,17 +10,19 @@ const DEFAULT_DESC =
 
 const buildTitle = (rawTitle) => {
   if (!rawTitle) {
-    return `Bond Cleaners Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee | ${SITE_NAME}`;
+    return `Bond Cleaning Brisbane & Gold Coast | ${SITE_NAME}`;
   }
   if (rawTitle.includes(SITE_NAME)) return rawTitle;
-  return `${rawTitle} | ${SITE_NAME}`;
+  // Google cuts titles off at roughly 60 characters, so only add the name when it fits.
+  const full = `${rawTitle} | ${SITE_NAME}`;
+  return full.length <= 65 ? full : rawTitle;
 };
 
 const SEOHead = ({
   title,
   description,
   keywords = [],
-  ogImage,
+  ogImage: ogImageProp,
   canonical,
   noIndex = false,
   structuredData = [],
@@ -30,13 +33,14 @@ const SEOHead = ({
   author,
 }) => {
   const fullTitle = buildTitle(title);
+  const ogImage = originalAsset(ogImageProp);
   const metaDesc = description || DEFAULT_DESC;
   const ogImg = ogImage
     ? (ogImage.startsWith('http') ? ogImage : `${BASE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
     : DEFAULT_OG_IMAGE;
   const canonicalUrl = canonical
     ? `${BASE_URL}${canonical}`
-    : typeof window !== 'undefined' ? window.location.href : '';
+    : '';
 
   const allSchemas = [localBusinessSchema, websiteSchema, ...structuredData];
 
@@ -74,10 +78,8 @@ const SEOHead = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDesc} />
       <meta property="og:image" content={ogImg} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={title || SITE_NAME} />
-      <meta property="og:url" content={canonicalUrl} />
+      {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="en_AU" />
 
