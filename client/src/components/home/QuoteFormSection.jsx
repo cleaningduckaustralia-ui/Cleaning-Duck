@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import api from '../../services/api';
+import api, { SLOW_START, wakeServer } from '../../services/api';
 import { BRAND, SERVICE_OPTIONS, PROPERTY_TYPES } from '../../utils/constants';
 
 const initialState = {
@@ -16,6 +16,8 @@ const QuoteFormSection = () => {
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState('');
   const { ref, inView }       = useInView({ triggerOnce: true, threshold: 0.1 });
+
+  useEffect(wakeServer, []);
 
   const validate = () => {
     const e = {};
@@ -40,11 +42,11 @@ const QuoteFormSection = () => {
     setLoading(true);
     setApiError('');
     try {
-      await api.post('/quotes', form);
+      await api.post('/quotes', form, SLOW_START);
       setSuccess(true);
       setForm(initialState);
     } catch (err) {
-      setApiError(err.response?.data?.message || 'Something went wrong. Please call us directly.');
+      setApiError(err.response?.data?.message || 'Sorry, that did not send. Please call or WhatsApp us on 0430 614 643.');
     } finally {
       setLoading(false);
     }
@@ -201,7 +203,7 @@ const QuoteFormSection = () => {
                     <label className="form-label" htmlFor="preferredDate">Preferred Date</label>
                     <input id="preferredDate" name="preferredDate" type="date" value={form.preferredDate} onChange={handleChange}
                       className="form-input"
-                      min={new Date().toISOString().split('T')[0]} />
+                      suppressHydrationWarning min={new Date().toISOString().split('T')[0]} />
                   </div>
                 </div>
 

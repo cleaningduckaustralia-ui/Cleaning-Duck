@@ -5,7 +5,7 @@ import { STATS, BRAND } from '../../utils/constants';
 
 const Counter = ({ value, suffix, duration = 2000 }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(value);
 
   useEffect(() => {
     if (inView) {
@@ -27,7 +27,7 @@ const Counter = ({ value, suffix, duration = 2000 }) => {
 
   return (
     <span ref={ref} className="stat-number tabular-nums text-4xl font-bold text-white block my-2">
-      {count.toLocaleString()}{suffix}
+      {count.toLocaleString('en-AU')}{suffix}
     </span>
   );
 };

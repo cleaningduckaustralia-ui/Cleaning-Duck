@@ -2,6 +2,9 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
 import { BRAND, SUBURB_REGIONS } from '../../utils/constants';
+import { AREAS } from '../../data/areasData';
+
+const areaFor = (region) => AREAS.find((a) => region.startsWith(a.name));
 
 const stats = [
   { value: '300+', label: 'SEQ Suburbs Covered' },
@@ -96,7 +99,7 @@ const ServiceAreasSection = () => {
                     </svg>
                   </div>
                   <h3 className="font-bold text-primary text-lg group-hover:text-accent transition-colors">
-                    {region.region}
+                    <Link to={areaFor(region.region).path}>{region.region}</Link>
                   </h3>
                 </div>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-accent border border-orange-200 whitespace-nowrap">
@@ -118,6 +121,9 @@ const ServiceAreasSection = () => {
                   </span>
                 ))}
               </div>
+              <Link to={areaFor(region.region).path} className="mt-4 text-sm font-semibold text-orange-700 hover:text-orange-800">
+                Bond cleaning {areaFor(region.region).name} →
+              </Link>
             </motion.div>
           ))}
         </div>

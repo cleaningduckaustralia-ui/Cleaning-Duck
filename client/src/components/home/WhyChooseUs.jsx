@@ -11,7 +11,7 @@ const features = [
       </svg>
     ),
     title: '100% Bond-Back Guarantee',
-    description: 'If your property manager flags any cleaning item during inspection, we return within 72 hours and re-clean it completely free.',
+    description: 'If your property manager reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge.',
   },
   {
     icon: (
@@ -56,7 +56,7 @@ const features = [
       </svg>
     ),
     title: 'Fast Turnaround & Same-Week Slots',
-    description: 'Urgent lease-end deadline or builder handover date? We accommodate tight schedules 6 days a week across SEQ.',
+    description: 'Urgent lease-end deadline or builder handover date? We accommodate tight schedules 7 days a week across SEQ.',
   },
 ];
 

@@ -2,31 +2,31 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { BRAND } from '../../utils/constants';
-import { publicAsset } from '../../utils/pathHelpers';
+import { publicAsset, publicSrcSet } from '../../utils/pathHelpers';
 
 const heroSlides = [
   {
-    url: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
+    path: '/images/BondEnd of lease/cda-bond-07.jpg',
     alt: 'Bond and end of lease kitchen cleaning in Brisbane',
     link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    path: '/images/Presale/cda-presale-01.jpg',
     alt: 'Pre-sale home presentation cleaning across Brisbane, Gold Coast and Sunshine Coast',
     link: '/services/pre-sale-cleaning',
   },
   {
-    url: publicAsset('/images/Post construction/cda-post-01.jpg'),
+    path: '/images/Post construction/cda-post-01.jpg',
     alt: 'Post-construction builder handover cleaning specialists',
     link: '/services/post-construction-cleaning',
   },
   {
-    url: publicAsset('/images/BondEnd of lease/cda-bond-08.jpg'),
+    path: '/images/BondEnd of lease/cda-bond-08.jpg',
     alt: 'Spotless end of lease bathroom and fixture bond clean',
     link: '/services/end-of-lease-cleaning',
   },
   {
-    url: publicAsset('/images/Presale/cda-presale-03.jpg'),
+    path: '/images/Presale/cda-presale-03.jpg',
     alt: 'Inspection-ready pre-sale dining and living area cleaning',
     link: '/services/pre-sale-cleaning',
   },
@@ -57,7 +57,7 @@ const Hero = () => {
     >
       {/* Sliding background images with Ken Burns left-to-right */}
       <div className="absolute inset-0 overflow-hidden bg-neutral-900">
-        <AnimatePresence mode="sync">
+        <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={current}
             className="absolute inset-0 w-full h-full"
@@ -67,13 +67,15 @@ const Hero = () => {
             transition={{ duration: 1.2, ease: 'easeInOut' }}
           >
             <img
-              src={heroSlides[current].url}
+              src={publicAsset(heroSlides[current].path, 1600)}
+              srcSet={publicSrcSet(heroSlides[current].path)}
+              sizes="100vw"
               alt={heroSlides[current].alt}
               className="w-full h-full object-cover object-center transform-gpu"
               loading="eager"
               fetchPriority={current === 0 ? 'high' : 'auto'}
               decoding="async"
-              onError={(e) => { e.target.src = publicAsset('/images/BondEnd of lease/IMG_3067.jpg'); }}
+              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.removeAttribute('srcset'); e.currentTarget.src = heroSlides[0].path; }}
             />
           </motion.div>
         </AnimatePresence>
@@ -111,7 +113,7 @@ const Hero = () => {
       <div className="container-custom relative z-20 text-center py-32 pointer-events-none">
         {/* Logo mark */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
           className="flex justify-center mb-6"
@@ -126,7 +128,7 @@ const Hero = () => {
 
         {/* Label */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="flex items-center justify-center gap-2 mb-5"
@@ -138,7 +140,7 @@ const Hero = () => {
 
         {/* Main headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
           className="hero-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 max-w-5xl mx-auto"
@@ -151,7 +153,7 @@ const Hero = () => {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
           className="text-white/85 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
@@ -165,7 +167,7 @@ const Hero = () => {
 
         {/* CTA Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 flex-wrap pointer-events-auto"
@@ -186,7 +188,7 @@ const Hero = () => {
 
         {/* Trust badges */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
           className="flex flex-wrap items-center justify-center gap-3 md:gap-5"
