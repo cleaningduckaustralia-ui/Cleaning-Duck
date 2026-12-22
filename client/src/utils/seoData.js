@@ -1,4 +1,10 @@
 import { BRAND, SUBURB_REGIONS } from './constants';
+import { originalAsset } from './pathHelpers';
+
+const absoluteImage = (url) => {
+  const src = originalAsset(url);
+  return src?.startsWith('/') ? `https://cleaningduckaustralia.com.au${src}` : src;
+};
 
 const allSuburbs = SUBURB_REGIONS.flatMap((r) => r.suburbs);
 
@@ -52,7 +58,7 @@ export const localBusinessSchema = {
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '5',
-    reviewCount: '18',
+    reviewCount: '22',
     bestRating: '5',
     worstRating: '1',
   },
@@ -107,7 +113,7 @@ export const localBusinessSchema = {
     BRAND.social.instagram,
     BRAND.social.tiktok,
   ],
-  foundingDate: '2024',
+  foundingDate: '2023',
   taxID: '89383045240',
   identifier: { '@type': 'PropertyValue', name: 'ABN', value: '89 383 045 240' },
 };
@@ -153,7 +159,6 @@ export const generateReviewSchema = (testimonials) => ({
     author: { '@type': 'Person', name: t.name },
     reviewRating: { '@type': 'Rating', ratingValue: t.rating, bestRating: '5' },
     reviewBody: t.review,
-    datePublished: t.reviewDate || '2025-01-01',
   })),
 });
 
@@ -177,7 +182,7 @@ export const generateSpeakableSchema = (selectors = []) => ({
     '@type': 'SpeakableSpecification',
     cssSelector: selectors.length > 0 ? selectors : ['.hero-headline', '.service-description', '.faq-question'],
   },
-  url: typeof window !== 'undefined' ? window.location.href : '',
+  url: 'https://cleaningduckaustralia.com.au/',
 });
 
 // ─── WebSite Schema ───────────────────────────────────────────────────────────
@@ -210,7 +215,7 @@ export const generateBlogPostingSchema = (blog, imageUrl) => ({
   '@type': 'BlogPosting',
   headline: blog.title,
   description: blog.excerpt || blog.title,
-  image: imageUrl || 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg',
+  image: absoluteImage(imageUrl) || 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/IMG_3067.jpg',
   datePublished: blog.createdAt || new Date().toISOString(),
   dateModified: blog.updatedAt || blog.createdAt || new Date().toISOString(),
   author: {
@@ -268,7 +273,7 @@ export const generateDetailedServiceSchema = (service) => ({
     { '@type': 'City', name: 'Ipswich' },
   ],
   url: `https://cleaningduckaustralia.com.au/services/${service.slug}`,
-  image: service.image,
+  image: absoluteImage(service.image),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: `${service.title} Checklist`,
