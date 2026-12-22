@@ -1,4 +1,5 @@
 import { publicAsset } from '../utils/pathHelpers';
+import { GUIDE_BLOGS } from './guideBlogs';
 
 // Map blog tags to our focused Bond, Post Construction, Pre Sale & Interior photos
 export const getBlogImage = (blog) => {
@@ -22,6 +23,7 @@ export const getBlogImage = (blog) => {
 };
 
 export const STATIC_BLOGS = [
+  ...GUIDE_BLOGS,
   {
     _id: 'blog-1',
     title: 'Bond Cleaning Brisbane: How Our 100% Bond-Back Guarantee Works',
@@ -39,9 +41,9 @@ export const STATIC_BLOGS = [
       alt: 'Bond cleaning Brisbane kitchen oven and benchtops',
     },
     excerpt:
-      'Moving out in New Farm, West End, Chermside, or Carindale? Learn how Cleaning Duck Australia’s REIQ-approved bond clean and 72-hour free re-clean guarantee protect 100% of your rental bond.',
+      'Moving out in New Farm, West End, Chermside, or Carindale? Learn how Cleaning Duck Australia’s REIQ-approved bond clean and free re-clean guarantee protect 100% of your rental bond.',
     seo: {
-      title: 'Bond Cleaning Brisbane | 100% Bond-Back Guarantee',
+      title: 'How Our 100% Bond-Back Guarantee Works',
       description:
         'Complete guide to Bond Cleaning across Brisbane suburbs with Cleaning Duck Australia’s 100% Bond-Back Guarantee and REIQ inspection checklist.',
       keywords: [
@@ -64,7 +66,7 @@ export const STATIC_BLOGS = [
       </ul>
 
       <h2>How Our 100% Bond-Back Guarantee Protects You</h2>
-      <p>Every bond clean booked with Cleaning Duck Australia includes our <strong>100% Bond-Back Guarantee</strong> with a free 72-hour rectification window. Once we finish, we supply a tax invoice your property manager accepts as proof of professional end-of-lease cleaning. If your agent identifies any cleaning item during the exit inspection, simply forward their report and our Brisbane team returns within 72 hours to fix it free of charge.</p>
+      <p>Every bond clean booked with Cleaning Duck Australia includes our <strong>100% Bond-Back Guarantee</strong> with a free re-clean. Once we finish, we supply a tax invoice your property manager accepts as proof of professional end-of-lease cleaning. If your property manager or owner reports a cleaning issue in writing within 7 days of the clean, our Brisbane team returns within 3 days to fix it free of charge.</p>
 
       <h3>Brisbane Suburbs We Service Daily</h3>
       <p>Our mobile Brisbane bond cleaning teams operate across Brisbane CBD, Kangaroo Point, Paddington, Annerley, Coorparoo, Wynnum, North Lakes, Logan, Springwood, and Ipswich/Springfield.</p>
@@ -89,7 +91,7 @@ export const STATIC_BLOGS = [
     excerpt:
       'Vacating a rental in Surfers Paradise, Broadbeach, Southport, Robina, Burleigh Heads, or Coomera? Follow our Gold Coast real estate bond cleaning checklist backed by a 100% Bond-Back Guarantee.',
     seo: {
-      title: 'End of Lease Cleaning Gold Coast | 100% Bond-Back Guarantee',
+      title: 'Gold Coast End of Lease Cleaning Checklist',
       description:
         'Gold Coast bond cleaning checklist for Surfers Paradise, Broadbeach, Southport, Robina, Burleigh Heads & Coomera. 100% Bond-Back Guarantee.',
       keywords: [
@@ -111,7 +113,7 @@ export const STATIC_BLOGS = [
       </ul>
 
       <h2>100% Bond-Back Guarantee Across Every Gold Coast Suburb</h2>
-      <p>Cleaning Duck Australia backs every Gold Coast bond clean with our <strong>100% Bond-Back Guarantee</strong>. If your Gold Coast agent requests a touch-up within 72 hours of exit inspection, our local team returns at no cost to you.</p>
+      <p>Cleaning Duck Australia backs every Gold Coast bond clean with our <strong>100% Bond-Back Guarantee</strong>. If your property manager or owner reports a cleaning issue in writing within 7 days of the clean, our local team returns within 3 days at no cost to you.</p>
     `,
   },
   {
@@ -133,7 +135,7 @@ export const STATIC_BLOGS = [
     excerpt:
       'Moving out in Maroochydore, Mooloolaba, Caloundra, Aura, Buderim, or Noosa? Here is what Sunshine Coast property managers check before releasing 100% of your bond.',
     seo: {
-      title: 'Bond Cleaning Sunshine Coast | Caloundra, Maroochydore & Noosa',
+      title: 'Sunshine Coast Exit Inspection Cleaning Guide',
       description:
         'Bond cleaning across Sunshine Coast suburbs including Caloundra, Aura, Maroochydore, Mooloolaba, Buderim & Noosa with 100% Bond-Back Guarantee.',
       keywords: [
@@ -155,7 +157,7 @@ export const STATIC_BLOGS = [
       </ul>
 
       <h2>Book With Our 100% Bond-Back Guarantee</h2>
-      <p>As Sunshine Coast&apos;s trusted <strong>Bond Cleaners</strong>, Cleaning Duck Australia provides an itemised real estate receipt and a 72-hour free re-clean guarantee so you receive your bond back without stress.</p>
+      <p>As Sunshine Coast&apos;s trusted <strong>Bond Cleaners</strong>, Cleaning Duck Australia provides an itemised real estate receipt and a free re-clean guarantee so you receive your bond back without stress.</p>
     `,
   },
   {
@@ -177,7 +179,7 @@ export const STATIC_BLOGS = [
     excerpt:
       'Avoid costly bond deductions in Queensland. Discover the 10 most common exit inspection fails across Brisbane, Gold Coast & Sunshine Coast and how a guaranteed bond clean prevents them.',
     seo: {
-      title: 'Top 10 Reasons QLD Tenants Lose Bond Money | Cleaning Duck Australia',
+      title: 'Top 10 Reasons Tenants Lose Their Bond in QLD',
       description:
         'Avoid rental bond deductions in Brisbane, Gold Coast & Sunshine Coast. See the top 10 exit cleaning traps and how our 100% Bond-Back Guarantee protects you.',
       keywords: [
@@ -201,7 +203,7 @@ export const STATIC_BLOGS = [
         <li><strong>Blinds &amp; Venetian Slats:</strong> Dust and fly spots on slats and cords.</li>
         <li><strong>Garage Oil &amp; Cobwebs:</strong> Forgotten cobwebs in garage corners and entry eaves.</li>
       </ol>
-      <p>Hiring a dedicated <strong>Bond Cleaner</strong> with a <strong>100% Bond-Back Guarantee</strong> eliminates the guesswork—if your agent flags anything within 72 hours, we return and fix it free.</p>
+      <p>Hiring a dedicated <strong>Bond Cleaner</strong> with a <strong>100% Bond-Back Guarantee</strong> eliminates the guesswork—if your property manager reports a cleaning issue in writing within 7 days, we return within 3 days and fix it free.</p>
     `,
   },
   {
@@ -264,7 +266,7 @@ export const STATIC_BLOGS = [
     excerpt:
       'Completing a new home build or renovation in Brisbane? See our post construction builder clean checklist covering fine silica dust, paint flecks, stickers, and grout haze.',
     seo: {
-      title: 'Post Construction Cleaning Checklist Brisbane | Builder Clean Pros',
+      title: 'Post Construction Cleaning Checklist for Brisbane Builders',
       description:
         'Detailed Post Construction Cleaning checklist for Brisbane builders & homeowners: silica dust removal, paint splatters, window detailing & grout haze cleaning.',
       keywords: [
@@ -306,7 +308,7 @@ export const STATIC_BLOGS = [
     excerpt:
       'From Coomera and Hope Island estates to Surfers Paradise and Broadbeach high-rises, learn how specialist post-construction cleaning protects stone, glass, and tapware.',
     seo: {
-      title: 'Post Construction Cleaning Gold Coast | Builder Handover Specialists',
+      title: 'Builder Handover Cleaning on the Gold Coast',
       description:
         'Safe post construction and builder handover cleaning across Gold Coast suburbs including Surfers Paradise, Broadbeach, Hope Island, Robina & Coomera.',
       keywords: [
@@ -342,7 +344,7 @@ export const STATIC_BLOGS = [
     excerpt:
       'Need carpet steam cleaning for your end-of-lease receipt or refreshing couches before an open home? Learn how our Interior Carpet & Upholstery services complete the job.',
     seo: {
-      title: 'Carpet & Upholstery Cleaning Brisbane, Gold Coast & Sunshine Coast',
+      title: 'Carpet & Upholstery Cleaning Before You Move or Sell',
       description:
         'Hot water extraction Carpet Cleaning and Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast — ideal standalone or bundled with Bond & Pre Sale Cleans.',
       keywords: [
@@ -353,7 +355,7 @@ export const STATIC_BLOGS = [
       ],
     },
     content: `
-      <p>Across <strong>Brisbane, Gold Coast, and the Sunshine Coast</strong>, most Queensland tenancy agreements require professional carpet cleaning at lease end—especially if pets lived at the property. And for sellers booking a <strong>Pre Sale Clean</strong>, fresh carpets and stain-free lounges immediately brighten living rooms and bedrooms.</p>
+      <p>Across <strong>Brisbane, Gold Coast, and the Sunshine Coast</strong>, carpets need to go back in the same condition as when you moved in, apart from fair wear and tear. Whether you need a professional clean depends on your entry report and agreement, so <a href="/blog/professional-carpet-cleaning-end-of-lease-qld">check what applies to you</a>. And for sellers booking a <strong>Pre Sale Clean</strong>, fresh carpets and stain-free lounges immediately brighten living rooms and bedrooms.</p>
 
       <h2>Hot Water Extraction Carpet &amp; Upholstery Care</h2>
       <p>Cleaning Duck Australia&apos;s interior cleaning technicians use commercial hot water extraction to remove embedded soil, allergens, and pet odours from wool, nylon, and synthetic carpets as well as fabric sofas, dining chairs, and leather lounges—with fast 2–4 hour drying.</p>

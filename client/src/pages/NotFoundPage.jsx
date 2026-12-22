@@ -3,7 +3,7 @@ import SEOHead from '../components/common/SEOHead';
 
 const NotFoundPage = () => (
   <>
-    <SEOHead title="Page Not Found" noIndex />
+    <SEOHead title="Page Not Found" description="Sorry, we could not find that page. See our cleaning services or request a free quote." noIndex />
     <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4">
       <div className="text-center max-w-lg">
         <div className="text-8xl font-black text-primary/10 mb-4">404</div>

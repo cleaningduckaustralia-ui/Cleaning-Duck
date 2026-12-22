@@ -3,13 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import api from '../../services/api';
 import { generateFAQSchema } from '../../utils/seoData';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 const fallbackFAQs = [
   {
     _id: '1',
     question: 'How does your 100% Bond-Back Guarantee work?',
-    answer: 'We clean to strict REIQ real estate inspection checklists across Brisbane, Gold Coast, and the Sunshine Coast. If your property manager or landlord identifies any cleaning issue within 72 hours of your inspection, we return and re-clean those areas completely free of charge so you get your bond back.',
+    answer: 'We clean to strict REIQ real estate inspection checklists across Brisbane, Gold Coast, and the Sunshine Coast. If your property manager or landlord reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge. This covers the items in your agreed clean.',
   },
   {
     _id: '2',
@@ -58,14 +59,13 @@ const FAQItem = ({ faq, isOpen, onToggle }) => (
     </button>
 
     <AnimatePresence initial={false}>
-      {isOpen && (
+      {(
         <motion.div
           id={`faq-a-${faq._id}`}
           role="region"
           aria-labelledby={`faq-q-${faq._id}`}
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
+          initial={false}
+          animate={isOpen ? { height: 'auto', opacity: 1, visibility: 'visible' } : { height: 0, opacity: 0, transitionEnd: { visibility: 'hidden' } }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
           className="overflow-hidden"
         >
@@ -91,7 +91,9 @@ const FAQAccordion = ({ limit, featured }) => {
         const relevant = data.data.filter(
           (f) => !/roof|gutter|solar|pressure|exterior house|spring|pre-construction/i.test(`${f.question} ${f.answer}`)
         );
-        if (relevant.length >= 3) setFaqs(relevant);
+        // Keep our own bond answers and add any others saved in the admin.
+        const known = new Set(fallbackFAQs.map((f) => f.question));
+        setFaqs([...fallbackFAQs, ...relevant.filter((f) => !known.has(f.question))]);
       }
     }).catch(() => {});
   }, [featured]);
@@ -141,9 +143,9 @@ const FAQAccordion = ({ limit, featured }) => {
 
         {limit && (
           <div className="text-center mt-8">
-            <a href="/contact" className="btn-outline-primary inline-flex">
+            <Link to="/contact" className="btn-outline-primary inline-flex">
               Have more questions? Contact us
-            </a>
+            </Link>
           </div>
         )}
       </div>

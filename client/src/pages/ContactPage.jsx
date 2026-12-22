@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
-import api from '../services/api';
+import api, { SLOW_START, wakeServer } from '../services/api';
 import { BRAND } from '../utils/constants';
 import { generateBreadcrumbSchema } from '../utils/seoData';
 
@@ -12,6 +12,7 @@ const ContactPage = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [apiError, setApiError] = useState('');
+  useEffect(wakeServer, []);
   const breadcrumb = generateBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]);
 
   const validate = () => {
@@ -34,7 +35,7 @@ const ContactPage = () => {
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setLoading(true);
     try {
-      await api.post('/contacts', form);
+      await api.post('/contacts', form, SLOW_START);
       setSuccess(true);
       setForm({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (err) {
@@ -47,8 +48,8 @@ const ContactPage = () => {
   return (
     <>
       <SEOHead
-        title="Contact Us | Bond, Post Construction & Pre Sale Cleaners Brisbane, Gold Coast & Sunshine Coast"
-        description="Contact Cleaning Duck Australia for Bond / End of Lease Cleaning (100% Bond-Back Guarantee), Post Construction Cleaning, Pre Sale Cleaning, or Carpet & Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast. Call 0430 614 643."
+        title="Contact Us"
+        description="Contact Cleaning Duck Australia for bond, post construction, pre sale and carpet cleaning. Call 0430 614 643, 7 days, 5:30am to 10pm, or send a message."
         keywords={['contact cleaning duck australia', 'bond cleaner contact Brisbane', 'post construction cleaning quote Gold Coast', 'pre sale cleaning Sunshine Coast']}
         canonical="/contact"
         structuredData={[breadcrumb]}
@@ -56,7 +57,7 @@ const ContactPage = () => {
 
       <div className="page-hero">
         <div className="container-custom relative z-10 text-center text-white">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold mb-4">Contact Us</motion.h1>
+          <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold mb-4">Contact Us</motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-white/70 text-lg">
             We're here to help — reach out any way you prefer.
           </motion.p>

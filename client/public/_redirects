@@ -1,1 +1,8 @@
-/* /index.html 200
+# Old addresses
+/services/bond-cleaning              /services/end-of-lease-cleaning  301
+/services/pre-construction-cleaning  /services/pre-sale-cleaning      301
+
+# Blog posts added through the admin after the last build
+/blog/*                              /app.html                        200
+
+# Everything else is a real file, or shows 404.html

@@ -17,7 +17,7 @@ export const BRAND = {
   serviceAreas: ['Brisbane', 'Gold Coast', 'Sunshine Coast', 'Logan', 'Ipswich'],
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cleaning+Duck+Australia+Brisbane&query_place_id=ChIJIyityxQbHwQR55-2nOHlIwE',
   googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJIyityxQbHwQR55-2nOHlIwE',
-  logoUrl: publicAsset('/logo.png'),
+  logoUrl: publicAsset('/logo.png', 160),
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61575881576884#',
     instagram: 'https://www.instagram.com/cleaningduck.au/',

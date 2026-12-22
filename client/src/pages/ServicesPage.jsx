@@ -14,7 +14,7 @@ const SPECIALIST_SERVICES = [
     subtitle: '100% Bond-Back Guarantee',
     featured: true,
     description:
-      'Our flagship bond cleaning service designed to pass strict REIQ real estate inspections across Brisbane, Gold Coast & Sunshine Coast. Every room, oven, rangehood, cupboard, window track, and bathroom is deep-cleaned — backed by our 100% Bond-Back Guarantee with free 72-hour re-clean.',
+      'Our flagship bond cleaning service designed to pass strict REIQ real estate inspections across Brisbane, Gold Coast & Sunshine Coast. Every room, oven, rangehood, cupboard, window track, and bathroom is deep-cleaned — backed by our 100% Bond-Back Guarantee with a free re-clean.',
     icon: '🏠',
     image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
     features: [
@@ -183,8 +183,8 @@ const ServicesPage = () => {
   return (
     <>
       <SEOHead
-        title="Bond Cleaning, Post Construction, Pre Sale & Interior Services | Brisbane, Gold Coast & Sunshine Coast"
-        description="Cleaning Duck Australia specialises in Bond / End of Lease Cleaning (100% Bond-Back Guarantee), Post Construction Cleaning, Pre Sale Cleaning, plus Interior Carpet & Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        title="Cleaning Services Brisbane, Gold Coast & Sunshine Coast"
+        description="Bond, post construction and pre sale cleaning, plus carpets and upholstery, across Brisbane, the Gold Coast and Sunshine Coast. Free quotes, open 7 days."
         keywords={[
           'bond cleaner Brisbane',
           'bond cleaning Brisbane',
@@ -209,7 +209,7 @@ const ServicesPage = () => {
           <motion.span initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-semibold">
             🛡️ 100% Bond-Back Guarantee
           </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold mb-4">
+          <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-5xl font-bold mb-4">
             Our Specialist Cleaning Services
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-white/80 text-lg max-w-2xl mx-auto">
@@ -268,8 +268,8 @@ const ServicesPage = () => {
               </h2>
               <p className="text-white/85 max-w-2xl text-sm md:text-base leading-relaxed">
                 We follow REIQ-compliant real estate checklists on every bond clean. If your property
-                manager or agent identifies any cleaning item within 72 hours of your inspection,
-                we return and re-clean it free of charge until your bond is cleared.
+                manager or owner reports a cleaning issue in writing within 7 days of the clean,
+                we return within 3 days and fix it free of charge.
               </p>
             </div>
             <Link to="/request-quote" className="bg-white text-orange-700 font-bold px-8 py-4 rounded-2xl hover:bg-orange-50 transition-colors whitespace-nowrap shadow-lg">

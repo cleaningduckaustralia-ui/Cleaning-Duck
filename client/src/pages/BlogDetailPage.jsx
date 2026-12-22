@@ -1,38 +1,38 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
-import { generateBreadcrumbSchema, generateBlogPostingSchema } from '../utils/seoData';
+import { generateBreadcrumbSchema, generateBlogPostingSchema, generateFAQSchema } from '../utils/seoData';
 import api from '../services/api';
 import { BRAND } from '../utils/constants';
 import { STATIC_BLOGS, getBlogImage } from '../data/blogsData';
+import NotFoundPage from './NotFoundPage';
+
+const findStatic = (slug) => STATIC_BLOGS.find((b) => b.slug === slug) || null;
+
+// Same-topic articles first, then the newest.
+const relatedTo = (slug) => {
+  const current = findStatic(slug);
+  const others = STATIC_BLOGS.filter((b) => b.slug !== slug);
+  return [...others.filter((b) => b.category === current?.category), ...others.filter((b) => b.category !== current?.category)].slice(0, 3);
+};
 
 const BlogDetailPage = () => {
   const { slug } = useParams();
-  const [blog, setBlog] = useState(null);
-  const [recentBlogs, setRecentBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const local = findStatic(slug);
+  const [remote, setRemote] = useState(null); // posts added through the admin
+  const [failed, setFailed] = useState('');
 
   useEffect(() => {
-    setLoading(true);
-    const localMatch = STATIC_BLOGS.find((b) => b.slug === slug);
+    if (local) return;
+    api.get(`/blogs/${slug}`)
+      .then(({ data }) => (data.data ? setRemote(data.data) : setFailed(slug)))
+      .catch(() => setFailed(slug));
+  }, [slug, local]);
 
-    const fetchBlog = async () => {
-      try {
-        const { data } = await api.get(`/blogs/${slug}`);
-        setBlog(data.data);
-        const recentRes = await api.get('/blogs?limit=4');
-        const list = (recentRes.data.data || []).filter((b) => b.slug !== slug);
-        setRecentBlogs(list.length ? list.slice(0, 3) : STATIC_BLOGS.filter((b) => b.slug !== slug).slice(0, 3));
-      } catch {
-        setBlog(localMatch || null);
-        setRecentBlogs(STATIC_BLOGS.filter((b) => b.slug !== slug).slice(0, 3));
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBlog();
-  }, [slug]);
+  const blog = local || (remote?.slug === slug ? remote : null);
+  const loading = !blog && failed !== slug;
+  const recentBlogs = relatedTo(slug);
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-neutral-50">
@@ -40,7 +40,7 @@ const BlogDetailPage = () => {
     </div>
   );
 
-  if (!blog) return <Navigate to="/blog" replace />;
+  if (!blog) return <NotFoundPage />;
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -50,6 +50,7 @@ const BlogDetailPage = () => {
 
   const blogImage = getBlogImage(blog);
   const blogPosting = generateBlogPostingSchema(blog, blogImage);
+  const pageUrl = `https://cleaningduckaustralia.com.au/blog/${blog.slug}`;
   const seoTitle = blog.seo?.title || blog.title;
   const seoDescription = blog.seo?.description || blog.excerpt || blog.title;
   const seoKeywords = blog.seo?.keywords || blog.tags || [];
@@ -64,7 +65,7 @@ const BlogDetailPage = () => {
         canonical={`/blog/${blog.slug}`}
         publishedTime={blog.createdAt}
         modifiedTime={blog.updatedAt || blog.createdAt}
-        structuredData={[breadcrumb, blogPosting]}
+        structuredData={[breadcrumb, blogPosting, ...(blog.faqs?.length ? [generateFAQSchema(blog.faqs)] : [])]}
         type="article"
         speakableSelectors={['h1', '.prose h2', '.prose p']}
       />
@@ -77,6 +78,7 @@ const BlogDetailPage = () => {
             alt={blog.title}
             className="w-full h-full object-cover"
             loading="eager"
+            fetchPriority="high"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/25" />
@@ -113,7 +115,7 @@ const BlogDetailPage = () => {
                 <span>{blog.author?.name || 'Cleaning Duck Australia'}</span>
               </div>
               <span>•</span>
-              <span>{new Date(blog.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+              <span>{new Date(blog.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Brisbane' })}</span>
               <span>•</span>
               <span>{blog.readTime || 5} min read</span>
             </div>
@@ -134,6 +136,18 @@ const BlogDetailPage = () => {
                   dangerouslySetInnerHTML={{ __html: blog.content }}
                 />
 
+                {blog.faqs?.length > 0 && (
+                  <div className="prose mt-10">
+                    <h2>Common questions</h2>
+                    {blog.faqs.map((f) => (
+                      <div key={f.question}>
+                        <h3>{f.question}</h3>
+                        <p>{f.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* In-article Bond Guarantee CTA */}
                 <div className="mt-10 p-6 rounded-2xl bg-orange-50 border border-orange-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
@@ -153,10 +167,10 @@ const BlogDetailPage = () => {
               {/* Share block */}
               <div className="mt-8 flex items-center gap-4">
                 <span className="font-bold text-neutral-700">Share this article:</span>
-                <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:-translate-y-1 transition-transform">
+                <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:-translate-y-1 transition-transform">
                   f
                 </a>
-                <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center hover:-translate-y-1 transition-transform">
+                <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center hover:-translate-y-1 transition-transform">
                   t
                 </a>
               </div>
@@ -219,7 +233,7 @@ const BlogDetailPage = () => {
                             {rb.title}
                           </h4>
                           <p className="text-xs text-neutral-400">
-                            {new Date(rb.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}
+                            {new Date(rb.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Australia/Brisbane' })}
                           </p>
                         </div>
                       </Link>

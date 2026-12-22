@@ -11,9 +11,9 @@ const CORE_SERVICES = [
     featured: true,
     shortDescription:
       'Our flagship bond clean following strict REIQ real estate checklists. Every room, oven, rangehood, window track, skirting board, and bathroom scrubbed to pass inspection — backed by our 100% Bond-Back Guarantee.',
-    highlights: ['REIQ-approved checklist', 'Oven, rangehood & cupboards', 'Free 72hr re-clean guarantee', 'All Brisbane, GC & SC suburbs'],
+    highlights: ['REIQ-approved checklist', 'Oven, rangehood & cupboards', 'Free re-clean guarantee', 'All Brisbane, GC & SC suburbs'],
     icon: '🏠',
-    image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
+    image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg', 700),
   },
   {
     slug: 'post-construction-cleaning',
@@ -24,7 +24,7 @@ const CORE_SERVICES = [
       'Specialist builder clean that removes fine silica and plaster dust, paint splatters, silicone smears, adhesives, and trade residue — transforming new builds and renovations into spotless, handover-ready properties.',
     highlights: ['Fine dust & debris removal', 'Paint & sticker removal', 'Streak-free glass & tracks', 'Floors, tiles & grout polish'],
     icon: '🏗️',
-    image: publicAsset('/images/Post construction/cda-post-01.jpg'),
+    image: publicAsset('/images/Post construction/cda-post-01.jpg', 700),
   },
   {
     slug: 'pre-sale-cleaning',
@@ -35,7 +35,7 @@ const CORE_SERVICES = [
       'Presentation-ready pre-sale cleaning designed to help your home shine in listing photography and open-home inspections — attracting more buyers and stronger offers across South East Queensland.',
     highlights: ['Listing photography ready', 'Deep kitchen & bath sparkle', 'Windows, tracks & skirting', 'Fast pre-listing turnaround'],
     icon: '🏡',
-    image: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    image: publicAsset('/images/Presale/cda-presale-01.jpg', 700),
   },
 ];
 
@@ -47,7 +47,7 @@ const INTERIOR_SERVICES = [
     shortDescription:
       'Deep steam carpet cleaning removing stubborn stains, dust mites, allergens, and pet odours — ideal standalone or paired with your bond or pre-sale clean.',
     icon: '🧹',
-    image: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
+    image: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg', 700),
   },
   {
     slug: 'upholstery-cleaning',
@@ -56,7 +56,7 @@ const INTERIOR_SERVICES = [
     shortDescription:
       'Gentle, deep fabric and leather lounge cleaning that lifts stains, odours, and bacteria from couches, armchairs, dining chairs, and ottomans.',
     icon: '🛋️',
-    image: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg'),
+    image: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg', 700),
   },
 ];
 
@@ -219,7 +219,7 @@ const ServicesGrid = () => (
             </h3>
             <p className="text-white/85 text-sm md:text-base max-w-2xl">
               Moving out in Brisbane, Gold Coast, or the Sunshine Coast? If your property manager or real estate agent
-              finds any cleaning issue during final inspection, we return within 72 hours and re-clean it free of charge.
+              reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge.
             </p>
           </div>
         </div>

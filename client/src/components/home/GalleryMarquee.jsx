@@ -5,62 +5,62 @@ import { publicAsset } from '../../utils/pathHelpers';
 
 const galleryImages = [
   {
-    src: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
+    src: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg', 560),
     alt: 'Bond cleaning spotless kitchen and island in Brisbane',
     label: 'Bond / End of Lease Cleaning',
   },
   {
-    src: publicAsset('/images/Post construction/cda-post-01.jpg'),
+    src: publicAsset('/images/Post construction/cda-post-01.jpg', 560),
     alt: 'Post-construction builder clean on new residential kitchen',
     label: 'Post Construction Cleaning',
   },
   {
-    src: publicAsset('/images/Presale/cda-presale-01.jpg'),
+    src: publicAsset('/images/Presale/cda-presale-01.jpg', 560),
     alt: 'Pre-sale home presentation cleaning living area',
     label: 'Pre Sale Cleaning',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/cda-bond-08.jpg'),
+    src: publicAsset('/images/BondEnd of lease/cda-bond-08.jpg', 560),
     alt: 'Bond clean bathroom sanitisation Gold Coast',
     label: 'Bond Clean — Bathroom',
   },
   {
-    src: publicAsset('/images/Presale/cda-presale-03.jpg'),
+    src: publicAsset('/images/Presale/cda-presale-03.jpg', 560),
     alt: 'Pre-sale dining and kitchen presentation clean',
     label: 'Pre Sale — Open Home Ready',
   },
   {
-    src: publicAsset('/images/Post construction/cda-post-03.jpg'),
+    src: publicAsset('/images/Post construction/cda-post-03.jpg', 560),
     alt: 'New build kitchen and appliance post-construction clean',
     label: 'Builder Handover Clean',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/cda-bond-10.jpg'),
+    src: publicAsset('/images/BondEnd of lease/cda-bond-10.jpg', 560),
     alt: 'End of lease kitchen cabinetry and stone benchtop detailing',
     label: 'End of Lease Kitchen Detail',
   },
   {
-    src: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
+    src: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg', 560),
     alt: 'Interior carpet steam cleaning Brisbane',
     label: 'Interior — Carpet Cleaning',
   },
   {
-    src: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg'),
+    src: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg', 560),
     alt: 'Interior upholstery and lounge cleaning',
     label: 'Interior — Upholstery Cleaning',
   },
   {
-    src: publicAsset('/images/BondEnd of lease/cda-bond-19.jpg'),
+    src: publicAsset('/images/BondEnd of lease/cda-bond-19.jpg', 560),
     alt: 'Bond cleaning shower glass and tile scrub Sunshine Coast',
     label: 'Bond Clean — Shower & Tiles',
   },
   {
-    src: publicAsset('/images/Presale/cda-presale-05.jpg'),
+    src: publicAsset('/images/Presale/cda-presale-05.jpg', 560),
     alt: 'Pre-sale bathroom presentation detail',
     label: 'Pre Sale — Bathroom Detail',
   },
   {
-    src: publicAsset('/images/Post construction/cda-post-04.jpg'),
+    src: publicAsset('/images/Post construction/cda-post-04.jpg', 560),
     alt: 'Post-construction new build kitchen and living clean',
     label: 'Post Construction Finish',
   },
@@ -79,7 +79,7 @@ const GalleryCard = ({ image }) => (
       src={image.src}
       alt={image.alt}
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-      loading="eager"
+      loading="lazy"
       decoding="async"
     />
     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

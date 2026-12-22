@@ -7,6 +7,8 @@ const isGitHubAction = !!process.env.GITHUB_ACTIONS;
 
 export default defineConfig({
   base: process.env.VITE_BASE_URL || (isVercel ? '/' : isGitHubAction ? '/Cleaning-Duck/' : '/'),
+  // Netlify resizes images on request; other hosts serve the originals.
+  define: { 'import.meta.env.VITE_IMAGE_CDN': JSON.stringify(process.env.NETLIFY ? 'netlify' : '') },
   plugins: [react()],
   resolve: {
     alias: {

@@ -26,7 +26,7 @@ const isFocusedBlog = (blog) => {
 const BlogPage = () => {
   const [blogs, setBlogs] = useState(STATIC_BLOGS);
   const [activeFilter, setActiveFilter] = useState('All');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -68,8 +68,8 @@ const BlogPage = () => {
   return (
     <>
       <SEOHead
-        title="Bond Cleaning, Post Construction & Pre Sale Guides | Brisbane, Gold Coast & Sunshine Coast"
-        description="Read expert guides on Bond Cleaning (100% Bond-Back Guarantee), Post Construction Cleaning, Pre Sale Cleaning, and Interior Carpet & Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        title="Bond Cleaning & Moving Out Guides"
+        description="Practical guides for Queensland renters, sellers and builders: getting your bond back, exit inspections, carpets, pre-sale and post-construction cleaning."
         keywords={[
           'bond cleaning blog Brisbane',
           'end of lease guide Gold Coast',
@@ -93,7 +93,7 @@ const BlogPage = () => {
             📍 Brisbane · Gold Coast · Sunshine Coast Guides
           </motion.span>
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-white mb-4"
           >
@@ -170,7 +170,7 @@ const BlogPage = () => {
                   </Link>
                   <div className="p-6 flex flex-col flex-1">
                     <div className="text-xs text-neutral-400 font-medium mb-3 flex items-center gap-2">
-                      <span>{new Date(blog.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      <span>{new Date(blog.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Australia/Brisbane' })}</span>
                       <span>•</span>
                       <span>{blog.readTime || 5} min read</span>
                     </div>

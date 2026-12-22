@@ -19,7 +19,7 @@ const HomePage = () => {
     <>
       <SEOHead
         title={null}
-        description="Brisbane, Gold Coast & Sunshine Coast's trusted Bond Cleaners with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning. Call 0430 614 643."
+        description="Bond cleaners in Brisbane, the Gold Coast and Sunshine Coast with a 100% Bond-Back Guarantee. Open 7 days. Call 0430 614 643 for a free quote."
         keywords={[
           'bond cleaner Brisbane',
           'bond cleaning Brisbane',
@@ -53,7 +53,7 @@ const HomePage = () => {
                 src={publicAsset('/images/early-booking-banner.jpg')}
                 alt="Cleaning Duck Australia Early Booking Discount — Book Ahead, Save More! Valid until the end of January"
                 className="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-                loading="eager"
+                loading="lazy"
               />
             </Link>
           </div>

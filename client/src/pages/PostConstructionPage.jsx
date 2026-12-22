@@ -62,8 +62,8 @@ const PostConstructionPage = () => {
   return (
     <>
       <SEOHead
-        title="Post-Construction Cleaning Brisbane, Gold Coast & Sunshine Coast | Builder Clean"
-        description="Professional post-construction and builder handover cleaning in Brisbane, Gold Coast & Sunshine Coast. Fine dust, paint, stickers & grout haze removed. Call 0430 614 643."
+        title="Post Construction & Builders Cleaning Brisbane, Gold Coast"
+        description="Post construction and builders cleaning in Brisbane, the Gold Coast and Sunshine Coast. We remove dust, paint, stickers and grout haze before handover."
         keywords={[
           'post construction cleaning Brisbane',
           'builder clean Brisbane',
@@ -86,7 +86,7 @@ const PostConstructionPage = () => {
       <div className="page-hero">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={publicAsset('/images/Post construction/cda-post-01.jpg')}
+            src={publicAsset('/images/Post construction/cda-post-01.jpg', 1600)}
             alt="Post construction cleaning Brisbane Gold Coast Sunshine Coast"
             className="w-full h-full object-cover"
           />
@@ -99,7 +99,7 @@ const PostConstructionPage = () => {
           <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-5 py-2 mb-5 rounded-full bg-orange-500/20 backdrop-blur-sm border border-orange-400/40 text-orange-300 text-sm font-medium">
             🏗️ Builder Clean &amp; Handover Specialists
           </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
+          <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
             Post-Construction Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/80 text-lg max-w-2xl mx-auto mb-8">
@@ -253,7 +253,7 @@ const PostConstructionPage = () => {
               .map((img, idx) => (
                 <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                   <img
-                    src={publicAsset(img.src)}
+                    src={publicAsset(img.src, 500)}
                     alt={`Post construction cleaning example ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
@@ -290,8 +290,8 @@ const PostConstructionPage = () => {
                   {f.question}
                   <span className={`text-orange-500 text-xl transition-transform ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
-                {openFaq === i && (
-                  <div className="px-6 pb-5 pt-3 border-t border-orange-100 bg-orange-50/40 text-neutral-600 text-sm leading-relaxed">
+                {(
+                  <div hidden={openFaq !== i} className="px-6 pb-5 pt-3 border-t border-orange-100 bg-orange-50/40 text-neutral-600 text-sm leading-relaxed">
                     {f.answer}
                   </div>
                 )}

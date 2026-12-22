@@ -61,8 +61,8 @@ const PreSalePage = () => {
   return (
     <>
       <SEOHead
-        title="Pre Sale Cleaning Brisbane, Gold Coast & Sunshine Coast | Open Home Ready"
-        description="Professional pre-sale cleaning across Brisbane, Gold Coast & Sunshine Coast. Presentation-ready cleaning for real estate photography, open homes & faster sales. Call 0430 614 643."
+        title="Pre Sale House Cleaning Brisbane & Gold Coast"
+        description="Pre sale cleaning for listing photos and open homes across Brisbane, the Gold Coast and Sunshine Coast. Kitchens, bathrooms, windows and floors. Free quotes."
         keywords={[
           'pre sale cleaning Brisbane',
           'house cleaning before sale Brisbane',
@@ -85,7 +85,7 @@ const PreSalePage = () => {
       <div className="page-hero">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={publicAsset('/images/Presale/cda-presale-01.jpg')}
+            src={publicAsset('/images/Presale/cda-presale-01.jpg', 1600)}
             alt="Pre-sale property cleaning in Brisbane, Gold Coast & Sunshine Coast"
             className="w-full h-full object-cover"
           />
@@ -98,7 +98,7 @@ const PreSalePage = () => {
           <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-5 py-2 mb-5 rounded-full bg-emerald-500/20 backdrop-blur-sm border border-emerald-400/40 text-emerald-300 text-sm font-medium">
             🏡 Sell Faster. Sell For More.
           </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
+          <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
             Pre Sale Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/85 text-lg max-w-2xl mx-auto mb-8">
@@ -244,7 +244,7 @@ const PreSalePage = () => {
               .map((img, idx) => (
                 <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                   <img
-                    src={publicAsset(img.src)}
+                    src={publicAsset(img.src, 500)}
                     alt={`Pre-sale cleaning example ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
@@ -281,8 +281,8 @@ const PreSalePage = () => {
                   {f.question}
                   <span className={`text-emerald-600 text-xl transition-transform ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
-                {openFaq === i && (
-                  <div className="px-6 pb-5 pt-3 border-t border-emerald-100 bg-emerald-50/40 text-neutral-600 text-sm leading-relaxed">
+                {(
+                  <div hidden={openFaq !== i} className="px-6 pb-5 pt-3 border-t border-emerald-100 bg-emerald-50/40 text-neutral-600 text-sm leading-relaxed">
                     {f.answer}
                   </div>
                 )}
