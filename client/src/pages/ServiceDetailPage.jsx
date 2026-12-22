@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import api from '../services/api';
-import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema, generateDetailedServiceSchema } from '../utils/seoData';
+import { generateBreadcrumbSchema, generateFAQSchema, generateDetailedServiceSchema } from '../utils/seoData';
 import { BRAND } from '../utils/constants';
 import { publicAsset } from '../utils/pathHelpers';
+import NotFoundPage from './NotFoundPage';
 import galleryImages from '../data/galleryImages.json';
 
 const isVideo = (src) => {
@@ -21,9 +22,9 @@ const STATIC_SERVICES = {
     title: 'Bond / End of Lease Cleaning',
     slug: 'end-of-lease-cleaning',
     shortDescription: 'Bond cleaning across Brisbane, Gold Coast & Sunshine Coast — backed by our 100% Bond-Back Guarantee and REIQ checklist.',
-    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a dedicated Bond Cleaner. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free 72-hour re-clean warranty if your property manager raises any item.</p>',
+    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a dedicated Bond Cleaner. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free re-clean if your property manager reports a problem in writing within 7 days.</p>',
     features: [
-      '100% Bond-Back Guarantee (free 72hr re-clean)',
+      '100% Bond-Back Guarantee (free re-clean)',
       'Kitchen — oven, stovetop, rangehood, cupboards inside & out',
       'Bathrooms & toilets scrubbed, descaled & sanitised',
       'Interior windows, tracks, flyscreens & sills',
@@ -35,8 +36,8 @@ const STATIC_SERVICES = {
     image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
     galleryCategories: ['BondEnd of lease'],
     faq: [
-      { question: 'Do you offer a 100% Bond-Back Guarantee?', answer: 'Yes! If your property manager or landlord finds any cleaning issue within 72 hours of inspection, we return and re-clean it free of charge.' },
-      { question: 'How long does a bond clean take?', answer: 'A standard 3-bedroom house takes approximately 4–7 hours depending on size and condition.' },
+      { question: 'Do you offer a 100% Bond-Back Guarantee?', answer: 'Yes! If your property manager or landlord reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge.' },
+      { question: 'How long does a bond clean take?', answer: 'A one to two-bedroom unit usually takes 3–4 hours. A three to four-bedroom house takes 5–8 hours, depending on its condition.' },
       { question: 'Do I need to be present during the clean?', answer: 'No, simply arrange key access or a lockbox code and we will lock up when finished.' },
     ],
   },
@@ -127,17 +128,12 @@ const STATIC_SERVICES = {
 // ─── Service Detail Page ─────────────────────────────────────────────────────
 const ServiceDetailPage = () => {
   const { slug } = useParams();
-  const [service, setService] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [service, setService] = useState(STATIC_SERVICES[slug] || null);
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
-    if (!STATIC_SERVICES[slug]) {
-      setService(null);
-      setLoading(false);
-      return;
-    }
+    setService(STATIC_SERVICES[slug] || null);
+    if (!STATIC_SERVICES[slug]) return;
     api.get(`/services/${slug}`)
       .then(({ data }) => {
         const apiService = data.data;
@@ -156,19 +152,11 @@ const ServiceDetailPage = () => {
       })
       .catch(() => {
         setService(STATIC_SERVICES[slug]);
-      })
-      .finally(() => setLoading(false));
+      });
   }, [slug]);
 
-  if (loading) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-12 h-12 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
-    </div>
-  );
+  if (!service) return <NotFoundPage />;
 
-  if (!service) return <Navigate to="/services" replace />;
-
-  const serviceSchema = generateServiceSchema(service);
   const detailedSchema = generateDetailedServiceSchema(service);
   const breadcrumb = generateBreadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -176,13 +164,13 @@ const ServiceDetailPage = () => {
     { name: service.title, path: `/services/${service.slug}` },
   ]);
   const faqSchema = service.faq?.length ? generateFAQSchema(service.faq.map((f, i) => ({ ...f, _id: i }))) : null;
-  const schemas = [serviceSchema, detailedSchema, breadcrumb, ...(faqSchema ? [faqSchema] : [])];
+  const schemas = [detailedSchema, breadcrumb, ...(faqSchema ? [faqSchema] : [])];
   const heroImage = service.image || STATIC_SERVICES[slug]?.image;
 
   return (
     <>
       <SEOHead
-        title={service.seo?.title || service.title}
+        title={service.seo?.title || `${service.title} Brisbane & Gold Coast`}
         description={service.seo?.description || service.shortDescription}
         keywords={service.seo?.keywords || []}
         ogImage={heroImage}
@@ -319,8 +307,8 @@ const ServiceDetailPage = () => {
                           {f.question}
                           <span className={`text-orange-500 text-xl flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                         </button>
-                        {openFaq === i && (
-                          <div className="px-6 pb-5 text-neutral-600 text-sm leading-relaxed border-t border-orange-100 pt-4 bg-orange-50/50">
+                        {(
+                          <div hidden={openFaq !== i} className="px-6 pb-5 text-neutral-600 text-sm leading-relaxed border-t border-orange-100 pt-4 bg-orange-50/50">
                             {f.answer}
                           </div>
                         )}
@@ -346,7 +334,7 @@ const ServiceDetailPage = () => {
                         <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                           {isVideo(img.src) ? (
                             <video
-                              src={publicAsset(img.src)}
+                              src={publicAsset(img.src, 500)}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                               autoPlay
                               muted
@@ -355,7 +343,7 @@ const ServiceDetailPage = () => {
                             />
                           ) : (
                             <img
-                              src={publicAsset(img.src)}
+                              src={publicAsset(img.src, 500)}
                               alt={`${service.title} example ${idx + 1}`}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                               loading="lazy"

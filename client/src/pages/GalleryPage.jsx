@@ -18,7 +18,7 @@ const isVideo = (src) => {
 const resolveMediaSrc = (src) => {
   if (!src) return '';
   if (/^https?:\/\//i.test(src)) return cdnUrl(src, { width: 600 });
-  return publicAsset(src);
+  return publicAsset(src, 600);
 };
 
 const ALLOWED_CATEGORIES = [
@@ -82,8 +82,8 @@ const GalleryPage = () => {
   return (
     <>
       <SEOHead
-        title="Bond, Post Construction & Pre Sale Cleaning Gallery | Brisbane, Gold Coast & Sunshine Coast"
-        description="View our gallery of Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, Carpet Cleaning, and Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast."
+        title="Cleaning Photos & Results"
+        description="See real photos of our bond, post construction, pre sale, carpet and upholstery cleaning across Brisbane, the Gold Coast and Sunshine Coast."
         keywords={[
           'bond cleaning photos Brisbane',
           'end of lease cleaning results Gold Coast',
@@ -100,7 +100,7 @@ const GalleryPage = () => {
         <div className="absolute inset-0 pattern-dots opacity-10" />
         <div className="container-custom relative z-10 text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-white mb-4"
           >
@@ -219,7 +219,7 @@ const GalleryPage = () => {
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                src={/^https?:\/\//i.test(selectedImage.src) ? cdnUrl(selectedImage.src, { width: 1400 }) : publicAsset(selectedImage.src)}
+                src={/^https?:\/\//i.test(selectedImage.src) ? cdnUrl(selectedImage.src, { width: 1400 }) : publicAsset(selectedImage.src, 1600)}
                 className="max-w-full max-h-[85vh] rounded-lg shadow-2xl"
                 controls
                 autoPlay
@@ -231,7 +231,7 @@ const GalleryPage = () => {
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                src={/^https?:\/\//i.test(selectedImage.src) ? cdnUrl(selectedImage.src, { width: 1400 }) : publicAsset(selectedImage.src)}
+                src={/^https?:\/\//i.test(selectedImage.src) ? cdnUrl(selectedImage.src, { width: 1400 }) : publicAsset(selectedImage.src, 1600)}
                 alt={CATEGORY_LABELS[selectedImage.category] || selectedImage.category}
                 className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
                 onClick={(e) => e.stopPropagation()}

@@ -10,7 +10,7 @@ import galleryImages from '../data/galleryImages.json';
 import { publicAsset } from '../utils/pathHelpers';
 
 const features = [
-  { icon: '🛡️', title: '100% Bond-Back Guarantee', desc: 'If your property manager or agent flags any cleaning item within 72 hours, we return and re-clean it completely free of charge.' },
+  { icon: '🛡️', title: '100% Bond-Back Guarantee', desc: 'If your property manager or owner reports a cleaning issue in writing within 7 days, we return within 3 days and fix it free of charge.' },
   { icon: '🏠', title: 'All Rooms & Living Areas', desc: 'Every bedroom, hallway, living room, and study detailed top to bottom — fans, air-con vents, wardrobes, and doors.' },
   { icon: '🍳', title: 'Kitchen, Oven & Rangehood', desc: 'Deep degrease inside and outside the oven, racks, stovetop, rangehood filters, splashback, and inside all cupboards and drawers.' },
   { icon: '🛁', title: 'Bathrooms, Tiles & Grout', desc: 'Showers, glass screens, soap scum, vanity units, mirrors, exhaust fans, tiles, grout, and toilets thoroughly scrubbed and sanitised.' },
@@ -22,13 +22,13 @@ const process = [
   { step: '01', title: 'Fast Fixed Quote', desc: 'Share your property size and suburb in Brisbane, Gold Coast or Sunshine Coast for a transparent upfront quote.' },
   { step: '02', title: 'Fully Equipped Arrival', desc: 'Uniformed, insured bond cleaners arrive on time with commercial-grade equipment and REIQ checklists.' },
   { step: '03', title: 'Top-to-Bottom Bond Clean', desc: 'We work room by room through every inspection item — oven, bathrooms, tracks, skirting boards, and floors.' },
-  { step: '04', title: '100% Bond-Back Sign-Off', desc: 'Final quality check with invoice provided for your agent, backed by our free 72-hour re-clean guarantee.' },
+  { step: '04', title: '100% Bond-Back Sign-Off', desc: 'Final quality check with invoice provided for your agent, backed by our free re-clean guarantee.' },
 ];
 
 const bondFaqs = [
   {
     question: 'What is covered by your 100% Bond-Back Guarantee?',
-    answer: 'Every bond clean includes a free 72-hour re-clean warranty. If your real estate agent or landlord sends a rectification report for any item included in our clean, we return promptly and re-clean it at zero extra cost.',
+    answer: 'Every bond clean includes a free re-clean. If your property manager or owner reports a problem in writing within 7 days of the clean, we return within 3 days, and often the next day, to fix any item included in your agreed clean at no extra cost.',
   },
   {
     question: 'Do you follow REIQ real estate checklists across Brisbane, Gold Coast & Sunshine Coast?',
@@ -66,7 +66,7 @@ const EndOfLeasePage = () => {
   return (
     <>
       <SEOHead
-        title="Bond Cleaner Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee"
+        title="End of Lease & Bond Cleaning | 100% Bond-Back Guarantee"
         description="Trusted Bond Cleaners across Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. REIQ-approved end of lease cleaning checklist. Call 0430 614 643."
         keywords={[
           'bond cleaner Brisbane',
@@ -93,7 +93,7 @@ const EndOfLeasePage = () => {
       <div className="page-hero">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={publicAsset('/images/BondEnd of lease/cda-bond-08.jpg')}
+            src={publicAsset('/images/BondEnd of lease/cda-bond-08.jpg', 1600)}
             alt="Bond and end of lease cleaning Brisbane Gold Coast Sunshine Coast"
             className="w-full h-full object-cover"
           />
@@ -104,9 +104,9 @@ const EndOfLeasePage = () => {
             <img src={BRAND.logoUrl} alt="Cleaning Duck Australia" className="w-16 h-16 rounded-full object-cover ring-4 ring-orange-400/60" />
           </motion.div>
           <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-5 py-2 mb-5 rounded-full bg-orange-500/25 backdrop-blur-sm border border-orange-400/50 text-orange-200 text-sm font-semibold">
-            🛡️ 100% Bond-Back Guarantee · 72-Hour Free Re-Clean
+            🛡️ 100% Bond-Back Guarantee · Free Re-Clean
           </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
+          <motion.h1 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-bold mb-4">
             Bond / End of Lease Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/85 text-lg max-w-2xl mx-auto mb-8">
@@ -228,7 +228,7 @@ const EndOfLeasePage = () => {
               .map((img, idx) => (
                 <div key={idx} className="relative aspect-square overflow-hidden rounded-xl shadow-sm group">
                   <img
-                    src={publicAsset(img.src)}
+                    src={publicAsset(img.src, 500)}
                     alt={`Bond cleaning inspection result ${idx + 1}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
@@ -265,8 +265,8 @@ const EndOfLeasePage = () => {
                   {f.question}
                   <span className={`text-orange-500 text-xl transition-transform ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
-                {openFaq === i && (
-                  <div className="px-6 pb-5 pt-3 border-t border-orange-100 bg-orange-50/40 text-neutral-600 text-sm leading-relaxed">
+                {(
+                  <div hidden={openFaq !== i} className="px-6 pb-5 pt-3 border-t border-orange-100 bg-orange-50/40 text-neutral-600 text-sm leading-relaxed">
                     {f.answer}
                   </div>
                 )}
