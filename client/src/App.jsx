@@ -11,6 +11,7 @@ import './styles/index.css';
 
 // Public pages (eager loaded for LCP)
 import HomePage from './pages/HomePage';
+import { AREAS } from './data/areasData';
 
 // Lazy-loaded pages
 const ServicesPage            = lazy(() => import('./pages/ServicesPage'));
@@ -24,6 +25,7 @@ const BlogDetailPage          = lazy(() => import('./pages/BlogDetailPage'));
 const AboutPage               = lazy(() => import('./pages/AboutPage'));
 const ContactPage             = lazy(() => import('./pages/ContactPage'));
 const ChecklistPage           = lazy(() => import('./pages/ChecklistPage'));
+const AreaPage                = lazy(() => import('./pages/AreaPage'));
 const RequestQuotePage        = lazy(() => import('./pages/RequestQuotePage'));
 const NotFoundPage            = lazy(() => import('./pages/NotFoundPage'));
 
@@ -49,9 +51,9 @@ const PublicLayout = ({ children }) => (
   </>
 );
 
-const App = () => (
+// Everything inside the router; shared by the browser and the build-time pre-render.
+export const AppShell = () => (
   <HelmetProvider>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <Suspense fallback={<Spinner />}>
         <Routes>
@@ -69,12 +71,20 @@ const App = () => (
           <Route path="/about"                               element={<PublicLayout><AboutPage /></PublicLayout>} />
           <Route path="/contact"                             element={<PublicLayout><ContactPage /></PublicLayout>} />
           <Route path="/checklist"                           element={<PublicLayout><ChecklistPage /></PublicLayout>} />
+          {AREAS.map((area) => (
+            <Route key={area.path} path={area.path} element={<PublicLayout><AreaPage area={area} /></PublicLayout>} />
+          ))}
           <Route path="/request-quote"                       element={<PublicLayout><RequestQuotePage /></PublicLayout>} />
           <Route path="*"                                    element={<PublicLayout><NotFoundPage /></PublicLayout>} />
         </Routes>
       </Suspense>
-    </BrowserRouter>
   </HelmetProvider>
+);
+
+const App = () => (
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <AppShell />
+  </BrowserRouter>
 );
 
 export default App;
