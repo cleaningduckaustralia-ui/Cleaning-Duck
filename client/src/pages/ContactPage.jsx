@@ -78,7 +78,7 @@ const ContactPage = () => {
             <div className="lg:col-span-2 space-y-6">
               <div>
                 <h2 className="text-2xl font-bold text-primary mb-2">Get In Touch</h2>
-                <p className="text-neutral-500 text-sm">Our friendly team is available Monday to Saturday, 7am–5pm.</p>
+                <p className="text-neutral-500 text-sm">Our friendly team is available 7 days a week, 5:30am–10pm.</p>
               </div>
 
               {[
@@ -100,7 +100,6 @@ const ContactPage = () => {
               <div className="p-5 rounded-2xl bg-primary text-white">
                 <div className="font-semibold mb-1">Business Hours</div>
                 <div className="text-white/70 text-sm">{BRAND.businessHours}</div>
-                <div className="text-white/70 text-sm mt-1">Sunday: By appointment</div>
                 <div className="text-xs text-white/50 mt-3">ABN {BRAND.abn}</div>
               </div>
 

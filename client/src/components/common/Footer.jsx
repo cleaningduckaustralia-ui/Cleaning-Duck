@@ -68,6 +68,7 @@ const Footer = () => {
             <ul className="space-y-2">
               {[
                 { label: 'Get Free Quote', href: '/request-quote' },
+                { label: 'Cleaning Checklist', href: '/checklist' },
                 { label: 'Work Gallery', href: '/gallery' },
                 { label: 'Suburb Guides & Blog', href: '/blog' },
                 { label: 'About Us', href: '/about' },
@@ -123,7 +124,6 @@ const Footer = () => {
             <div className="mt-5 p-3 rounded-xl bg-white/5 border border-white/10">
               <p className="text-white/50 text-xs mb-0.5">Business Hours</p>
               <p className="text-white text-sm font-medium">{BRAND.businessHours}</p>
-              <p className="text-white/50 text-xs mt-1">Sunday: By appointment</p>
               <a
                 href={BRAND.googleReviewsUrl}
                 target="_blank"

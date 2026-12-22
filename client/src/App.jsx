@@ -23,6 +23,7 @@ const BlogPage                = lazy(() => import('./pages/BlogPage'));
 const BlogDetailPage          = lazy(() => import('./pages/BlogDetailPage'));
 const AboutPage               = lazy(() => import('./pages/AboutPage'));
 const ContactPage             = lazy(() => import('./pages/ContactPage'));
+const ChecklistPage           = lazy(() => import('./pages/ChecklistPage'));
 const RequestQuotePage        = lazy(() => import('./pages/RequestQuotePage'));
 const NotFoundPage            = lazy(() => import('./pages/NotFoundPage'));
 
@@ -67,6 +68,7 @@ const App = () => (
           <Route path="/blog/:slug"                          element={<PublicLayout><BlogDetailPage /></PublicLayout>} />
           <Route path="/about"                               element={<PublicLayout><AboutPage /></PublicLayout>} />
           <Route path="/contact"                             element={<PublicLayout><ContactPage /></PublicLayout>} />
+          <Route path="/checklist"                           element={<PublicLayout><ChecklistPage /></PublicLayout>} />
           <Route path="/request-quote"                       element={<PublicLayout><RequestQuotePage /></PublicLayout>} />
           <Route path="*"                                    element={<PublicLayout><NotFoundPage /></PublicLayout>} />
         </Routes>
