@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
-import { BRAND, SUBURB_REGIONS } from '../../utils/constants';
-import { AREAS } from '../../data/areasData';
-
-const areaFor = (region) => AREAS.find((a) => region.startsWith(a.name));
+import { BRAND } from '../../utils/constants';
+import ServiceAreaMap from '../common/ServiceAreaMap';
 
 const stats = [
   { value: '300+', label: 'SEQ Suburbs Covered' },
@@ -79,54 +77,15 @@ const ServiceAreasSection = () => {
           </div>
         </motion.div>
 
-        {/* ── 3 Flagship Region Cards with Suburb Tags ── */}
-        <div className="grid lg:grid-cols-3 gap-6 mb-14">
-          {SUBURB_REGIONS.map((region, i) => (
-            <motion.div
-              key={region.region}
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
-              className="group relative bg-white rounded-3xl p-6 border border-orange-100 shadow-sm hover:shadow-xl hover:border-orange-300 transition-all duration-300 overflow-hidden flex flex-col"
-            >
-              <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r from-orange-400 to-amber-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-orange-50 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                    </svg>
-                  </div>
-                  <h3 className="font-bold text-primary text-lg group-hover:text-accent transition-colors">
-                    <Link to={areaFor(region.region).path}>{region.region}</Link>
-                  </h3>
-                </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-accent border border-orange-200 whitespace-nowrap">
-                  {region.suburbsCount}
-                </span>
-              </div>
-
-              <p className="text-neutral-500 text-xs leading-relaxed mb-4">
-                {region.shortDesc}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mt-auto">
-                {region.suburbs.map((suburb) => (
-                  <span
-                    key={suburb}
-                    className="text-xs px-2.5 py-1 rounded-full bg-orange-50/70 text-neutral-700 border border-orange-100"
-                  >
-                    {suburb}
-                  </span>
-                ))}
-              </div>
-              <Link to={areaFor(region.region).path} className="mt-4 text-sm font-semibold text-orange-700 hover:text-orange-800">
-                Bond cleaning {areaFor(region.region).name} →
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+        {/* ── Suburb map ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mb-14"
+        >
+          <ServiceAreaMap />
+        </motion.div>
 
         {/* ── CTA ── */}
         <motion.div

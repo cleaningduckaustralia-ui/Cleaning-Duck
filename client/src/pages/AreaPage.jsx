@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
+import ServiceAreaMap from '../components/common/ServiceAreaMap';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import { AREAS } from '../data/areasData';
 import { BRAND } from '../utils/constants';
@@ -86,6 +87,9 @@ const AreaPage = ({ area }) => {
                 {area.suburbs.join(', ')} and nearby suburbs.
               </p>
             </div>
+          </div>
+          <div className="container-custom mt-12">
+            <ServiceAreaMap region={area.name} />
           </div>
         </section>
 
