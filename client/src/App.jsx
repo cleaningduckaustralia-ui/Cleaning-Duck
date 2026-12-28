@@ -25,6 +25,7 @@ const BlogDetailPage          = lazy(() => import('./pages/BlogDetailPage'));
 const AboutPage               = lazy(() => import('./pages/AboutPage'));
 const ContactPage             = lazy(() => import('./pages/ContactPage'));
 const ChecklistPage           = lazy(() => import('./pages/ChecklistPage'));
+const PricesPage              = lazy(() => import('./pages/PricesPage'));
 const AreaPage                = lazy(() => import('./pages/AreaPage'));
 const RequestQuotePage        = lazy(() => import('./pages/RequestQuotePage'));
 const NotFoundPage            = lazy(() => import('./pages/NotFoundPage'));
@@ -71,6 +72,7 @@ export const AppShell = () => (
           <Route path="/about"                               element={<PublicLayout><AboutPage /></PublicLayout>} />
           <Route path="/contact"                             element={<PublicLayout><ContactPage /></PublicLayout>} />
           <Route path="/checklist"                           element={<PublicLayout><ChecklistPage /></PublicLayout>} />
+          <Route path="/bond-cleaning-prices"                element={<PublicLayout><PricesPage /></PublicLayout>} />
           {AREAS.map((area) => (
             <Route key={area.path} path={area.path} element={<PublicLayout><AreaPage area={area} /></PublicLayout>} />
           ))}
