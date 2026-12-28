@@ -27,7 +27,7 @@ const AreaPage = ({ area }) => {
       <SEOHead
         title={area.title}
         description={area.description}
-        keywords={[`bond cleaning ${area.name}`, `end of lease cleaning ${area.name}`, `bond cleaners ${area.name}`]}
+        keywords={[`bond cleaning ${area.name}`, `end of lease cleaning ${area.name}`, `bond cleaning prices ${area.name}`]}
         ogImage={area.image}
         canonical={area.path}
         structuredData={[
@@ -79,7 +79,10 @@ const AreaPage = ({ area }) => {
                 Kitchen and oven, bathrooms, bedrooms, living areas, laundry, windows and tracks, skirting boards,
                 switches, fans, air-con filters and floors. A balcony or garage sweep is included if you have one.
               </p>
-              <Link to="/checklist" className="btn-outline-primary">See the full checklist</Link>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/checklist" className="btn-outline-primary">See the full checklist</Link>
+                <Link to="/bond-cleaning-prices" className="btn-outline-primary">See prices</Link>
+              </div>
             </div>
             <div>
               <h2 className="text-3xl font-bold text-neutral-900 mb-4">Suburbs we clean</h2>

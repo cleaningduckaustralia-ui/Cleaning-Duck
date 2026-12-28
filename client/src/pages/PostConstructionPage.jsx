@@ -70,7 +70,7 @@ const PostConstructionPage = () => {
           'after renovation cleaning Brisbane',
           'post construction cleaning Gold Coast',
           'builder clean Sunshine Coast',
-          'new build handover cleaning SEQ',
+          'new build handover cleaning Queensland',
         ]}
         ogImage="https://cleaningduckaustralia.com.au/images/Post%20construction/IMG_3252.jpg"
         canonical="/services/post-construction-cleaning"
@@ -218,7 +218,7 @@ const PostConstructionPage = () => {
       <section className="section bg-neutral-50 border-t border-neutral-100">
         <div className="container-custom">
           <div className="text-center mb-10">
-            <span className="section-label">SEQ Coverage</span>
+            <span className="section-label">Queensland Coverage</span>
             <h2 className="section-title mt-2">Post-Construction Coverage Across Brisbane, Gold Coast &amp; Sunshine Coast</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">

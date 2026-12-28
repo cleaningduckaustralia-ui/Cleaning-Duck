@@ -48,7 +48,7 @@ const SPECIALIST_SERVICES = [
     slug: 'pre-sale-cleaning',
     title: 'Pre Sale Cleaning',
     subtitle: 'Open Home & Photo Ready',
-    featured: false,
+    featured: true,
     description:
       'Presentation-ready pre-sale cleaning for homeowners and real estate agents preparing for listing photography, open homes, and buyer inspections across Brisbane, Gold Coast & Sunshine Coast.',
     icon: '🏡',
@@ -117,7 +117,7 @@ const ServiceCard = ({ service, index }) => {
     >
       {service.featured && (
         <div className="absolute -top-3 left-6 z-20 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md">
-          ⭐ Flagship Service · Bond Cleaners
+          ⭐ Most Popular
         </div>
       )}
       <Link
@@ -261,7 +261,7 @@ const ServicesPage = () => {
           <div className="rounded-3xl bg-gradient-to-r from-orange-600 to-orange-700 p-8 md:p-10 text-white shadow-xl mb-16 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="inline-block text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-3">
-                Bond Cleaners
+                Bond Cleaning
               </span>
               <h2 className="text-2xl md:text-3xl font-bold mb-2">
                 Our 100% Bond-Back Guarantee
@@ -280,7 +280,7 @@ const ServicesPage = () => {
           {/* Suburbs We Cover */}
           <div className="bg-white rounded-3xl p-8 md:p-10 border border-neutral-100 shadow-sm mb-12">
             <div className="text-center mb-8">
-              <span className="section-label">📍 South East Queensland Coverage</span>
+              <span className="section-label">📍 Queensland Coverage</span>
               <h2 className="text-2xl md:text-3xl font-bold text-neutral-800 mt-2">
                 Suburbs We Service Across Brisbane, Gold Coast &amp; Sunshine Coast
               </h2>

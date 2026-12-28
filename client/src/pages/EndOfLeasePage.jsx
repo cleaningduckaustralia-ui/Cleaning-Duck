@@ -20,7 +20,7 @@ const features = [
 
 const process = [
   { step: '01', title: 'Fast Fixed Quote', desc: 'Share your property size and suburb in Brisbane, Gold Coast or Sunshine Coast for a transparent upfront quote.' },
-  { step: '02', title: 'Fully Equipped Arrival', desc: 'Uniformed, insured bond cleaners arrive on time with commercial-grade equipment and REIQ checklists.' },
+  { step: '02', title: 'Fully Equipped Arrival', desc: 'Uniformed, insured cleaners arrive on time with commercial-grade equipment and REIQ checklists.' },
   { step: '03', title: 'Top-to-Bottom Bond Clean', desc: 'We work room by room through every inspection item — oven, bathrooms, tracks, skirting boards, and floors.' },
   { step: '04', title: '100% Bond-Back Sign-Off', desc: 'Final quality check with invoice provided for your agent, backed by our free re-clean guarantee.' },
 ];
@@ -67,7 +67,7 @@ const EndOfLeasePage = () => {
     <>
       <SEOHead
         title="End of Lease & Bond Cleaning | 100% Bond-Back Guarantee"
-        description="Trusted Bond Cleaners across Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. REIQ-approved end of lease cleaning checklist. Call 0430 614 643."
+        description="End of lease cleaning across Brisbane, Gold Coast & Sunshine Coast. 100% Bond-Back Guarantee and REIQ-approved checklist. Call 0430 614 643."
         keywords={[
           'bond cleaner Brisbane',
           'bond cleaning Brisbane',
@@ -77,7 +77,7 @@ const EndOfLeasePage = () => {
           'end of lease cleaning Gold Coast',
           'bond cleaning Sunshine Coast',
           'end of lease cleaning Sunshine Coast',
-          'exit cleaning SEQ',
+          'exit cleaning Queensland',
         ]}
         ogImage="https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-08.jpg"
         canonical="/services/end-of-lease-cleaning"
@@ -110,11 +110,11 @@ const EndOfLeasePage = () => {
             Bond / End of Lease Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/85 text-lg max-w-2xl mx-auto mb-8">
-            Recognised across Brisbane, Gold Coast &amp; Sunshine Coast as dedicated Bond Cleaners.
-            We clean to strict REIQ real estate inspection standards with a <strong>100% Bond-Back Guarantee</strong>.
+            Across Brisbane, Gold Coast &amp; Sunshine Coast, we clean to strict REIQ real estate inspection standards with a <strong>100% Bond-Back Guarantee</strong>.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/request-quote" className="btn-primary btn-lg">Get Free Bond Quote</Link>
+            <Link to="/request-quote" className="btn-primary btn-lg">Get Free Quote</Link>
+            <Link to="/bond-cleaning-prices" className="btn-outline btn-lg">See Prices</Link>
             <a href={BRAND.phoneHref.primary} className="btn-outline btn-lg">📞 {BRAND.phone.primary}</a>
           </motion.div>
           <nav aria-label="Breadcrumb" className="mt-6">
@@ -190,8 +190,8 @@ const EndOfLeasePage = () => {
       <section className="section bg-white border-t border-neutral-100">
         <div className="container-custom">
           <div className="text-center mb-10">
-            <span className="section-label">Local Bond Cleaners Near You</span>
-            <h2 className="section-title mt-2">Suburbs We Service Across SEQ</h2>
+            <span className="section-label">Local Teams Near You</span>
+            <h2 className="section-title mt-2">Suburbs We Service Across Queensland</h2>
             <p className="section-subtitle mx-auto mt-3">
               Local bond cleaning teams covering apartments, townhouses, and family homes across Brisbane, Gold Coast, and the Sunshine Coast.
             </p>

@@ -1,5 +1,7 @@
 import SEOHead from '../components/common/SEOHead';
 import Hero from '../components/home/Hero';
+import TrustedBy from '../components/home/TrustedBy';
+import QuickQuoteForm from '../components/home/QuickQuoteForm';
 import StatsCounter from '../components/home/StatsCounter';
 import ServicesGrid from '../components/home/ServicesGrid';
 import WhyChooseUs from '../components/home/WhyChooseUs';
@@ -19,7 +21,7 @@ const HomePage = () => {
     <>
       <SEOHead
         title={null}
-        description="Bond cleaners in Brisbane, the Gold Coast and Sunshine Coast with a 100% Bond-Back Guarantee. Open 7 days. Call 0430 614 643 for a free quote."
+        description="Bond, pre sale and post construction cleaning in Brisbane, the Gold Coast and Sunshine Coast. 100% Bond-Back Guarantee. Call 0430 614 643 for a free quote."
         keywords={[
           'bond cleaner Brisbane',
           'bond cleaning Brisbane',
@@ -38,7 +40,9 @@ const HomePage = () => {
       />
       <main>
         <Hero />
+        <TrustedBy />
         <StatsCounter />
+        <QuickQuoteForm />
         <ServicesGrid />
 
         {/* Early Booking Discount Promo Banner on Homepage */}
