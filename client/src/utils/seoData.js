@@ -14,10 +14,10 @@ export const localBusinessSchema = {
   '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': 'https://cleaningduckaustralia.com.au/#business',
   name: 'Cleaning Duck Australia',
-  alternateName: ['Cleaning Duck', 'Cleaning Duck Bond Cleaners'],
+  alternateName: ['Cleaning Duck'],
   slogan: '100% Bond-Back Guarantee — Brisbane, Gold Coast & Sunshine Coast',
   description:
-    'Cleaning Duck Australia is a trusted Bond Cleaner across Brisbane, Gold Coast & Sunshine Coast offering a 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
+    'Cleaning Duck Australia is a trusted cleaning company across Brisbane, Gold Coast & Sunshine Coast offering a 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
   url: 'https://cleaningduckaustralia.com.au',
   image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-07.jpg',
   telephone: '+61430614643',
@@ -192,7 +192,7 @@ export const websiteSchema = {
   url: 'https://cleaningduckaustralia.com.au',
   name: 'Cleaning Duck Australia',
   description:
-    'Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, Carpet & Upholstery Cleaning.',
+    'Bond cleaning in Brisbane, Gold Coast & Sunshine Coast with 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, Carpet & Upholstery Cleaning.',
   inLanguage: 'en-AU',
 };
 

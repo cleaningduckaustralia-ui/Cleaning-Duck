@@ -5,7 +5,7 @@ export const BRAND = {
   name: 'Cleaning Duck Australia',
   tagline: 'Bond Cleaning Specialists in Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee',
   description:
-    'Trusted Bond Cleaners in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
+    'Trusted cleaning team in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
   abn: '89 383 045 240',
   phone: { primary: '0430 614 643' },
   phoneHref: { primary: 'tel:0430614643' },
@@ -25,7 +25,7 @@ export const BRAND = {
   },
 };
 
-// Key South East Queensland suburbs for Local SEO & GEO
+// Key Queensland suburbs for Local SEO & GEO
 export const SUBURB_REGIONS = [
   {
     region: 'Brisbane & Greater Brisbane',
@@ -63,7 +63,7 @@ export const SUBURB_REGIONS = [
 export const STATS = [
   { value: 745, suffix: '+', label: 'Bond & Builder Cleans' },
   { value: 100, suffix: '%', label: 'Bond-Back Guarantee' },
-  { value: 300, suffix: '+', label: 'SEQ Suburbs Covered' },
+  { value: 300, suffix: '+', label: 'Queensland Suburbs Covered' },
   { value: 5,   suffix: '★', label: 'Google Rating' },
 ];
 
@@ -158,6 +158,7 @@ export const NAV_LINKS = [
       },
     ],
   },
+  { label: 'Prices', href: '/bond-cleaning-prices' },
   { label: 'Checklist', href: '/checklist' },
   { label: 'About Us', href: '/about' },
   { label: 'Gallery',  href: '/gallery' },
