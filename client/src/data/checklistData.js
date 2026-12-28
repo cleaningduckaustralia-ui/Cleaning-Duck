@@ -191,7 +191,7 @@ export const NOT_COVERED = [
   },
   {
     title: 'Removal or shifting of furniture',
-    text: 'Our bond cleaners are not trained in how to correctly lift furniture; therefore, in the interests of safety and protection of your property, we do not encourage our cleaners to lift or move furniture.',
+    text: 'Our cleaners are not trained in how to correctly lift furniture; therefore, in the interests of safety and protection of your property, we do not encourage our cleaners to lift or move furniture.',
   },
   {
     title: 'Ceiling cleaning',

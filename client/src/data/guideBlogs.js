@@ -70,6 +70,7 @@ export const GUIDE_BLOGS = [
 
   guide({
     _id: 'guide-2',
+    updatedAt: '2026-12-28T00:00:00.000Z',
     title: 'How Much Does a Bond Clean Cost in Brisbane? What Changes the Price',
     slug: 'bond-cleaning-cost-brisbane',
     category: 'Bond Cleaning',
@@ -80,13 +81,13 @@ export const GUIDE_BLOGS = [
     excerpt:
       'The things that push a bond cleaning quote up or down, what should be included, and the questions to ask before you book.',
     seo: {
-      title: 'Bond Cleaning Cost Brisbane: What Affects Your Quote',
+      title: 'Bond Cleaning Cost Brisbane: Prices and What Affects Them',
       description:
-        'What affects the cost of a bond clean in Brisbane, what a quote should include, common extras, and how to compare bond cleaners fairly.',
+        'What affects the cost of a bond clean in Brisbane, what a quote should include, common extras, and how to compare quotes fairly.',
       keywords: ['bond cleaning cost Brisbane', 'how much is a bond clean', 'end of lease cleaning price Brisbane', 'bond clean quote'],
     },
     content: `
-      <p><strong>Short answer:</strong> the price depends mostly on the number of bedrooms and bathrooms, the condition of the property, and any extras such as carpet cleaning or detailed blind cleaning. A one-bedroom unit in good condition costs far less than a four-bedroom house with a neglected oven and mould in the bathrooms. The only reliable figure is a quote for your own property.</p>
+      <p><strong>Short answer:</strong> the price depends mostly on the number of bedrooms and bathrooms, the condition of the property, and any extras such as carpet cleaning or detailed blind cleaning. A one-bedroom unit in good condition costs far less than a four-bedroom house with a neglected oven and mould in the bathrooms. Our own <a href="/bond-cleaning-prices">bond cleaning prices</a> are $450 for 1 bedroom and 1 bathroom, $550 for 2 bedrooms and 1 bathroom, $650 for 3 bedrooms and 2 bathrooms, and $750 for 4 bedrooms and 2 bathrooms, including GST. Homes with 5 or 6 bedrooms get a custom quote.</p>
 
       <h2>What changes the price of a bond clean</h2>
       <ul>
@@ -129,7 +130,7 @@ export const GUIDE_BLOGS = [
     `,
     faqs: [
       { question: 'Is carpet cleaning included in a bond clean?', answer: 'Vacuuming is included. Carpet cleaning is a separate service at an additional cost, and it can be booked with your bond clean.' },
-      { question: 'Why do bond cleaners ask about the condition of the property?', answer: 'Condition changes how long the job takes. Quotes are based on average condition, so heavy grease, mould or very marked walls may need extra time.' },
+      { question: 'Why do cleaners ask about the condition of the property?', answer: 'Condition changes how long the job takes. Quotes are based on average condition, so heavy grease, mould or very marked walls may need extra time.' },
       { question: 'Will I pay for checklist items my property does not have?', answer: 'No. If an item on our checklist does not apply to your property, such as a balcony or garage, you are not charged for it.' },
     ],
   }),
