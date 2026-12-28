@@ -5,7 +5,7 @@ import { BRAND } from '../../utils/constants';
 import ServiceAreaMap from '../common/ServiceAreaMap';
 
 const stats = [
-  { value: '300+', label: 'SEQ Suburbs Covered' },
+  { value: '300+', label: 'Queensland Suburbs Covered' },
   { value: '100%', label: 'Bond-Back Guarantee' },
   { value: '5 ★', label: 'Google Rating' },
 ];
@@ -57,7 +57,7 @@ const ServiceAreasSection = () => {
             <span className="text-accent">Sunshine Coast</span>
           </h2>
           <p className="section-subtitle mx-auto mt-4">
-            Local teams servicing apartments, family homes, and construction sites in every major suburb across South East Queensland.
+            Local teams servicing apartments, family homes, and construction sites in major suburbs across Queensland.
           </p>
 
           {/* Inline stats */}

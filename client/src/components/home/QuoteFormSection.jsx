@@ -189,7 +189,7 @@ const QuoteFormSection = () => {
                     <select id="bedrooms" name="bedrooms" value={form.bedrooms} onChange={handleChange} className="form-select">
                       <option value="">—</option>
                       {[1,2,3,4,5,6].map((n) => <option key={n} value={n}>{n}</option>)}
-                      <option value="7+">7+</option>
+                      <option value="7">7 or more</option>
                     </select>
                   </div>
                   <div>

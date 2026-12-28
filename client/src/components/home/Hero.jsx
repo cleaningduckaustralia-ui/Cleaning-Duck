@@ -148,7 +148,7 @@ const Hero = () => {
         >
           Brisbane, Gold Coast &amp; Sunshine Coast&apos;s{' '}
           <span className="text-orange-400">
-            Bond Cleaners
+            Trusted Cleaning Team
           </span>
         </motion.h1>
 
@@ -176,7 +176,7 @@ const Hero = () => {
             <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
             </svg>
-            Get Free Bond Quote
+            Get a Free Quote
           </Link>
           <a href={BRAND.phoneHref.primary} className="btn-outline btn-lg group w-full sm:w-auto">
             <svg className="w-5 h-5 transition-transform group-hover:rotate-12" fill="currentColor" viewBox="0 0 24 24">

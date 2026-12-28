@@ -131,7 +131,7 @@ const GalleryMarquee = () => {
           className="text-center"
         >
           <span className="section-label">Our Work</span>
-          <h2 className="section-title mt-2">Real Cleaning Results Across SEQ</h2>
+          <h2 className="section-title mt-2">Real Cleaning Results Across Queensland</h2>
           <p className="section-subtitle mx-auto mt-4">
             A glimpse of our Bond / End of Lease, Post Construction, Pre Sale, and Interior Carpet &amp; Upholstery cleaning transformations across Brisbane, Gold Coast, and the Sunshine Coast.
           </p>

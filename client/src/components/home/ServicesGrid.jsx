@@ -30,9 +30,9 @@ const CORE_SERVICES = [
     slug: 'pre-sale-cleaning',
     title: 'Pre Sale Cleaning',
     subtitle: 'Open Home & Photo Ready',
-    featured: false,
+    featured: true,
     shortDescription:
-      'Presentation-ready pre-sale cleaning designed to help your home shine in listing photography and open-home inspections — attracting more buyers and stronger offers across South East Queensland.',
+      'Presentation-ready pre-sale cleaning designed to help your home shine in listing photography and open-home inspections — attracting more buyers and stronger offers across Queensland.',
     highlights: ['Listing photography ready', 'Deep kitchen & bath sparkle', 'Windows, tracks & skirting', 'Fast pre-listing turnaround'],
     icon: '🏡',
     image: publicAsset('/images/Presale/cda-presale-01.jpg', 700),
@@ -74,7 +74,7 @@ const ServiceCard = ({ service, index }) => {
     >
       {service.featured && (
         <div className="absolute -top-3 left-6 z-20 bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md">
-          ⭐ Most Popular · Bond Specialists
+          ⭐ Most Popular
         </div>
       )}
       <Link
