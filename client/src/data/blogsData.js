@@ -1,5 +1,6 @@
 import { publicAsset } from '../utils/pathHelpers';
 import { GUIDE_BLOGS } from './guideBlogs';
+import { SHARE_BLOGS } from './shareBlogs';
 
 // Map blog tags to our focused Bond, Post Construction, Pre Sale & Interior photos
 export const getBlogImage = (blog) => {
@@ -23,6 +24,7 @@ export const getBlogImage = (blog) => {
 };
 
 export const STATIC_BLOGS = [
+  ...SHARE_BLOGS,
   ...GUIDE_BLOGS,
   {
     _id: 'blog-1',
@@ -56,7 +58,7 @@ export const STATIC_BLOGS = [
     content: `
       <p>Getting your full rental bond back in Brisbane comes down to meeting the exact exit inspection standards set by Queensland property managers and the Residential Tenancies Authority (RTA). Whether you are vacating an inner-city apartment in <strong>New Farm, Teneriffe, Fortitude Valley, West End, or South Brisbane</strong>, or a family home in <strong>Chermside, Aspley, Carindale, Mount Gravatt, Sunnybank, Toowong, or Indooroopilly</strong>, missing even small details can delay your refund.</p>
 
-      <h2>What Makes Cleaning Duck Australia a Trusted Bond Cleaner?</h2>
+      <h2>What Makes Cleaning Duck Australia a Trusted Choice?</h2>
       <p>Unlike standard domestic cleaners who wipe visible surfaces, our <strong>Bond Cleaning</strong> team works systematically through an REIQ-aligned inspection checklist covering every area real estate agents check with a torch and white glove:</p>
       <ul>
         <li><strong>Kitchen &amp; Appliances:</strong> Inside and outside the oven, racks, grill tray, stovetop, rangehood filters, splashback, sink, and inside all cupboards and pantry shelves.</li>
@@ -157,7 +159,7 @@ export const STATIC_BLOGS = [
       </ul>
 
       <h2>Book With Our 100% Bond-Back Guarantee</h2>
-      <p>As Sunshine Coast&apos;s trusted <strong>Bond Cleaners</strong>, Cleaning Duck Australia provides an itemised real estate receipt and a free re-clean guarantee so you receive your bond back without stress.</p>
+      <p>As Sunshine Coast&apos;s trusted cleaning team, Cleaning Duck Australia provides an itemised real estate receipt and a free re-clean guarantee so you receive your bond back without stress.</p>
     `,
   },
   {
@@ -203,12 +205,12 @@ export const STATIC_BLOGS = [
         <li><strong>Blinds &amp; Venetian Slats:</strong> Dust and fly spots on slats and cords.</li>
         <li><strong>Garage Oil &amp; Cobwebs:</strong> Forgotten cobwebs in garage corners and entry eaves.</li>
       </ol>
-      <p>Hiring a dedicated <strong>Bond Cleaner</strong> with a <strong>100% Bond-Back Guarantee</strong> eliminates the guesswork—if your property manager reports a cleaning issue in writing within 7 days, we return within 3 days and fix it free.</p>
+      <p>Hiring a professional team with a <strong>100% Bond-Back Guarantee</strong> eliminates the guesswork—if your property manager reports a cleaning issue in writing within 7 days, we return within 3 days and fix it free.</p>
     `,
   },
   {
     _id: 'blog-5',
-    title: 'Pre Sale Cleaning Guide: How to Prep Your Home for Listing Photos & Open Homes in SEQ',
+    title: 'Pre Sale Cleaning Guide: How to Prep Your Home for Listing Photos & Open Homes in Queensland',
     slug: 'pre-sale-cleaning-guide-brisbane-gold-coast-sunshine-coast',
     category: 'Pre Sale',
     region: 'Brisbane',
@@ -232,7 +234,7 @@ export const STATIC_BLOGS = [
         'pre sale cleaning Brisbane',
         'pre sale cleaning Gold Coast',
         'pre sale cleaning Sunshine Coast',
-        'open home cleaning SEQ',
+        'open home cleaning Queensland',
       ],
     },
     content: `

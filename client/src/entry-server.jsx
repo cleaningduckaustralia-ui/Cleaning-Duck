@@ -12,6 +12,7 @@ export const routes = [
   { path: '/services' },
   ...SERVICE_SLUGS.map((slug) => ({ path: `/services/${slug}` })),
   ...AREAS.map((a) => ({ path: a.path })),
+  { path: '/bond-cleaning-prices' },
   { path: '/checklist' },
   { path: '/request-quote' },
   { path: '/about' },

@@ -433,3 +433,15 @@ img {
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; }
 .prose th, .prose td { border: 1px solid #e5e5e5; padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
 .prose th { background: #fff7ed; color: #262626; }
+
+/* ─── Trusted-by strip ───────────────────────────────────────── */
+.trusted-strip {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trusted-strip { -webkit-mask-image: none; mask-image: none; }
+  .trusted-strip .marquee-track { animation: none; width: auto; }
+  .trusted-strip ul { flex-wrap: wrap; flex-shrink: 1; row-gap: 0.5rem; }
+  .trusted-strip ul[aria-hidden] { display: none; }
+}

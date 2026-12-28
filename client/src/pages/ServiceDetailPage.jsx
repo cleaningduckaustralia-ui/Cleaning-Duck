@@ -22,7 +22,7 @@ const STATIC_SERVICES = {
     title: 'Bond / End of Lease Cleaning',
     slug: 'end-of-lease-cleaning',
     shortDescription: 'Bond cleaning across Brisbane, Gold Coast & Sunshine Coast — backed by our 100% Bond-Back Guarantee and REIQ checklist.',
-    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a dedicated Bond Cleaner. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free re-clean if your property manager reports a problem in writing within 7 days.</p>',
+    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a trusted cleaning team. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free re-clean if your property manager reports a problem in writing within 7 days.</p>',
     features: [
       '100% Bond-Back Guarantee (free re-clean)',
       'Kitchen — oven, stovetop, rangehood, cupboards inside & out',
@@ -96,7 +96,7 @@ const STATIC_SERVICES = {
     ],
     benefits: ['Removes deep stains & bacteria', 'Allergy-friendly process', 'Bond inspection compliant', 'Extends carpet life'],
     image: publicAsset('/images/Carpet cleaning/PHOTO-2026-02-09-16-12-53.jpg'),
-    pricing: { from: 'Starts from $33', displayText: 'Starts from $33' },
+    pricing: { from: '$33 per room', displayText: '$33 per standard-size room, including GST' },
     galleryCategories: ['Carpet cleaning'],
     faq: [
       { question: 'How long until carpets dry?', answer: 'Carpets typically dry within 2–4 hours depending on humidity and ventilation.' },
@@ -117,7 +117,7 @@ const STATIC_SERVICES = {
     ],
     benefits: ['Extends furniture life', 'Removes allergens & odours', 'Restores fresh appearance', 'Fast drying'],
     image: publicAsset('/images/Upholstery/PHOTO-2026-02-09-16-11-51.jpg'),
-    pricing: { from: 'Starts from $33', displayText: 'Starts from $33' },
+    pricing: { from: '$33 per seat', displayText: '$33 per standard-size couch seat, including GST' },
     galleryCategories: ['Upholstery'],
     faq: [
       { question: 'Is upholstery cleaning safe for leather and delicate fabrics?', answer: 'Yes, we inspect fabric tags first and use specialist pH-balanced fabric or leather-safe cleaners.' },

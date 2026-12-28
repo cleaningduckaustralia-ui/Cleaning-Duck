@@ -22,7 +22,7 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
-              Brisbane, Gold Coast &amp; Sunshine Coast&apos;s trusted Bond Cleaners with a{' '}
+              Brisbane, Gold Coast &amp; Sunshine Coast&apos;s trusted cleaning team with a{' '}
               <strong className="text-white">100% Bond-Back Guarantee</strong>. Specialising in
               Bond / End of Lease, Post Construction &amp; Pre Sale Cleaning, plus Carpet &amp; Upholstery Cleaning.
             </p>
@@ -69,6 +69,7 @@ const Footer = () => {
             <ul className="space-y-2">
               {[
                 { label: 'Get Free Quote', href: '/request-quote' },
+                { label: 'Bond Cleaning Prices', href: '/bond-cleaning-prices' },
                 { label: 'Cleaning Checklist', href: '/checklist' },
                 { label: 'Work Gallery', href: '/gallery' },
                 { label: 'Suburb Guides & Blog', href: '/blog' },

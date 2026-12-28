@@ -15,7 +15,7 @@ const features = [
   { icon: '🧹', title: 'Carpet & Upholstery Refresh', desc: 'Fresh, allergen-free carpets and lounges via hot water extraction make an instant impression on buyers.' },
   { icon: '🍳', title: 'Kitchen & Bathroom Sparkle', desc: 'Ovens, rangehoods, stone benchtops, shower glass, tiles, and tapware polished to showroom quality.' },
   { icon: '🌿', title: 'Dusting, Skirting & Fixtures', desc: 'Ceiling fans, air-con vents, skirting boards, light switches, and wall scuff marks detailed thoroughly.' },
-  { icon: '📸', title: 'Photo & Open-Home Ready', desc: 'We schedule around real estate photography shoots, open homes, and auction dates across SEQ.' },
+  { icon: '📸', title: 'Photo & Open-Home Ready', desc: 'We schedule around real estate photography shoots, open homes, and auction dates across Queensland.' },
 ];
 
 const benefits = [
@@ -68,7 +68,7 @@ const PreSalePage = () => {
           'house cleaning before sale Brisbane',
           'pre sale cleaning Gold Coast',
           'pre sale cleaning Sunshine Coast',
-          'open home cleaning SEQ',
+          'open home cleaning Queensland',
           'real estate presentation cleaning',
         ]}
         ogImage="https://cleaningduckaustralia.com.au/images/Presale/cda-presale-01.jpg"
@@ -192,7 +192,7 @@ const PreSalePage = () => {
                   'Available for photography prep & open-home turnarounds',
                   'Optional interior carpet & upholstery steam cleaning add-on',
                   'Detailed kitchens, bathrooms, windows & skirting boards',
-                  'Fully insured, police-checked South East Queensland team',
+                  'Fully insured, police-checked Queensland team',
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-neutral-700">
                     <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold flex-shrink-0">✓</span>
@@ -209,7 +209,7 @@ const PreSalePage = () => {
       <section className="section bg-white border-t border-neutral-100">
         <div className="container-custom">
           <div className="text-center mb-10">
-            <span className="section-label">SEQ Coverage</span>
+            <span className="section-label">Queensland Coverage</span>
             <h2 className="section-title mt-2">Pre Sale Cleaning Across Brisbane, Gold Coast &amp; Sunshine Coast</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">

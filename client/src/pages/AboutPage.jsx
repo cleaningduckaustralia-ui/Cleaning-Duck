@@ -18,7 +18,7 @@ const values = [
   { icon: '🛡️', title: '100% Bond-Back Focus', desc: 'Every end-of-lease clean follows REIQ real estate checklists and includes our free re-clean guarantee.' },
   { icon: '🤝', title: 'Transparent Pricing', desc: 'Fixed, honest upfront quotes for tenants, homeowners, and builders with zero hidden fees.' },
   { icon: '🏗️', title: 'Builder & Pre-Sale Ready', desc: 'Specialist equipment and safe techniques for Post Construction handover cleans and Pre Sale presentation.' },
-  { icon: '⚡', title: 'Reliable SEQ Coverage', desc: 'On-time teams operating across Brisbane, Gold Coast, and the Sunshine Coast 7 days a week.' },
+  { icon: '⚡', title: 'Reliable Queensland Coverage', desc: 'On-time teams operating across Brisbane, Gold Coast, and the Sunshine Coast 7 days a week.' },
 ];
 
 const AboutPage = () => {
@@ -28,7 +28,7 @@ const AboutPage = () => {
     <>
       <SEOHead
         title="About Cleaning Duck Australia | Bond Cleaning Specialists"
-        description="Meet Cleaning Duck Australia, a Brisbane cleaning team founded in 2023. We specialise in bond, post construction and pre sale cleaning across South East Queensland."
+        description="Meet Cleaning Duck Australia, a Brisbane cleaning team founded in 2023. We specialise in bond, post construction and pre sale cleaning across Queensland."
         keywords={[
           'about cleaning duck australia',
           'bond cleaner Brisbane',
@@ -70,13 +70,11 @@ const AboutPage = () => {
               <div className="space-y-4 text-neutral-600 leading-relaxed" data-speakable="true">
                 <p>
                   Cleaning Duck Australia was built around a clear promise: deliver inspection-ready,
-                  handover-quality cleaning that tenants, property managers, and builders across South East
-                  Queensland can rely on without hesitation.
+                  handover-quality cleaning that tenants, property managers, and builders across Queensland can rely on without hesitation.
                 </p>
                 <p>
                   Today we focus on three core services:{' '}
-                  <strong>Bond / End of Lease Cleaning</strong> (known across the region as trusted{' '}
-                  <strong>Bond Cleaners</strong> with a <strong>100% Bond-Back Guarantee</strong>),{' '}
+                  <strong>Bond / End of Lease Cleaning</strong> (with a <strong>100% Bond-Back Guarantee</strong>),{' '}
                   <strong>Post Construction Cleaning</strong>, and <strong>Pre Sale Cleaning</strong> — alongside
                   our Interior <strong>Carpet Cleaning</strong> and <strong>Upholstery Cleaning</strong> services.
                 </p>

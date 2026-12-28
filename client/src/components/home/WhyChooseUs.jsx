@@ -56,7 +56,7 @@ const features = [
       </svg>
     ),
     title: 'Fast Turnaround & Same-Week Slots',
-    description: 'Urgent lease-end deadline or builder handover date? We accommodate tight schedules 7 days a week across SEQ.',
+    description: 'Urgent lease-end deadline or builder handover date? We accommodate tight schedules 7 days a week across Queensland.',
   },
 ];
 
@@ -130,7 +130,7 @@ const WhyChooseUs = () => {
             </h2>
             <p className="text-neutral-500 leading-relaxed mb-8" data-speakable="true">
               Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast
-              as a dedicated <strong>Bond Cleaner</strong> backed by a{' '}
+              as a trusted <strong>cleaning team</strong> backed by a{' '}
               <strong>100% Bond-Back Guarantee</strong>, as well as a trusted partner for{' '}
               <strong>Post Construction Cleaning</strong>, <strong>Pre Sale Cleaning</strong>,
               and Interior <strong>Carpet &amp; Upholstery Cleaning</strong>.
