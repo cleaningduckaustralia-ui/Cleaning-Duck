@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
-import { BRAND } from '../../utils/constants';
+import { BRAND, ESTIMATE_PATH } from '../../utils/constants';
 import ServiceAreaMap from '../common/ServiceAreaMap';
 
 const stats = [
@@ -53,6 +53,7 @@ const ServiceAreasSection = () => {
           <h2 className="section-title mt-3 mb-0 max-w-4xl mx-auto leading-tight">
             Bond, Post Construction &amp; Pre Sale Cleaners Across{' '}
             <span className="text-accent">Brisbane</span>,{' '}
+            <span className="text-accent">Logan</span>,{' '}
             <span className="text-accent">Gold Coast</span> &amp;{' '}
             <span className="text-accent">Sunshine Coast</span>
           </h2>
@@ -95,7 +96,7 @@ const ServiceAreasSection = () => {
           className="flex flex-col items-center gap-5"
         >
           <Link
-            to="/request-quote"
+            to={ESTIMATE_PATH}
             className="group inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-bold text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #ea580c 0%, #f97316 100%)',
@@ -105,7 +106,7 @@ const ServiceAreasSection = () => {
             <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
               <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
             </svg>
-            Get Your Free Quote
+            Get an Instant Estimate
             <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>

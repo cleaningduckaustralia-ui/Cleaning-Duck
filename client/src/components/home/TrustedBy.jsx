@@ -9,9 +9,9 @@ const TrustedBy = () => (
     <div className="container-custom py-7 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
       <h2
         id="trusted-by-heading"
-        className="flex-shrink-0 text-center md:text-left text-sm font-semibold leading-relaxed text-neutral-600 md:w-56 md:border-r md:border-neutral-200 md:pr-6"
+        className="flex-shrink-0 text-center md:text-left text-xs font-bold uppercase tracking-[0.14em] leading-relaxed text-neutral-600 md:w-64 md:border-r md:border-neutral-200 md:pr-6"
       >
-        Trusted by tenants of Queensland&apos;s leading agencies
+        Trusted by tenants of Brisbane&apos;s leading agencies
       </h2>
       <div className="trusted-strip overflow-hidden flex-1 min-w-0">
         <div className="marquee-track marquee-reverse flex" style={{ '--duration': '60s' }}>

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SEOHead from '../components/common/SEOHead';
+import { SuburbTag } from '../components/common/SuburbLinks';
+import EstimateCTA from '../components/common/EstimateCTA';
 import { generateBreadcrumbSchema } from '../utils/seoData';
 import { BRAND, SUBURB_REGIONS } from '../utils/constants';
 import { publicAsset } from '../utils/pathHelpers';
@@ -14,7 +16,7 @@ const SPECIALIST_SERVICES = [
     subtitle: '100% Bond-Back Guarantee',
     featured: true,
     description:
-      'Our flagship bond cleaning service designed to pass strict REIQ real estate inspections across Brisbane, Gold Coast & Sunshine Coast. Every room, oven, rangehood, cupboard, window track, and bathroom is deep-cleaned — backed by our 100% Bond-Back Guarantee with a free re-clean.',
+      'Our flagship bond cleaning service designed to pass strict REIQ real estate inspections across Brisbane, Logan, Gold Coast & Sunshine Coast. Every room, oven, rangehood, cupboard, window track, and bathroom is deep-cleaned — backed by our 100% Bond-Back Guarantee with a free re-clean.',
     icon: '🏠',
     image: publicAsset('/images/BondEnd of lease/cda-bond-07.jpg'),
     features: [
@@ -50,7 +52,7 @@ const SPECIALIST_SERVICES = [
     subtitle: 'Open Home & Photo Ready',
     featured: true,
     description:
-      'Presentation-ready pre-sale cleaning for homeowners and real estate agents preparing for listing photography, open homes, and buyer inspections across Brisbane, Gold Coast & Sunshine Coast.',
+      'Presentation-ready pre-sale cleaning for homeowners and real estate agents preparing for listing photography, open homes, and buyer inspections across Brisbane, Logan, Gold Coast & Sunshine Coast.',
     icon: '🏡',
     image: publicAsset('/images/Presale/cda-presale-01.jpg'),
     features: [
@@ -183,8 +185,8 @@ const ServicesPage = () => {
   return (
     <>
       <SEOHead
-        title="Cleaning Services Brisbane, Gold Coast & Sunshine Coast"
-        description="Bond, post construction and pre sale cleaning, plus carpets and upholstery, across Brisbane, the Gold Coast and Sunshine Coast. Free quotes, open 7 days."
+        title="Cleaning Services Brisbane, Logan, Gold Coast & Sunshine Coast"
+        description="Bond, post construction and pre sale cleaning, plus carpets and upholstery, across Brisbane, Logan, the Gold Coast and Sunshine Coast. Free quotes, open 7 days."
         keywords={[
           'bond cleaner Brisbane',
           'bond cleaning Brisbane',
@@ -215,7 +217,7 @@ const ServicesPage = () => {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-white/80 text-lg max-w-2xl mx-auto">
             Dedicated to <strong>Bond / End of Lease Cleaning</strong>,{' '}
             <strong>Post Construction Cleaning</strong>, and{' '}
-            <strong>Pre Sale Cleaning</strong> — plus Interior <strong>Carpet &amp; Upholstery Cleaning</strong> across Brisbane, Gold Coast &amp; Sunshine Coast.
+            <strong>Pre Sale Cleaning</strong> — plus Interior <strong>Carpet &amp; Upholstery Cleaning</strong> across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.
           </motion.p>
           <nav aria-label="Breadcrumb" className="mt-4">
             <ol className="flex items-center justify-center gap-2 text-sm text-white/50">
@@ -282,7 +284,7 @@ const ServicesPage = () => {
             <div className="text-center mb-8">
               <span className="section-label">📍 Queensland Coverage</span>
               <h2 className="text-2xl md:text-3xl font-bold text-neutral-800 mt-2">
-                Suburbs We Service Across Brisbane, Gold Coast &amp; Sunshine Coast
+                Suburbs We Service Across Brisbane, Logan, Gold Coast &amp; Sunshine Coast
               </h2>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
@@ -292,9 +294,7 @@ const ServicesPage = () => {
                   <p className="text-xs text-neutral-500 mb-3">{region.shortDesc}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {region.suburbs.map((suburb) => (
-                      <span key={suburb} className="text-xs px-2.5 py-1 rounded-full bg-white text-neutral-700 border border-orange-100">
-                        {suburb}
-                      </span>
+                      <SuburbTag key={suburb} name={suburb} className="bg-white" />
                     ))}
                   </div>
                 </div>
@@ -304,9 +304,7 @@ const ServicesPage = () => {
 
           {/* CTA */}
           <div className="text-center mt-4">
-            <Link to="/request-quote" className="btn-primary btn-lg inline-flex">
-              Get a Free Quote Today
-            </Link>
+            <EstimateCTA />
           </div>
         </div>
       </section>

@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
+import EstimateCTA from '../components/common/EstimateCTA';
+import { SuburbTag } from '../components/common/SuburbLinks';
 import ServiceAreaMap from '../components/common/ServiceAreaMap';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import { AREAS } from '../data/areasData';
-import { BRAND } from '../utils/constants';
 import { generateBreadcrumbSchema, generateFAQSchema } from '../utils/seoData';
 import { publicAsset } from '../utils/pathHelpers';
 
@@ -50,10 +51,7 @@ const AreaPage = ({ area }) => {
           <div className="container-custom relative z-10 text-center text-white">
             <h1 className="text-4xl md:text-6xl font-bold mb-4">{heading}</h1>
             <p className="text-white/90 text-lg max-w-3xl mx-auto mb-8">{area.intro}</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/request-quote" className="btn-primary btn-lg">Get Free Quote</Link>
-              <a href={BRAND.phoneHref.primary} className="btn-outline btn-lg">📞 {BRAND.phone.primary}</a>
-            </div>
+            <EstimateCTA onDark />
           </div>
         </div>
 
@@ -87,8 +85,11 @@ const AreaPage = ({ area }) => {
             <div>
               <h2 className="text-3xl font-bold text-neutral-900 mb-4">Suburbs we clean</h2>
               <p className="text-neutral-600 leading-relaxed">
-                {area.suburbs.join(', ')} and nearby suburbs.
+                Pick a suburb for local details, or ask us about yours.
               </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {area.suburbs.map((name) => <li key={name}><SuburbTag name={name} className="bg-white !px-3 !py-1.5 !text-sm" /></li>)}
+              </ul>
             </div>
           </div>
           <div className="container-custom mt-12">

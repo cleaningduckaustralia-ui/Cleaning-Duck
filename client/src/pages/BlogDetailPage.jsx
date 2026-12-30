@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import SEOHead from '../components/common/SEOHead';
 import { generateBreadcrumbSchema, generateBlogPostingSchema, generateFAQSchema } from '../utils/seoData';
 import api from '../services/api';
-import { BRAND } from '../utils/constants';
+import { BRAND, ESTIMATE_PATH } from '../utils/constants';
 import { STATIC_BLOGS, getBlogImage } from '../data/blogsData';
 import NotFoundPage from './NotFoundPage';
 
@@ -155,11 +155,11 @@ const BlogDetailPage = () => {
                       🛡️ Need a Guaranteed Bond, Post Construction or Pre Sale Clean?
                     </div>
                     <p className="text-neutral-600 text-sm mt-1">
-                      Servicing Brisbane, Gold Coast &amp; Sunshine Coast with our 100% Bond-Back Guarantee.
+                      Servicing Brisbane, Logan, Gold Coast &amp; Sunshine Coast with our 100% Bond-Back Guarantee.
                     </p>
                   </div>
-                  <Link to="/request-quote" className="btn-primary whitespace-nowrap">
-                    Get Free Quote
+                  <Link to={ESTIMATE_PATH} className="btn-primary whitespace-nowrap">
+                    Get an Instant Estimate
                   </Link>
                 </div>
               </div>
@@ -185,10 +185,10 @@ const BlogDetailPage = () => {
                   </span>
                   <h3 className="text-white font-bold text-xl mb-3">Book Your Bond, Builder or Pre Sale Clean</h3>
                   <p className="text-white/80 text-sm mb-6">
-                    Fast quotes across Brisbane, Gold Coast &amp; Sunshine Coast suburbs.
+                    Fast quotes across Brisbane, Logan, Gold Coast &amp; Sunshine Coast suburbs.
                   </p>
-                  <Link to="/request-quote" className="block w-full text-center bg-white text-orange-700 font-bold py-3 rounded-xl hover:bg-orange-50 transition-colors shadow-lg">
-                    Request Free Quote
+                  <Link to={ESTIMATE_PATH} className="block w-full text-center bg-white text-orange-700 font-bold py-3 rounded-xl hover:bg-orange-50 transition-colors shadow-lg">
+                    Get an Instant Estimate
                   </Link>
                   <a href={BRAND.phoneHref.primary} className="block w-full text-center text-white border border-white/30 font-bold py-3 rounded-xl mt-3 hover:bg-white/10 transition-colors">
                     📞 {BRAND.phone.primary}

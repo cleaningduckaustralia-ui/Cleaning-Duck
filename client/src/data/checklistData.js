@@ -10,6 +10,18 @@ const WINDOWS_SILLS = 'Windows & tracks cleaned & sills wiped down';
 const FLOORS = 'Floors vacuumed and mopped';
 const AIRCONS = 'Air-cons wiped and filters cleaned';
 
+// Shown first on the page, because it applies to every room below.
+export const EVERY_ROOM = [
+  'Cobwebs removed from walls and ceilings',
+  'Marks cleaned from walls',
+  'Skirting boards wiped down',
+  'Doors, frames and tracks cleaned',
+  'Light switches and power points cleaned',
+  'Light fittings cleaned where we can safely reach',
+  'Windows, tracks and sills cleaned',
+  'Floors vacuumed, and hard floors mopped',
+];
+
 export const CHECKLIST_AREAS = [
   {
     id: 'entry-hallway',
@@ -159,7 +171,7 @@ export const CHECKLIST_AREAS = [
 
 export const EXTRA_TASKS = [
   'External windows (reachable only)',
-  'Full wall wash (scrubbing down whole walls if the walls are very dirty and mouldy)',
+  'Spot wall cleaning (extra scrubbing if the walls are very dirty and mouldy)',
   'Blind detail cleaning',
   'Furnished property',
   'Extra kitchen appliances which are not included in the above checklist',
@@ -201,6 +213,21 @@ export const NOT_COVERED = [
     title: 'Tile & grout cleaning',
     text: 'Although our cleaners will manually scrub tiled areas as part of a bond clean, we do not specialise in tile and grout cleaning. A professional tile and grout clean may be warranted dependent on the condition of your tiles and/or grout, which is a service separate to that of our bond clean.',
   },
+];
+
+export const GUARANTEE_STEPS = [
+  { title: 'We clean to this checklist', text: 'Your clean covers the items on this page, plus any extras you have added.' },
+  { title: 'Your property manager inspects', text: 'If they find a cleaning issue, send it to us in writing within 7 days of the clean.' },
+  { title: 'We come back and fix it', text: 'We return within 3 days and fix items from your agreed clean, free of charge.' },
+];
+
+export const BEFORE_CLEAN = [
+  'Take everything out, including rubbish and items inside cupboards.',
+  'Leave the power and water connected until after the clean.',
+  'Empty the fridge and move large appliances if you want the floor behind them cleaned.',
+  'Send us access details, such as keys, gate codes, lift bookings and parking.',
+  'Check your lease for carpet cleaning or pest treatment, so there are no surprises.',
+  'Take dated photos once the clean is done.',
 ];
 
 export const RETURN_VISIT = [

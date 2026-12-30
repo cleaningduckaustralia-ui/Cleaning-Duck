@@ -1,24 +1,24 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
+import EstimateCTA from '../components/common/EstimateCTA';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import { BRAND } from '../utils/constants';
 import { generateBreadcrumbSchema } from '../utils/seoData';
 import { publicAsset } from '../utils/pathHelpers';
 
 const milestones = [
-  { year: '2023', event: 'Founded Cleaning Duck Australia in Brisbane with a focus on spotless rental and handover cleaning' },
-  { year: '2024', event: 'Completed our first 500+ bond and builder cleans across Brisbane and Logan' },
-  { year: '2025', event: 'Expanded bond, construction, pre-sale & interior cleaning teams to Gold Coast and Sunshine Coast' },
-  { year: '2025', event: 'Reached 745+ completed cleans with a 5-star Google rating and 100% Bond-Back Guarantee' },
-  { year: '2026', event: 'Focused on Bond / End of Lease, Post Construction & Pre Sale Cleaning, plus Carpet & Upholstery Cleaning' },
+  { year: '2024', event: 'Founded Cleaning Duck Australia in Brisbane with a focus on spotless rental and handover cleaning' },
+  { year: '2025', event: 'Completed our first 500+ bond and builder cleans across Brisbane and Logan, then expanded to the Gold Coast and Sunshine Coast' },
+  { year: '2026', event: 'Reached 745+ completed cleans with a 5-star Google rating, focused on Bond / End of Lease, Post Construction & Pre Sale Cleaning, plus Carpet & Upholstery Cleaning' },
+  { year: '2027', event: 'Our goal: 1,000+ homes cleaned across Brisbane, Logan, the Gold Coast and Sunshine Coast', goal: true },
 ];
 
 const values = [
   { icon: '🛡️', title: '100% Bond-Back Focus', desc: 'Every end-of-lease clean follows REIQ real estate checklists and includes our free re-clean guarantee.' },
   { icon: '🤝', title: 'Transparent Pricing', desc: 'Fixed, honest upfront quotes for tenants, homeowners, and builders with zero hidden fees.' },
   { icon: '🏗️', title: 'Builder & Pre-Sale Ready', desc: 'Specialist equipment and safe techniques for Post Construction handover cleans and Pre Sale presentation.' },
-  { icon: '⚡', title: 'Reliable Queensland Coverage', desc: 'On-time teams operating across Brisbane, Gold Coast, and the Sunshine Coast 7 days a week.' },
+  { icon: '⚡', title: 'Reliable Queensland Coverage', desc: 'On-time teams operating across Brisbane, Logan, Gold Coast, and the Sunshine Coast 7 days a week.' },
 ];
 
 const AboutPage = () => {
@@ -28,7 +28,7 @@ const AboutPage = () => {
     <>
       <SEOHead
         title="About Cleaning Duck Australia | Bond Cleaning Specialists"
-        description="Meet Cleaning Duck Australia, a Brisbane cleaning team founded in 2023. We specialise in bond, post construction and pre sale cleaning across Queensland."
+        description="Meet Cleaning Duck Australia, a Brisbane cleaning team founded in 2024. We specialise in bond, post construction and pre sale cleaning across Queensland."
         keywords={[
           'about cleaning duck australia',
           'bond cleaner Brisbane',
@@ -48,7 +48,7 @@ const AboutPage = () => {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
             className="text-white/80 text-lg max-w-2xl mx-auto">
-            Brisbane, Gold Coast &amp; Sunshine Coast&apos;s Bond Cleaning, Post Construction, Pre Sale &amp; Interior Cleaning specialists.
+            Brisbane, Logan, Gold Coast &amp; Sunshine Coast&apos;s Bond Cleaning, Post Construction, Pre Sale &amp; Interior Cleaning specialists.
           </motion.p>
           <nav aria-label="Breadcrumb" className="mt-4">
             <ol className="flex items-center justify-center gap-2 text-sm text-white/50">
@@ -84,9 +84,10 @@ const AboutPage = () => {
                   checklists to every single job.
                 </p>
               </div>
-              <div className="flex gap-4 mt-8">
-                <Link to="/request-quote" className="btn-primary">Get Free Quote</Link>
-                <Link to="/services/end-of-lease-cleaning" className="btn-outline-primary">Bond Guarantee</Link>
+              <div className="mt-8">
+                <EstimateCTA align="left" buttonClass="btn-primary">
+                  <Link to="/services/end-of-lease-cleaning" className="btn-outline-primary">Bond Guarantee</Link>
+                </EstimateCTA>
               </div>
             </motion.div>
 
@@ -141,7 +142,7 @@ const AboutPage = () => {
         <div className="container-custom">
           <div className="text-center mb-12">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-accent mb-3 px-4 py-1.5 rounded-full bg-accent/20">Our Journey</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Growing Across Brisbane, Gold Coast &amp; Sunshine Coast</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Growing Across Brisbane, Logan, Gold Coast &amp; Sunshine Coast</h2>
           </div>
           <div className="max-w-2xl mx-auto">
             {milestones.map((m, i) => (
@@ -154,12 +155,12 @@ const AboutPage = () => {
                 className="flex gap-5 mb-8"
               >
                 <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold text-xs flex-shrink-0">{m.year.slice(2)}</div>
-                  {i < milestones.length - 1 && <div className="w-0.5 h-full bg-white/20 mt-2" />}
+                  <div className="w-11 h-11 rounded-full bg-white text-orange-700 flex items-center justify-center font-bold text-sm flex-shrink-0">{m.goal ? '🎯' : m.year.slice(2)}</div>
+                  {i < milestones.length - 1 && <div className="w-0.5 h-full bg-white/40 mt-2" />}
                 </div>
                 <div className="pb-8">
-                  <div className="text-accent text-sm font-bold mb-1">{m.year}</div>
-                  <p className="text-white/80 text-sm leading-relaxed">{m.event}</p>
+                  <div className="text-white text-lg font-bold mb-1">{m.year}</div>
+                  <p className={m.goal ? 'text-white text-xl font-bold leading-snug' : 'text-white leading-relaxed'}>{m.event}</p>
                 </div>
               </motion.div>
             ))}

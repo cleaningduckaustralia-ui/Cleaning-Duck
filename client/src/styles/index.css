@@ -445,3 +445,9 @@ img {
   .trusted-strip ul { flex-wrap: wrap; flex-shrink: 1; row-gap: 0.5rem; }
   .trusted-strip ul[aria-hidden] { display: none; }
 }
+
+/* Printing (used by "Print or save as PDF" on the checklist page) */
+@media print {
+  header, footer, .fab { display: none !important; }
+  .section { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+}

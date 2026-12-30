@@ -3,9 +3,9 @@ import { publicAsset } from './pathHelpers';
 // Brand constants (Cleaning Duck Australia)
 export const BRAND = {
   name: 'Cleaning Duck Australia',
-  tagline: 'Bond Cleaning Specialists in Brisbane, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee',
+  tagline: 'Bond Cleaning Specialists in Brisbane, Logan, Gold Coast & Sunshine Coast | 100% Bond-Back Guarantee',
   description:
-    'Trusted cleaning team in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
+    'Trusted cleaning team in Brisbane, Logan, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
   abn: '89 383 045 240',
   phone: { primary: '0430 614 643' },
   phoneHref: { primary: 'tel:0430614643' },
@@ -14,7 +14,7 @@ export const BRAND = {
   address: 'Brisbane, Queensland, Australia',
   businessHours: 'Open 7 days: 5:30am – 10:00pm',
   googleReviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJIyityxQbHwQR55-2nOHlIwE',
-  serviceAreas: ['Brisbane', 'Gold Coast', 'Sunshine Coast', 'Logan', 'Ipswich'],
+  serviceAreas: ['Brisbane', 'Logan', 'Gold Coast', 'Sunshine Coast', 'Ipswich'],
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cleaning+Duck+Australia+Brisbane&query_place_id=ChIJIyityxQbHwQR55-2nOHlIwE',
   googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJIyityxQbHwQR55-2nOHlIwE',
   logoUrl: publicAsset('/logo.png', 160),
@@ -25,17 +25,20 @@ export const BRAND = {
   },
 };
 
+// Where every "Get an Instant Estimate" button goes.
+export const ESTIMATE_PATH = '/bond-cleaning-prices#estimate';
+
 // Key Queensland suburbs for Local SEO & GEO
 export const SUBURB_REGIONS = [
   {
-    region: 'Brisbane & Greater Brisbane',
-    shortDesc: 'CBD, Inner City, Northside, Southside, Eastern & Western Suburbs, Logan & Ipswich',
+    region: 'Brisbane & Logan',
+    shortDesc: 'CBD, inner city, northside, southside, eastern and western suburbs, plus Logan and Ipswich',
     suburbsCount: '180+ suburbs',
     suburbs: [
       'Brisbane CBD', 'New Farm', 'Teneriffe', 'Fortitude Valley', 'West End',
       'South Brisbane', 'Kangaroo Point', 'Paddington', 'Toowong', 'Indooroopilly',
       'Chermside', 'Aspley', 'North Lakes', 'Carindale', 'Mount Gravatt',
-      'Sunnybank', 'Annerley', 'Coorparoo', 'Wynnum', 'Springwood', 'Springfield',
+      'Sunnybank', 'Annerley', 'Coorparoo', 'Wynnum', 'Logan', 'Springwood', 'Springfield',
     ],
   },
   {

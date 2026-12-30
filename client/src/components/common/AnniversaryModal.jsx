@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { publicAsset } from '../../utils/pathHelpers';
+import EarlyBookingBanner from './EarlyBookingBanner';
 import { BRAND } from '../../utils/constants';
 
 // In-memory flag so navigating between pages within the SPA doesn't repeatedly trigger the pop-up
@@ -93,19 +93,14 @@ const AnniversaryModal = () => {
               onClick={handleClose}
               className="block group relative overflow-hidden focus:outline-none"
             >
-              <img
-                src={publicAsset('/images/early-booking-banner.jpg')}
-                alt="Cleaning Duck Australia Early Booking Discount — Book Ahead, Save More! Valid until the end of January"
-                className="w-full h-auto block object-cover transition-transform duration-300 group-hover:scale-[1.01]"
-                loading="eager"
-              />
+              <EarlyBookingBanner loading="eager" />
             </Link>
 
             {/* Bottom Actions Bar */}
             <div className="p-3.5 sm:p-5 bg-gradient-to-r from-orange-50 via-white to-orange-50 border-t border-orange-100 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="text-center sm:text-left">
                 <p className="text-xs font-semibold text-orange-600 uppercase tracking-wider">
-                  🎉 Early Booking Discount · Valid Until End of January
+                  🎉 Early Booking Discount · Up to 10% Off
                 </p>
                 <p className="text-sm font-bold text-neutral-800">
                   Book ahead &amp; save more on your cleaning service!

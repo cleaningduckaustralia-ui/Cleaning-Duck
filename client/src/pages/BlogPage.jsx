@@ -90,7 +90,7 @@ const BlogPage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-orange-200 text-xs font-semibold mb-4"
           >
-            📍 Brisbane · Gold Coast · Sunshine Coast Guides
+            📍 Brisbane · Logan · Gold Coast · Sunshine Coast Guides
           </motion.span>
           <motion.h1
             initial={false}
@@ -105,7 +105,7 @@ const BlogPage = () => {
             transition={{ delay: 0.1 }}
             className="text-white/85 max-w-2xl mx-auto text-lg"
           >
-            Suburb-by-suburb guides on getting your bond back, post-construction builder cleans, pre-sale presentation, and interior carpet &amp; upholstery care across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Suburb-by-suburb guides on getting your bond back, post-construction builder cleans, pre-sale presentation, and interior carpet &amp; upholstery care across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.
           </motion.p>
         </div>
       </section>

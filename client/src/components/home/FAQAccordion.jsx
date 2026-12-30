@@ -10,7 +10,7 @@ const fallbackFAQs = [
   {
     _id: '1',
     question: 'How does your 100% Bond-Back Guarantee work?',
-    answer: 'We clean to strict REIQ real estate inspection checklists across Brisbane, Gold Coast, and the Sunshine Coast. If your property manager or landlord reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge. This covers the items in your agreed clean.',
+    answer: 'We clean to strict REIQ real estate inspection checklists across Brisbane, Logan, Gold Coast, and the Sunshine Coast. If your property manager or landlord reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge. This covers the items in your agreed clean.',
   },
   {
     _id: '2',
@@ -29,7 +29,7 @@ const fallbackFAQs = [
   },
   {
     _id: '5',
-    question: 'Which suburbs in Brisbane, Gold Coast, and Sunshine Coast do you service?',
+    question: 'Which suburbs in Brisbane, Logan, the Gold Coast and Sunshine Coast do you service?',
     answer: 'We cover all Greater Brisbane suburbs (including CBD, New Farm, West End, Chermside, Carindale, Logan, and Ipswich), Gold Coast (Surfers Paradise, Broadbeach, Southport, Robina, Coomera to Coolangatta), and Sunshine Coast (Maroochydore, Mooloolaba, Caloundra, Aura, Buderim, Noosa).',
   },
   {
@@ -121,7 +121,7 @@ const FAQAccordion = ({ limit, featured }) => {
           <span className="section-label">FAQ</span>
           <h2 className="section-title mt-2">Frequently Asked Questions</h2>
           <p className="section-subtitle mx-auto mt-4">
-            Everything you need to know about our Bond Cleaning, Post Construction Cleaning, Pre Sale Cleaning, and Interior Carpet &amp; Upholstery Cleaning across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Everything you need to know about our Bond Cleaning, Post Construction Cleaning, Pre Sale Cleaning, and Interior Carpet &amp; Upholstery Cleaning across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.
           </p>
         </motion.div>
 

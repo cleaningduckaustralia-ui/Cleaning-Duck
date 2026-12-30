@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BRAND, NAV_LINKS } from '../../utils/constants';
+import { BRAND, ESTIMATE_PATH, NAV_LINKS } from '../../utils/constants';
 
 const Navbar = () => {
   const [scrolled, setScrolled]     = useState(false);
@@ -149,8 +149,8 @@ const Navbar = () => {
                 {BRAND.phone.primary}
               </a>
             </div>
-            <Link to="/request-quote" className="btn-primary btn-sm whitespace-nowrap">
-              Free Quote
+            <Link to={ESTIMATE_PATH} className="btn-primary btn-sm whitespace-nowrap">
+              Instant Estimate
             </Link>
           </div>
 
@@ -239,8 +239,8 @@ const Navbar = () => {
                   <span className="text-lg">📞</span>
                   {BRAND.phone.primary}
                 </a>
-                <Link to="/request-quote" className="btn-primary w-full text-center py-3 rounded-xl block">
-                  Get Free Quote
+                <Link to={ESTIMATE_PATH} className="w-full text-center py-3 rounded-xl block bg-white font-bold text-orange-700">
+                  Get an Instant Estimate
                 </Link>
               </div>
 

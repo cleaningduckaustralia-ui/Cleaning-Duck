@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { publicAsset } from '../../utils/pathHelpers';
+import EstimateCTA from '../common/EstimateCTA';
 
 const CORE_SERVICES = [
   {
@@ -151,7 +152,7 @@ const ServicesGrid = () => (
         <p className="section-subtitle mx-auto mt-4">
           We specialise in Bond / End of Lease Cleaning (with a 100% Bond-Back Guarantee),
           Post Construction Cleaning, and Pre Sale Cleaning — plus Interior Carpet &amp; Upholstery Cleaning
-          across Brisbane, Gold Coast &amp; Sunshine Coast.
+          across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.
         </p>
       </div>
 
@@ -218,7 +219,7 @@ const ServicesGrid = () => (
               100% Bond-Back Guarantee
             </h3>
             <p className="text-white/85 text-sm md:text-base max-w-2xl">
-              Moving out in Brisbane, Gold Coast, or the Sunshine Coast? If your property manager or real estate agent
+              Moving out in Brisbane, Logan, Gold Coast, or the Sunshine Coast? If your property manager or real estate agent
               reports a cleaning issue in writing within 7 days of the clean, we return within 3 days and fix it free of charge.
             </p>
           </div>
@@ -233,12 +234,7 @@ const ServicesGrid = () => (
 
       {/* CTA */}
       <div className="text-center mt-8">
-        <Link to="/request-quote" className="btn-secondary btn-lg inline-flex">
-          Get a Free Quote Today
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </Link>
+        <EstimateCTA />
       </div>
     </div>
   </section>

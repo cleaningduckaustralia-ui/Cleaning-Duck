@@ -14,7 +14,7 @@ const RequestQuotePage = () => {
     <>
       <SEOHead
         title="Request a Free Cleaning Quote | Cleaning Duck Australia"
-        description="Get a free cleaning quote for your bond, post construction, pre sale, carpet or upholstery clean in Brisbane, the Gold Coast or Sunshine Coast."
+        description="Get a free cleaning quote for your bond, post construction, pre sale, carpet or upholstery clean in Brisbane, Logan, the Gold Coast or Sunshine Coast."
         keywords={['free bond cleaning quote Brisbane', 'end of lease quote Gold Coast', 'post construction cleaning quote Sunshine Coast', 'pre sale cleaning quote Brisbane']}
         canonical="/request-quote"
         structuredData={[breadcrumb]}

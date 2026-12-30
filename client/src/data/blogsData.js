@@ -164,7 +164,7 @@ export const STATIC_BLOGS = [
   },
   {
     _id: 'blog-4',
-    title: 'Top 10 Reasons Brisbane, Gold Coast & Sunshine Coast Tenants Lose Bond Money (And How to Avoid Them)',
+    title: 'Top 10 Reasons Brisbane, Logan, Gold Coast & Sunshine Coast Tenants Lose Bond Money (And How to Avoid Them)',
     slug: 'top-10-reasons-tenants-lose-bond-qld',
     category: 'Bond Cleaning',
     region: 'Brisbane',
@@ -179,11 +179,11 @@ export const STATIC_BLOGS = [
       alt: 'Detailed kitchen cabinetry and oven bond clean QLD',
     },
     excerpt:
-      'Avoid costly bond deductions in Queensland. Discover the 10 most common exit inspection fails across Brisbane, Gold Coast & Sunshine Coast and how a guaranteed bond clean prevents them.',
+      'Avoid costly bond deductions in Queensland. Discover the 10 most common exit inspection fails across Brisbane, Logan, Gold Coast & Sunshine Coast and how a guaranteed bond clean prevents them.',
     seo: {
       title: 'Top 10 Reasons Tenants Lose Their Bond in QLD',
       description:
-        'Avoid rental bond deductions in Brisbane, Gold Coast & Sunshine Coast. See the top 10 exit cleaning traps and how our 100% Bond-Back Guarantee protects you.',
+        'Avoid rental bond deductions in Brisbane, Logan, Gold Coast & Sunshine Coast. See the top 10 exit cleaning traps and how our 100% Bond-Back Guarantee protects you.',
       keywords: [
         'lose bond money Queensland',
         'bond cleaning traps Brisbane Gold Coast',
@@ -192,7 +192,7 @@ export const STATIC_BLOGS = [
       ],
     },
     content: `
-      <p>Even diligent tenants who spend an entire weekend scrubbing often get hit with re-clean notices or bond deductions. Across hundreds of exit cleans in <strong>Brisbane, Gold Coast, and the Sunshine Coast</strong>, these are the 10 items property managers flag most often:</p>
+      <p>Even diligent tenants who spend an entire weekend scrubbing often get hit with re-clean notices or bond deductions. Across hundreds of exit cleans in <strong>Brisbane, Logan, Gold Coast, and the Sunshine Coast</strong>, these are the 10 items property managers flag most often:</p>
       <ol>
         <li><strong>Oven Glass &amp; Side Racks:</strong> Carbon build-up left behind oven racks and between door glass edges.</li>
         <li><strong>Rangehood Filters &amp; Canopy:</strong> Sticky grease trapped in metal mesh filters.</li>
@@ -225,11 +225,11 @@ export const STATIC_BLOGS = [
       alt: 'Pre sale cleaning styled living room Brisbane Gold Coast Sunshine Coast',
     },
     excerpt:
-      'Preparing to sell in Brisbane, Gold Coast, or the Sunshine Coast? Learn how Pre Sale Cleaning boosts listing photography, open-home appeal, and buyer offers.',
+      'Preparing to sell in Brisbane, Logan, Gold Coast, or the Sunshine Coast? Learn how Pre Sale Cleaning boosts listing photography, open-home appeal, and buyer offers.',
     seo: {
-      title: 'Pre Sale Cleaning Brisbane, Gold Coast & Sunshine Coast',
+      title: 'Pre Sale Cleaning Brisbane, Logan, Gold Coast & Sunshine Coast',
       description:
-        'Complete guide to Pre Sale Cleaning for homeowners & real estate agents across Brisbane, Gold Coast & Sunshine Coast.',
+        'Complete guide to Pre Sale Cleaning for homeowners & real estate agents across Brisbane, Logan, Gold Coast & Sunshine Coast.',
       keywords: [
         'pre sale cleaning Brisbane',
         'pre sale cleaning Gold Coast',
@@ -238,7 +238,7 @@ export const STATIC_BLOGS = [
       ],
     },
     content: `
-      <p>When buyers walk into an open home or scroll through real estate listings in <strong>Brisbane, Gold Coast, and the Sunshine Coast</strong>, cleanliness directly shapes how well-maintained they believe the property is.</p>
+      <p>When buyers walk into an open home or scroll through real estate listings in <strong>Brisbane, Logan, Gold Coast, and the Sunshine Coast</strong>, cleanliness directly shapes how well-maintained they believe the property is.</p>
 
       <h2>What Does Pre Sale Cleaning Include?</h2>
       <ul>
@@ -348,7 +348,7 @@ export const STATIC_BLOGS = [
     seo: {
       title: 'Carpet & Upholstery Cleaning Before You Move or Sell',
       description:
-        'Hot water extraction Carpet Cleaning and Upholstery Cleaning across Brisbane, Gold Coast & Sunshine Coast — ideal standalone or bundled with Bond & Pre Sale Cleans.',
+        'Hot water extraction Carpet Cleaning and Upholstery Cleaning across Brisbane, Logan, Gold Coast & Sunshine Coast — ideal standalone or bundled with Bond & Pre Sale Cleans.',
       keywords: [
         'carpet cleaning Brisbane',
         'upholstery cleaning Brisbane',
@@ -357,7 +357,7 @@ export const STATIC_BLOGS = [
       ],
     },
     content: `
-      <p>Across <strong>Brisbane, Gold Coast, and the Sunshine Coast</strong>, carpets need to go back in the same condition as when you moved in, apart from fair wear and tear. Whether you need a professional clean depends on your entry report and agreement, so <a href="/blog/professional-carpet-cleaning-end-of-lease-qld">check what applies to you</a>. And for sellers booking a <strong>Pre Sale Clean</strong>, fresh carpets and stain-free lounges immediately brighten living rooms and bedrooms.</p>
+      <p>Across <strong>Brisbane, Logan, Gold Coast, and the Sunshine Coast</strong>, carpets need to go back in the same condition as when you moved in, apart from fair wear and tear. Whether you need a professional clean depends on your entry report and agreement, so <a href="/blog/professional-carpet-cleaning-end-of-lease-qld">check what applies to you</a>. And for sellers booking a <strong>Pre Sale Clean</strong>, fresh carpets and stain-free lounges immediately brighten living rooms and bedrooms.</p>
 
       <h2>Hot Water Extraction Carpet &amp; Upholstery Care</h2>
       <p>Cleaning Duck Australia&apos;s interior cleaning technicians use commercial hot water extraction to remove embedded soil, allergens, and pet odours from wool, nylon, and synthetic carpets as well as fabric sofas, dining chairs, and leather lounges—with fast 2–4 hour drying.</p>

@@ -21,8 +21,8 @@ const STATIC_SERVICES = {
   'end-of-lease-cleaning': {
     title: 'Bond / End of Lease Cleaning',
     slug: 'end-of-lease-cleaning',
-    shortDescription: 'Bond cleaning across Brisbane, Gold Coast & Sunshine Coast — backed by our 100% Bond-Back Guarantee and REIQ checklist.',
-    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast as a trusted cleaning team. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free re-clean if your property manager reports a problem in writing within 7 days.</p>',
+    shortDescription: 'Bond cleaning across Brisbane, Logan, Gold Coast & Sunshine Coast — backed by our 100% Bond-Back Guarantee and REIQ checklist.',
+    longDescription: '<p>Cleaning Duck Australia is recognised across Brisbane, Logan, Gold Coast, and the Sunshine Coast as a trusted cleaning team. Our end-of-lease cleaning follows strict REIQ real estate inspection checklists so you receive your full bond refund stress-free.</p><p>Every clean is backed by our 100% Bond-Back Guarantee with a free re-clean if your property manager reports a problem in writing within 7 days.</p>',
     features: [
       '100% Bond-Back Guarantee (free re-clean)',
       'Kitchen — oven, stovetop, rangehood, cupboards inside & out',
@@ -45,7 +45,7 @@ const STATIC_SERVICES = {
     title: 'Post Construction Cleaning',
     slug: 'post-construction-cleaning',
     shortDescription: 'Specialist builder clean removing fine dust, paint splatters, adhesives, and grout haze — leaving new builds handover-ready.',
-    longDescription: '<p>After construction or renovation finishes, fine silica dust, paint flecks, silicone smears, and adhesive residue settle everywhere. Our post-construction cleaning team delivers a spotless, scratch-free handover finish across Brisbane, Gold Coast, and the Sunshine Coast.</p>',
+    longDescription: '<p>After construction or renovation finishes, fine silica dust, paint flecks, silicone smears, and adhesive residue settle everywhere. Our post-construction cleaning team delivers a spotless, scratch-free handover finish across Brisbane, Logan, Gold Coast, and the Sunshine Coast.</p>',
     features: [
       'Fine silica & plaster dust removal',
       'Non-scratch paint splatter & sticker removal',
@@ -64,8 +64,8 @@ const STATIC_SERVICES = {
   'pre-sale-cleaning': {
     title: 'Pre Sale Cleaning',
     slug: 'pre-sale-cleaning',
-    shortDescription: 'Presentation-ready pre-sale cleaning for listing photography, open homes, and faster sales across Brisbane, Gold Coast & Sunshine Coast.',
-    longDescription: '<p>First impressions sell homes. Our pre-sale cleaning service prepares every room, kitchen, bathroom, window, and floor to showroom standard ahead of photography shoots and buyer inspections across Brisbane, Gold Coast, and the Sunshine Coast.</p>',
+    shortDescription: 'Presentation-ready pre-sale cleaning for listing photography, open homes, and faster sales across Brisbane, Logan, Gold Coast & Sunshine Coast.',
+    longDescription: '<p>First impressions sell homes. Our pre-sale cleaning service prepares every room, kitchen, bathroom, window, and floor to showroom standard ahead of photography shoots and buyer inspections across Brisbane, Logan, Gold Coast, and the Sunshine Coast.</p>',
     features: [
       'Full interior presentation deep clean',
       'Kitchen, oven, rangehood & stone benchtops',
@@ -231,7 +231,7 @@ const ServiceDetailPage = () => {
               { icon: '🛡️', text: '100% Bond-Back Guarantee' },
               { icon: '⭐', text: '5-Star Google Rated' },
               { icon: '✅', text: '745+ Jobs Done' },
-              { icon: '📍', text: 'Brisbane · Gold Coast · Sunshine Coast' },
+              { icon: '📍', text: 'Brisbane · Logan · Gold Coast · Sunshine Coast' },
             ].map(({ icon, text }) => (
               <div key={text} className="flex items-center gap-2 text-white text-sm font-medium">
                 <span className="text-orange-300">{icon}</span> {text}

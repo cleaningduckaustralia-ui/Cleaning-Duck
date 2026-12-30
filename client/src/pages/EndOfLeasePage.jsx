@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SEOHead from '../components/common/SEOHead';
+import { SuburbTag } from '../components/common/SuburbLinks';
+import EstimateCTA from '../components/common/EstimateCTA';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import { BRAND, SUBURB_REGIONS } from '../utils/constants';
 import { generateBreadcrumbSchema, generateFAQSchema, generateDetailedServiceSchema } from '../utils/seoData';
@@ -19,7 +21,7 @@ const features = [
 ];
 
 const process = [
-  { step: '01', title: 'Fast Fixed Quote', desc: 'Share your property size and suburb in Brisbane, Gold Coast or Sunshine Coast for a transparent upfront quote.' },
+  { step: '01', title: 'Fast Fixed Quote', desc: 'Share your property size and suburb in Brisbane, Logan, Gold Coast or Sunshine Coast for a transparent upfront quote.' },
   { step: '02', title: 'Fully Equipped Arrival', desc: 'Uniformed, insured cleaners arrive on time with commercial-grade equipment and REIQ checklists.' },
   { step: '03', title: 'Top-to-Bottom Bond Clean', desc: 'We work room by room through every inspection item — oven, bathrooms, tracks, skirting boards, and floors.' },
   { step: '04', title: '100% Bond-Back Sign-Off', desc: 'Final quality check with invoice provided for your agent, backed by our free re-clean guarantee.' },
@@ -31,8 +33,8 @@ const bondFaqs = [
     answer: 'Every bond clean includes a free re-clean. If your property manager or owner reports a problem in writing within 7 days of the clean, we return within 3 days, and often the next day, to fix any item included in your agreed clean at no extra cost.',
   },
   {
-    question: 'Do you follow REIQ real estate checklists across Brisbane, Gold Coast & Sunshine Coast?',
-    answer: 'Yes. Our end-of-lease checklists are built directly around Queensland RTA and REIQ exit inspection standards used by property managers across Brisbane, Gold Coast, and the Sunshine Coast.',
+    question: 'Do you follow REIQ real estate checklists across Brisbane, Logan, Gold Coast & Sunshine Coast?',
+    answer: 'Yes. Our end-of-lease checklists are built directly around Queensland RTA and REIQ exit inspection standards used by property managers across Brisbane, Logan, Gold Coast, and the Sunshine Coast.',
   },
   {
     question: 'How long does a bond clean take?',
@@ -51,7 +53,7 @@ const EndOfLeasePage = () => {
   const serviceObj = {
     title: 'Bond / End of Lease Cleaning',
     slug: 'end-of-lease-cleaning',
-    shortDescription: 'Bond cleaning in Brisbane, Gold Coast & Sunshine Coast backed by a 100% Bond-Back Guarantee and REIQ-approved checklist.',
+    shortDescription: 'Bond cleaning in Brisbane, Logan, Gold Coast & Sunshine Coast backed by a 100% Bond-Back Guarantee and REIQ-approved checklist.',
     image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-07.jpg',
     features: features.map((f) => f.title),
     serviceAreas: BRAND.serviceAreas,
@@ -67,7 +69,7 @@ const EndOfLeasePage = () => {
     <>
       <SEOHead
         title="End of Lease & Bond Cleaning | 100% Bond-Back Guarantee"
-        description="End of lease cleaning across Brisbane, Gold Coast & Sunshine Coast. 100% Bond-Back Guarantee and REIQ-approved checklist. Call 0430 614 643."
+        description="End of lease cleaning across Brisbane, Logan, Gold Coast & Sunshine Coast. 100% Bond-Back Guarantee and REIQ-approved checklist. Call 0430 614 643."
         keywords={[
           'bond cleaner Brisbane',
           'bond cleaning Brisbane',
@@ -110,12 +112,12 @@ const EndOfLeasePage = () => {
             Bond / End of Lease Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/85 text-lg max-w-2xl mx-auto mb-8">
-            Across Brisbane, Gold Coast &amp; Sunshine Coast, we clean to strict REIQ real estate inspection standards with a <strong>100% Bond-Back Guarantee</strong>.
+            Across Brisbane, Logan, Gold Coast &amp; Sunshine Coast, we clean to strict REIQ real estate inspection standards with a <strong>100% Bond-Back Guarantee</strong>.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/request-quote" className="btn-primary btn-lg">Get Free Quote</Link>
-            <Link to="/bond-cleaning-prices" className="btn-outline btn-lg">See Prices</Link>
-            <a href={BRAND.phoneHref.primary} className="btn-outline btn-lg">📞 {BRAND.phone.primary}</a>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} >
+            <EstimateCTA onDark>
+              <Link to="/bond-cleaning-prices" className="btn-outline btn-lg">See Prices</Link>
+            </EstimateCTA>
           </motion.div>
           <nav aria-label="Breadcrumb" className="mt-6">
             <ol className="flex items-center justify-center gap-2 text-sm text-white/50">
@@ -193,7 +195,7 @@ const EndOfLeasePage = () => {
             <span className="section-label">Local Teams Near You</span>
             <h2 className="section-title mt-2">Suburbs We Service Across Queensland</h2>
             <p className="section-subtitle mx-auto mt-3">
-              Local bond cleaning teams covering apartments, townhouses, and family homes across Brisbane, Gold Coast, and the Sunshine Coast.
+              Local bond cleaning teams covering apartments, townhouses, and family homes across Brisbane, Logan, Gold Coast, and the Sunshine Coast.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -203,9 +205,7 @@ const EndOfLeasePage = () => {
                 <p className="text-xs text-neutral-500 mb-4">{region.shortDesc}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {region.suburbs.map((suburb) => (
-                    <span key={suburb} className="text-xs px-2.5 py-1 rounded-full bg-white text-neutral-700 border border-orange-100">
-                      {suburb}
-                    </span>
+                    <SuburbTag key={suburb} name={suburb} className="bg-white" />
                   ))}
                 </div>
               </div>
@@ -219,7 +219,7 @@ const EndOfLeasePage = () => {
         <div className="container-custom">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-neutral-800">Our Recent Bond Cleaning Work</h2>
-            <p className="text-neutral-500 mt-3">Real inspection-ready results delivered for tenants across Brisbane, Gold Coast &amp; Sunshine Coast.</p>
+            <p className="text-neutral-500 mt-3">Real inspection-ready results delivered for tenants across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages

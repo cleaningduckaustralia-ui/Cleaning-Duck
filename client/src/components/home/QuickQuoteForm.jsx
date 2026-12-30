@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import api, { SLOW_START, wakeServer } from '../../services/api';
 import { BRAND, SERVICE_OPTIONS } from '../../utils/constants';
 
-const EMPTY = { fullName: '', phone: '', email: '', service: '', bedrooms: '', suburb: '' };
+const EMPTY = { fullName: '', phone: '', email: '', service: '', bedrooms: '', suburb: '', preferredDate: '' };
+const today = () => new Date().toLocaleDateString('en-CA'); // yyyy-mm-dd
 
 // `estimate` is an optional summary from the price calculator, sent along with the enquiry.
 const QuickQuoteForm = ({ estimate = '', defaultService = '', defaultBedrooms = '' }) => {
-  const [typed, setForm] = useState({ ...EMPTY, service: defaultService });
-  const form = { ...typed, bedrooms: typed.bedrooms || String(defaultBedrooms) };
+  const [typed, setForm] = useState(EMPTY);
+  const form = { ...typed, service: typed.service || defaultService, bedrooms: typed.bedrooms || String(defaultBedrooms) };
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [apiError, setApiError] = useState('');
@@ -25,6 +26,7 @@ const QuickQuoteForm = ({ estimate = '', defaultService = '', defaultBedrooms = 
     if (!form.phone.trim()) found.phone = 'Enter your phone number';
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) found.email = 'Enter a valid email';
     if (!form.service) found.service = 'Choose a service';
+    if (form.preferredDate && form.preferredDate < today()) found.preferredDate = 'Choose today or a later date';
     if (Object.keys(found).length) {
       setErrors(found);
       document.getElementById(`quick-${Object.keys(found)[0]}`)?.focus();
@@ -33,25 +35,26 @@ const QuickQuoteForm = ({ estimate = '', defaultService = '', defaultBedrooms = 
     setStatus('sending');
     setApiError('');
     try {
-      const { suburb, ...details } = form;
+      const { suburb, preferredDate, ...details } = form;
       await api.post('/quotes', {
         ...details,
         email: form.email.trim(),
         address: suburb,
+        preferredDate: preferredDate || undefined,
         // The server needs a property type; the short form doesn't ask for one.
         propertyType: 'other',
         message: ['Sent from the quick quote form (property type not asked).', estimate].filter(Boolean).join('\n'),
       }, SLOW_START);
       setStatus('sent');
-      setForm({ ...EMPTY, service: defaultService });
+      setForm(EMPTY);
     } catch (err) {
       setApiError(err.response?.data?.message || `Sorry, that did not send. Please call or WhatsApp us on ${BRAND.phone.primary}.`);
       setStatus('idle');
     }
   };
 
-  const field = (name, label, input) => (
-    <div>
+  const field = (name, label, input, width = 'lg:col-span-4') => (
+    <div className={width}>
       <label className="form-label" htmlFor={`quick-${name}`}>{label}</label>
       {input({
         id: `quick-${name}`,
@@ -83,7 +86,7 @@ const QuickQuoteForm = ({ estimate = '', defaultService = '', defaultBedrooms = 
             <form onSubmit={submit} onFocus={wakeServer} noValidate className="mt-2">
               <p className="text-neutral-600">Tell us the basics and we&apos;ll reply with your price. It&apos;s free, with no obligation.</p>
               {estimate && <p className="mt-4 p-4 rounded-xl bg-orange-50 text-sm text-neutral-700">{estimate}</p>}
-              <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-12 gap-4">
                 {field('fullName', 'Name *', (p) => <input {...p} type="text" autoComplete="name" maxLength={100} className="form-input" />)}
                 {field('phone', 'Phone *', (p) => <input {...p} type="tel" autoComplete="tel" maxLength={20} className="form-input" />)}
                 {field('email', 'Email *', (p) => <input {...p} type="email" autoComplete="email" className="form-input" />)}
@@ -99,8 +102,11 @@ const QuickQuoteForm = ({ estimate = '', defaultService = '', defaultBedrooms = 
                     {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
                     <option value="7">7 or more</option>
                   </select>
-                ))}
-                {field('suburb', 'Suburb', (p) => <input {...p} type="text" autoComplete="address-level2" maxLength={100} className="form-input" />)}
+                ), 'lg:col-span-2')}
+                {field('suburb', 'Suburb', (p) => <input {...p} type="text" autoComplete="address-level2" maxLength={100} className="form-input" />, 'lg:col-span-3')}
+                {field('preferredDate', 'Preferred date', (p) => (
+                  <input {...p} type="date" onFocus={(e) => { e.target.min = today(); }} className="form-input" />
+                ), 'sm:col-span-2 lg:col-span-3')}
               </div>
               {apiError && <p role="alert" className="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">{apiError}</p>}
               <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">

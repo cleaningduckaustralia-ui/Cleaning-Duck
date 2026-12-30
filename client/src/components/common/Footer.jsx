@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { BRAND, NAV_LINKS, SUBURB_REGIONS } from '../../utils/constants';
+import { BRAND, ESTIMATE_PATH, NAV_LINKS, SUBURB_REGIONS } from '../../utils/constants';
 import { AREAS } from '../../data/areasData';
+import { SUBURB_PAGES } from '../../data/suburbsData';
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -22,7 +23,7 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
-              Brisbane, Gold Coast &amp; Sunshine Coast&apos;s trusted cleaning team with a{' '}
+              Brisbane, Logan, Gold Coast &amp; Sunshine Coast&apos;s trusted cleaning team with a{' '}
               <strong className="text-white">100% Bond-Back Guarantee</strong>. Specialising in
               Bond / End of Lease, Post Construction &amp; Pre Sale Cleaning, plus Carpet &amp; Upholstery Cleaning.
             </p>
@@ -68,7 +69,8 @@ const Footer = () => {
             <h4 className="text-white/70 font-semibold text-xs uppercase tracking-wider mb-3">Quick Links</h4>
             <ul className="space-y-2">
               {[
-                { label: 'Get Free Quote', href: '/request-quote' },
+                { label: 'Get an Instant Estimate', href: ESTIMATE_PATH },
+                { label: 'Request a Quote', href: '/request-quote' },
                 { label: 'Bond Cleaning Prices', href: '/bond-cleaning-prices' },
                 { label: 'Cleaning Checklist', href: '/checklist' },
                 { label: 'Work Gallery', href: '/gallery' },
@@ -89,17 +91,22 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5">Service Areas</h3>
             <ul className="space-y-3.5">
-              {SUBURB_REGIONS.map((item) => (
+              {SUBURB_REGIONS.map((item) => {
+                const area = AREAS.find((a) => item.region.startsWith(a.name));
+                return (
                 <li key={item.region} className="text-white/70 text-xs leading-relaxed">
                   <div className="text-white font-semibold text-sm flex items-center gap-2 mb-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                    <Link to={AREAS.find((a) => item.region.startsWith(a.name)).path} className="hover:text-accent">{item.region}</Link>
+                    <Link to={area.path} className="hover:text-accent">{item.region}</Link>
                   </div>
-                  <p className="text-white/55 pl-3.5">
-                    {item.suburbs.slice(0, 6).join(', ')} &amp; surrounds
-                  </p>
+                  <ul className="flex flex-wrap gap-x-3 pl-3.5">
+                    {SUBURB_PAGES.filter((s) => s.region === area.name).map((s) => (
+                      <li key={s.path}><Link to={s.path} className="inline-block py-1 text-white/75 hover:text-accent">{s.name}</Link></li>
+                    ))}
+                  </ul>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
 
@@ -110,7 +117,7 @@ const Footer = () => {
               {[
                 { icon: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z', text: BRAND.phone.primary, href: BRAND.phoneHref.primary },
                 { icon: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z', text: BRAND.email, href: `mailto:${BRAND.email}` },
-                { icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z', text: 'Brisbane · Gold Coast · Sunshine Coast', href: BRAND.googleMapsUrl },
+                { icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z', text: 'Brisbane · Logan · Gold Coast · Sunshine Coast', href: BRAND.googleMapsUrl },
               ].map(({ icon, text, href }) => (
                 <li key={text}>
                   <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className="flex items-start gap-3 text-white/60 text-sm hover:text-accent transition-colors group">

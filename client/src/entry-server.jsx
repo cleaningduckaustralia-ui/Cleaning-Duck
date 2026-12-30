@@ -4,6 +4,7 @@ import { StaticRouter } from 'react-router-dom';
 import { AppShell } from './App';
 import { STATIC_BLOGS } from './data/blogsData';
 import { AREAS } from './data/areasData';
+import { SUBURB_PAGES } from './data/suburbsData';
 import { SERVICE_SLUGS } from './utils/constants';
 
 // Every page that should exist as HTML and appear in the sitemap.
@@ -12,6 +13,7 @@ export const routes = [
   { path: '/services' },
   ...SERVICE_SLUGS.map((slug) => ({ path: `/services/${slug}` })),
   ...AREAS.map((a) => ({ path: a.path })),
+  ...SUBURB_PAGES.map((s) => ({ path: s.path })),
   { path: '/bond-cleaning-prices' },
   { path: '/checklist' },
   { path: '/request-quote' },

@@ -83,7 +83,7 @@ const GalleryPage = () => {
     <>
       <SEOHead
         title="Cleaning Photos & Results"
-        description="See real photos of our bond, post construction, pre sale, carpet and upholstery cleaning across Brisbane, the Gold Coast and Sunshine Coast."
+        description="See real photos of our bond, post construction, pre sale, carpet and upholstery cleaning across Brisbane, Logan, the Gold Coast and Sunshine Coast."
         keywords={[
           'bond cleaning photos Brisbane',
           'end of lease cleaning results Gold Coast',
@@ -112,7 +112,7 @@ const GalleryPage = () => {
             transition={{ delay: 0.1 }}
             className="text-white/80 max-w-2xl mx-auto text-lg"
           >
-            Real results from our Bond / End of Lease, Post Construction, Pre Sale, Carpet, and Upholstery cleans across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Real results from our Bond / End of Lease, Post Construction, Pre Sale, Carpet, and Upholstery cleans across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.
           </motion.p>
         </div>
       </section>

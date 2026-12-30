@@ -15,9 +15,9 @@ export const localBusinessSchema = {
   '@id': 'https://cleaningduckaustralia.com.au/#business',
   name: 'Cleaning Duck Australia',
   alternateName: ['Cleaning Duck'],
-  slogan: '100% Bond-Back Guarantee — Brisbane, Gold Coast & Sunshine Coast',
+  slogan: '100% Bond-Back Guarantee — Brisbane, Logan, Gold Coast & Sunshine Coast',
   description:
-    'Cleaning Duck Australia is a trusted cleaning company across Brisbane, Gold Coast & Sunshine Coast offering a 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
+    'Cleaning Duck Australia is a trusted cleaning company across Brisbane, Logan, Gold Coast & Sunshine Coast offering a 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning.',
   url: 'https://cleaningduckaustralia.com.au',
   image: 'https://cleaningduckaustralia.com.au/images/BondEnd%20of%20lease/cda-bond-07.jpg',
   telephone: '+61430614643',
@@ -35,9 +35,9 @@ export const localBusinessSchema = {
   },
   areaServed: [
     { '@type': 'City', name: 'Brisbane' },
+    { '@type': 'City', name: 'Logan' },
     { '@type': 'City', name: 'Gold Coast' },
     { '@type': 'City', name: 'Sunshine Coast' },
-    { '@type': 'City', name: 'Logan' },
     { '@type': 'City', name: 'Ipswich' },
     ...allSuburbs.map((s) => ({ '@type': 'Place', name: `${s}, QLD, Australia` })),
   ],
@@ -113,7 +113,7 @@ export const localBusinessSchema = {
     BRAND.social.instagram,
     BRAND.social.tiktok,
   ],
-  foundingDate: '2023',
+  foundingDate: '2024',
   taxID: '89383045240',
   identifier: { '@type': 'PropertyValue', name: 'ABN', value: '89 383 045 240' },
 };
@@ -192,7 +192,7 @@ export const websiteSchema = {
   url: 'https://cleaningduckaustralia.com.au',
   name: 'Cleaning Duck Australia',
   description:
-    'Bond cleaning in Brisbane, Gold Coast & Sunshine Coast with 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, Carpet & Upholstery Cleaning.',
+    'Bond cleaning in Brisbane, Logan, Gold Coast & Sunshine Coast with 100% Bond-Back Guarantee, Post Construction Cleaning, Pre Sale Cleaning, Carpet & Upholstery Cleaning.',
   inLanguage: 'en-AU',
 };
 
@@ -243,6 +243,7 @@ export const generateBlogPostingSchema = (blog, imageUrl) => ({
   ],
   spatialCoverage: [
     { '@type': 'City', name: 'Brisbane, QLD' },
+    { '@type': 'City', name: 'Logan, QLD' },
     { '@type': 'City', name: 'Gold Coast, QLD' },
     { '@type': 'City', name: 'Sunshine Coast, QLD' },
   ],
@@ -267,9 +268,9 @@ export const generateDetailedServiceSchema = (service) => ({
   },
   areaServed: [
     { '@type': 'City', name: 'Brisbane' },
+    { '@type': 'City', name: 'Logan' },
     { '@type': 'City', name: 'Gold Coast' },
     { '@type': 'City', name: 'Sunshine Coast' },
-    { '@type': 'City', name: 'Logan' },
     { '@type': 'City', name: 'Ipswich' },
   ],
   url: `https://cleaningduckaustralia.com.au/services/${service.slug}`,

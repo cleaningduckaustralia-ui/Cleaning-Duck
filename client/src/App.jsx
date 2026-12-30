@@ -12,6 +12,7 @@ import './styles/index.css';
 // Public pages (eager loaded for LCP)
 import HomePage from './pages/HomePage';
 import { AREAS } from './data/areasData';
+import { SUBURB_PAGES } from './data/suburbsData';
 
 // Lazy-loaded pages
 const ServicesPage            = lazy(() => import('./pages/ServicesPage'));
@@ -27,6 +28,7 @@ const ContactPage             = lazy(() => import('./pages/ContactPage'));
 const ChecklistPage           = lazy(() => import('./pages/ChecklistPage'));
 const PricesPage              = lazy(() => import('./pages/PricesPage'));
 const AreaPage                = lazy(() => import('./pages/AreaPage'));
+const SuburbPage              = lazy(() => import('./pages/SuburbPage'));
 const RequestQuotePage        = lazy(() => import('./pages/RequestQuotePage'));
 const NotFoundPage            = lazy(() => import('./pages/NotFoundPage'));
 
@@ -75,6 +77,9 @@ export const AppShell = () => (
           <Route path="/bond-cleaning-prices"                element={<PublicLayout><PricesPage /></PublicLayout>} />
           {AREAS.map((area) => (
             <Route key={area.path} path={area.path} element={<PublicLayout><AreaPage area={area} /></PublicLayout>} />
+          ))}
+          {SUBURB_PAGES.map((suburb) => (
+            <Route key={suburb.path} path={suburb.path} element={<PublicLayout><SuburbPage suburb={suburb} /></PublicLayout>} />
           ))}
           <Route path="/request-quote"                       element={<PublicLayout><RequestQuotePage /></PublicLayout>} />
           <Route path="*"                                    element={<PublicLayout><NotFoundPage /></PublicLayout>} />

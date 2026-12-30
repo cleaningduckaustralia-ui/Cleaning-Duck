@@ -1,8 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/common/SEOHead';
+import EstimateCTA from '../components/common/EstimateCTA';
+import SuburbLinks from '../components/common/SuburbLinks';
+import PriceEstimator from '../components/home/PriceEstimator';
 import QuickQuoteForm from '../components/home/QuickQuoteForm';
-import { EXTRA_PRICES, HOME_PRICES, PRICE_FAQS, PRICE_STATEMENT } from '../data/pricesData';
+import {
+  EXTRA_PRICES,
+  FIXED_VS_HOURLY,
+  HOME_PRICES,
+  INCLUDED_GROUPS,
+  PRICE_FACTORS,
+  PRICE_FAQS,
+  PRICE_STATEMENT,
+  PRICE_VARIES,
+  QUOTE_QUESTIONS,
+} from '../data/pricesData';
 import { BRAND, SERVICE_OPTIONS } from '../utils/constants';
 import { generateBreadcrumbSchema, generateFAQSchema } from '../utils/seoData';
 import { publicAsset } from '../utils/pathHelpers';
@@ -10,7 +23,7 @@ import { publicAsset } from '../utils/pathHelpers';
 const SITE = 'https://cleaningduckaustralia.com.au';
 const PATH = '/bond-cleaning-prices';
 const INCLUDED = ['Oven, stovetop and range hood', 'Cupboards inside and out', 'Windows, tracks and sills', 'Free re-clean guarantee'];
-const MAX_EXTRAS = 30;
+const PROMISES = ['100% Bond-Back Guarantee', 'GST included', 'Open 7 days', 'Price confirmed before you book'];
 
 const priceSchema = {
   '@context': 'https://schema.org',
@@ -31,36 +44,24 @@ const priceSchema = {
   },
 };
 
-const goToQuote = () => document.getElementById('quick-quote')?.scrollIntoView({ behavior: 'smooth' });
-
 const PricesPage = () => {
-  const [homeId, setHomeId] = useState('2-1');
-  const [counts, setCounts] = useState({});
-  const [estimate, setEstimate] = useState('');
-  const [quoteBeds, setQuoteBeds] = useState('');
+  const [quote, setQuote] = useState({ summary: '', beds: '' });
 
-  const home = HOME_PRICES.find((h) => h.id === homeId);
-  const chosen = EXTRA_PRICES.filter((x) => counts[x.id]);
-  const extras = chosen.reduce((sum, x) => sum + x.price * counts[x.id], 0);
-  const total = home.price && home.price + extras;
-
-  const step = (id, by) =>
-    setCounts((c) => ({ ...c, [id]: Math.min(MAX_EXTRAS, Math.max(0, (c[id] || 0) + by)) }));
-
-  const quoteFor = (h, withExtras) => {
-    const parts = [`${h.title}${h.price ? `, ${h.detail}` : ''} bond clean`];
-    if (withExtras) parts.push(...chosen.map((x) => `${x.title} x ${counts[x.id]}`));
-    const amount = h.price && h.price + (withExtras ? extras : 0);
-    setEstimate(`Your selection: ${parts.join(' + ')}. ${amount ? `Estimate: $${amount} including GST.` : 'Custom quote needed.'}`);
-    setQuoteBeds(h.beds);
-    goToQuote();
+  const startQuote = (next) => {
+    setQuote(next);
+    document.getElementById('quick-quote')?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const quotePackage = (h) => startQuote({
+    beds: h.beds,
+    summary: `Your selection: ${h.title}${h.price ? `, ${h.detail}` : ''} bond clean. ${h.price ? `Estimate: $${h.price} including GST.` : 'Custom quote needed.'}`,
+  });
 
   return (
     <>
       <SEOHead
-        title="Bond Cleaning Prices | From $450 Including GST"
-        description="Bond cleaning prices for Brisbane, the Gold Coast and Sunshine Coast: 1 bed $450, 2 bed $550, 3 bed $650, 4 bed $750, all including GST. Estimate yours."
+        title="Bond Cleaning Prices Brisbane | From $450 Including GST"
+        description="Bond cleaning price list for Brisbane, Logan, the Gold Coast and Sunshine Coast: 1 bed $450, 2 bed $550, 3 bed $650, 4 bed $750, including GST."
         keywords={['bond cleaning prices', 'bond cleaning prices Brisbane', 'end of lease cleaning prices', 'bond clean cost']}
         ogImage="/images/BondEnd of lease/cda-bond-10.jpg"
         canonical={PATH}
@@ -79,13 +80,17 @@ const PricesPage = () => {
           </div>
           <div className="container-custom relative z-10 text-center text-white">
             <h1 className="text-4xl md:text-6xl font-bold mb-4">Bond Cleaning Prices</h1>
-            <p className="text-white/90 text-lg max-w-2xl mx-auto">
-              Clear prices by home size across Brisbane, the Gold Coast and Sunshine Coast. GST is already included.
+            <p className="text-white/90 text-lg max-w-2xl mx-auto mb-8">
+              Clear prices by home size across Brisbane, Logan, the Gold Coast and Sunshine Coast. GST is already included.
             </p>
+            <EstimateCTA onDark />
+            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white">
+              {PROMISES.map((p) => <li key={p}><span className="mr-1.5 text-orange-300" aria-hidden="true">✓</span>{p}</li>)}
+            </ul>
           </div>
         </div>
 
-        <section className="section bg-neutral-50" aria-labelledby="packages-heading">
+        <section className="section bg-white" aria-labelledby="packages-heading">
           <div className="container-custom">
             <h2 id="packages-heading" className="section-title text-center">Prices by property size</h2>
             <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -102,95 +107,127 @@ const PricesPage = () => {
                       <li key={item} className="flex gap-2.5"><span className="text-green-700 font-bold" aria-hidden="true">✓</span>{item}</li>
                     ))}
                   </ul>
-                  <button type="button" onClick={() => quoteFor(h, false)} className="btn-outline-primary w-full mt-auto">
-                    {h.price ? `Get a ${h.title.toLowerCase()} quote` : 'Ask for a quote'}
+                  <button type="button" onClick={() => quotePackage(h)} className="btn-outline-primary w-full mt-auto">
+                    {h.price ? `Book a ${h.title.toLowerCase()} clean` : 'Ask for a quote'}
                   </button>
                 </article>
               ))}
             </div>
-            <p className="mt-8 max-w-3xl mx-auto text-center text-neutral-700 leading-relaxed">{PRICE_STATEMENT}</p>
-            <p className="mt-3 max-w-3xl mx-auto text-center text-sm text-neutral-600">
-              Prices are based on a property in average condition. See{' '}
-              <Link to="/checklist" className="text-orange-700 underline underline-offset-4">everything included in the clean</Link>.
+            <p className="mt-8 max-w-3xl mx-auto rounded-2xl border border-orange-200 bg-orange-50 px-6 py-4 text-center font-semibold text-neutral-900">
+              {PRICE_VARIES}
+            </p>
+            <p className="mt-4 max-w-3xl mx-auto text-center text-neutral-700 leading-relaxed">{PRICE_STATEMENT}</p>
+          </div>
+        </section>
+
+        <PriceEstimator onQuote={startQuote} />
+        <QuickQuoteForm estimate={quote.summary} defaultService={SERVICE_OPTIONS[0]} defaultBedrooms={quote.beds} />
+
+        <section className="section bg-white" aria-labelledby="list-heading">
+          <div className="container-custom max-w-5xl">
+            <h2 id="list-heading" className="section-title">Full price list</h2>
+            <div className="mt-8 grid gap-10 lg:grid-cols-2">
+              <table className="w-full self-start text-left">
+                <caption className="pb-3 text-left text-lg font-bold text-neutral-900">Bond cleaning</caption>
+                <thead className="sr-only"><tr><th scope="col">Home</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  {HOME_PRICES.map((h) => (
+                    <tr key={h.id} className="border-t border-neutral-200">
+                      <th scope="row" className="py-3 pr-4 font-semibold text-neutral-900">
+                        {h.title}{h.price && <span className="block text-sm font-normal text-neutral-600">{h.detail}</span>}
+                      </th>
+                      <td className="py-3 text-right font-bold text-orange-700 whitespace-nowrap">{h.price ? `$${h.price}` : 'Custom quote'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table className="w-full self-start text-left">
+                <caption className="pb-3 text-left text-lg font-bold text-neutral-900">Optional extras</caption>
+                <thead className="sr-only"><tr><th scope="col">Extra</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  {EXTRA_PRICES.map((x) => (
+                    <tr key={x.id} className="border-t border-neutral-200">
+                      <th scope="row" className="py-3 pr-4 font-semibold text-neutral-900">
+                        {x.title}<span className="block text-sm font-normal text-neutral-600">{x.note}</span>
+                      </th>
+                      <td className="py-3 text-right font-bold text-orange-700 whitespace-nowrap">
+                        ${x.price} <span className="text-sm font-medium text-neutral-600">per {x.unit}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-6 text-sm text-neutral-600">All prices are in Australian dollars and include GST. {PRICE_VARIES}</p>
+          </div>
+        </section>
+
+        <section className="section bg-neutral-50" aria-labelledby="included-heading">
+          <div className="container-custom">
+            <h2 id="included-heading" className="section-title">What&apos;s included in every bond clean</h2>
+            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {INCLUDED_GROUPS.map((g) => (
+                <div key={g.title}>
+                  <h3 className="border-b-2 border-orange-600 pb-2 text-lg font-bold text-neutral-900">{g.title}</h3>
+                  <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
+                    {g.items.map((item) => (
+                      <li key={item} className="flex gap-2.5"><span className="text-green-700 font-bold" aria-hidden="true">✓</span>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <Link to="/checklist" className="btn-outline-primary mt-10">See the full checklist</Link>
+          </div>
+        </section>
+
+        <section className="section bg-white" aria-labelledby="factors-heading">
+          <div className="container-custom max-w-5xl">
+            <h2 id="factors-heading" className="section-title">What can change the price</h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-3">
+              {PRICE_FACTORS.map((f) => (
+                <div key={f.title}>
+                  <h3 className="mb-2 text-lg font-bold text-neutral-900">{f.title}</h3>
+                  <p className="leading-relaxed text-neutral-600">{f.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="mt-16 text-3xl font-bold text-neutral-900">Fixed price or hourly rate?</h2>
+            <p className="mt-3 max-w-3xl text-neutral-600">We quote a fixed price, so you know the cost before the day.</p>
+            <div className="mt-6 overflow-x-auto">
+              <table className="w-full min-w-[34rem] text-left text-sm">
+                <thead>
+                  <tr className="border-b-2 border-orange-600 text-neutral-900">
+                    <th scope="col" className="py-3 pr-4"><span className="sr-only">Compare</span></th>
+                    <th scope="col" className="py-3 pr-4 text-base">Our fixed price</th>
+                    <th scope="col" className="py-3 text-base">Typical hourly rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {FIXED_VS_HOURLY.map((r) => (
+                    <tr key={r.point} className="border-b border-neutral-200 align-top">
+                      <th scope="row" className="py-4 pr-4 font-semibold text-neutral-900">{r.point}</th>
+                      <td className="py-4 pr-4 text-neutral-800">{r.fixed}</td>
+                      <td className="py-4 text-neutral-600">{r.hourly}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h2 className="mt-16 text-3xl font-bold text-neutral-900">Four questions to ask when you compare quotes</h2>
+            <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
+              {QUOTE_QUESTIONS.map((q) => <li key={q} className="border-t border-neutral-200 py-4 text-neutral-800">{q}</li>)}
+            </ul>
+            <p className="mt-4 text-neutral-700">
+              Read more about{' '}
+              <Link to="/blog/bond-cleaning-cost-brisbane" className="text-orange-700 underline underline-offset-4">what changes the price of a bond clean</Link>.
             </p>
           </div>
         </section>
 
-        <section className="section bg-white" aria-labelledby="extras-heading">
-          <div className="container-custom max-w-5xl">
-            <h2 id="extras-heading" className="section-title">Optional extras</h2>
-            <ul className="mt-8 grid sm:grid-cols-2 gap-x-12">
-              {EXTRA_PRICES.map((x) => (
-                <li key={x.id} className="flex items-center gap-4 py-5 border-b border-neutral-200">
-                  <span className="text-2xl" aria-hidden="true">{x.icon}</span>
-                  <span className="flex-1">
-                    <span className="block font-semibold text-neutral-900">{x.title}</span>
-                    <span className="block text-sm text-neutral-600">{x.note}</span>
-                  </span>
-                  <span className="text-right text-orange-700 font-bold text-lg whitespace-nowrap">
-                    ${x.price} <span className="text-sm font-medium text-neutral-600">per {x.unit}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="section bg-neutral-50" aria-labelledby="calculator-heading">
-          <div className="container-custom max-w-5xl">
-            <h2 id="calculator-heading" className="section-title">Estimate your price</h2>
-            <div className="mt-8 grid lg:grid-cols-5 gap-8 items-start">
-              <div className="lg:col-span-3 space-y-8">
-                <fieldset>
-                  <legend className="font-semibold text-neutral-900 mb-3">Your home</legend>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {HOME_PRICES.map((h) => (
-                      <label
-                        key={h.id}
-                        className={`cursor-pointer rounded-xl border-2 p-3 bg-white focus-within:ring-2 focus-within:ring-orange-500 focus-within:ring-offset-2 ${homeId === h.id ? 'border-orange-600' : 'border-neutral-200 hover:border-orange-300'}`}
-                      >
-                        <input type="radio" name="home-size" value={h.id} checked={homeId === h.id} onChange={() => setHomeId(h.id)} className="sr-only" />
-                        <span className="block font-semibold text-neutral-900 text-sm">{h.title}</span>
-                        <span className="block text-xs text-neutral-600">{h.price ? h.detail : 'Custom quote'}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset>
-                  <legend className="font-semibold text-neutral-900 mb-1">Extras</legend>
-                  {EXTRA_PRICES.map((x) => (
-                    <div key={x.id} className="flex items-center justify-between gap-4 py-3 border-b border-neutral-200">
-                      <span className="text-sm text-neutral-800">{x.title} <span className="block text-xs text-neutral-600">${x.price} per {x.unit}</span></span>
-                      <span className="flex items-center gap-2">
-                        <button type="button" onClick={() => step(x.id, -1)} disabled={!counts[x.id]} aria-label={`Remove one: ${x.title}`} className="w-11 h-11 rounded-xl border border-neutral-300 bg-white text-xl disabled:opacity-40">−</button>
-                        <output className="w-8 text-center font-semibold tabular-nums" aria-label={`${x.title}, number of ${x.unit}s`}>{counts[x.id] || 0}</output>
-                        <button type="button" onClick={() => step(x.id, 1)} aria-label={`Add one: ${x.title}`} className="w-11 h-11 rounded-xl border border-neutral-300 bg-white text-xl">+</button>
-                      </span>
-                    </div>
-                  ))}
-                </fieldset>
-              </div>
-
-              <div className="lg:col-span-2 lg:sticky lg:top-24 rounded-3xl bg-white border border-orange-200 shadow-soft p-7">
-                <p className="text-sm font-semibold text-neutral-600">Your estimate</p>
-                <p className="mt-1 text-4xl font-bold text-orange-700" aria-live="polite">{total ? `$${total}` : 'Custom quote'}</p>
-                {total && <p className="text-sm text-neutral-600">including GST</p>}
-                <ul className="mt-5 space-y-2 text-sm text-neutral-700">
-                  <li className="flex justify-between gap-4"><span>{home.title} bond clean</span><span>{home.price ? `$${home.price}` : 'Quoted'}</span></li>
-                  {chosen.map((x) => (
-                    <li key={x.id} className="flex justify-between gap-4"><span>{x.title} × {counts[x.id]}</span><span>${x.price * counts[x.id]}</span></li>
-                  ))}
-                </ul>
-                <button type="button" onClick={() => quoteFor(home, true)} className="btn-primary w-full mt-6">Get this quoted</button>
-                <p className="mt-4 text-xs text-neutral-600">A guide for standard sizes in average condition. We confirm your price before you book.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <QuickQuoteForm estimate={estimate} defaultService={SERVICE_OPTIONS[0]} defaultBedrooms={quoteBeds} />
-
-        <section className="section bg-white" aria-labelledby="price-faq-heading">
+        <section className="section bg-neutral-50" aria-labelledby="price-faq-heading">
           <div className="container-custom max-w-3xl">
             <h2 id="price-faq-heading" className="section-title mb-8">Price questions</h2>
             <dl className="space-y-6">
@@ -201,12 +238,10 @@ const PricesPage = () => {
                 </div>
               ))}
             </dl>
-            <p className="mt-10 text-neutral-700">
-              Comparing quotes? Read{' '}
-              <Link to="/blog/bond-cleaning-cost-brisbane" className="text-orange-700 underline underline-offset-4">what changes the price of a bond clean</Link>.
-            </p>
           </div>
         </section>
+
+        <SuburbLinks title="Bond cleaning in your suburb" />
       </main>
     </>
   );

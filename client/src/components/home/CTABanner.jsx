@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import EstimateCTA from '../common/EstimateCTA';
 import { BRAND } from '../../utils/constants';
 
 const CTABanner = () => (
@@ -15,23 +15,16 @@ const CTABanner = () => (
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <div className="text-5xl mb-4">🛡️</div>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Need a Bond, Post Construction or Pre Sale Clean?
+        <div className="text-5xl mb-4" aria-hidden="true">🦆</div>
+        <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+          Moving out? Cleaning Duck is here.
         </h2>
-        <p className="text-white/85 text-lg max-w-2xl mx-auto mb-8">
-          Backed by our 100% Bond-Back Guarantee. Get your free, upfront quote within 2 business hours.
+        <p className="text-white text-lg max-w-2xl mx-auto mb-8">
+          You pack the boxes, let us handle the cleaning. Every bond clean is backed by our 100% Bond-Back Guarantee.
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link to="/request-quote" className="btn bg-white text-accent hover:bg-neutral-100 shadow-lg font-bold btn-lg w-full sm:w-auto">
-            Get Free Quote
-          </Link>
-          <a href={BRAND.phoneHref.primary} className="btn border-2 border-white text-white hover:bg-white hover:text-accent btn-lg w-full sm:w-auto">
-            Call {BRAND.phone.primary}
-          </a>
-        </div>
-        <p className="text-white/70 text-sm mt-5">
-          ABN {BRAND.abn} · Brisbane, Gold Coast &amp; Sunshine Coast Suburbs
+        <EstimateCTA onDark buttonClass="btn bg-white text-orange-700 hover:bg-neutral-100 shadow-lg font-bold btn-lg w-full sm:w-auto" />
+        <p className="text-white/90 text-sm mt-5">
+          ABN {BRAND.abn} · Brisbane, Logan, Gold Coast &amp; Sunshine Coast
         </p>
       </motion.div>
     </div>

@@ -6,11 +6,11 @@ const SITE_NAME = 'Cleaning Duck Australia';
 const BASE_URL = 'https://cleaningduckaustralia.com.au';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/images/BondEnd%20of%20lease/IMG_3067.jpg`;
 const DEFAULT_DESC =
-  'Trusted cleaning team in Brisbane, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning. Call 0430 614 643.';
+  'Trusted cleaning team in Brisbane, Logan, Gold Coast & Sunshine Coast with a 100% Bond-Back Guarantee. Specialists in Bond / End of Lease Cleaning, Post Construction Cleaning, Pre Sale Cleaning, plus Carpet & Upholstery Cleaning. Call 0430 614 643.';
 
 const buildTitle = (rawTitle) => {
   if (!rawTitle) {
-    return `Bond Cleaning Brisbane & Gold Coast | ${SITE_NAME}`;
+    return 'Bond Cleaning Brisbane, Logan & Gold Coast | Cleaning Duck';
   }
   if (rawTitle.includes(SITE_NAME)) return rawTitle;
   // Google cuts titles off at roughly 60 characters, so only add the name when it fits.
@@ -95,9 +95,9 @@ const SEOHead = ({
       <meta name="twitter:image" content={ogImg} />
       <meta name="twitter:image:alt" content={title || SITE_NAME} />
 
-      {/* ── Geo Meta (Local SEO — Brisbane, Gold Coast & Sunshine Coast) ─── */}
+      {/* ── Geo Meta (Local SEO — Brisbane, Logan, Gold Coast & Sunshine Coast) ─── */}
       <meta name="geo.region" content="AU-QLD" />
-      <meta name="geo.placename" content="Brisbane, Gold Coast, Sunshine Coast, Queensland, Australia" />
+      <meta name="geo.placename" content="Brisbane, Logan, Gold Coast, Sunshine Coast, Queensland, Australia" />
       <meta name="geo.position" content="-27.4705;153.0260" />
       <meta name="ICBM" content="-27.4705, 153.0260" />
 
@@ -108,7 +108,7 @@ const SEOHead = ({
 
       {/* Business info for AI crawlers */}
       <meta name="business:contact_data:phone_number" content="+61430614643" />
-      <meta name="business:contact_data:locality" content="Brisbane, Gold Coast, Sunshine Coast" />
+      <meta name="business:contact_data:locality" content="Brisbane, Logan, Gold Coast, Sunshine Coast" />
       <meta name="business:contact_data:region" content="QLD" />
       <meta name="business:contact_data:country_name" content="Australia" />
 

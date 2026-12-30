@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SEOHead from '../components/common/SEOHead';
+import { SuburbTag } from '../components/common/SuburbLinks';
 import QuoteFormSection from '../components/home/QuoteFormSection';
 import { BRAND, SUBURB_REGIONS } from '../utils/constants';
 import { generateBreadcrumbSchema, generateFAQSchema, generateDetailedServiceSchema } from '../utils/seoData';
@@ -32,7 +33,7 @@ const postBuildFaqs = [
   },
   {
     question: 'How soon after trades finish can you clean?',
-    answer: 'We recommend booking once all messy trades (plastering, sanding, painting, tiling) are complete so dust does not resettle. We offer rapid same-week scheduling across Brisbane, Gold Coast, and the Sunshine Coast.',
+    answer: 'We recommend booking once all messy trades (plastering, sanding, painting, tiling) are complete so dust does not resettle. We offer rapid same-week scheduling across Brisbane, Logan, Gold Coast, and the Sunshine Coast.',
   },
   {
     question: 'Are your products safe on brand-new stone benchtops, tapware, and timber floors?',
@@ -47,7 +48,7 @@ const PostConstructionPage = () => {
   const serviceObj = {
     title: 'Post Construction Cleaning',
     slug: 'post-construction-cleaning',
-    shortDescription: 'Specialist post-construction and builder handover cleaning across Brisbane, Gold Coast & Sunshine Coast.',
+    shortDescription: 'Specialist post-construction and builder handover cleaning across Brisbane, Logan, Gold Coast & Sunshine Coast.',
     image: 'https://cleaningduckaustralia.com.au/images/Post%20construction/cda-post-01.jpg',
     features: features.map((f) => f.title),
     serviceAreas: BRAND.serviceAreas,
@@ -62,8 +63,8 @@ const PostConstructionPage = () => {
   return (
     <>
       <SEOHead
-        title="Post Construction & Builders Cleaning Brisbane, Gold Coast"
-        description="Post construction and builders cleaning in Brisbane, the Gold Coast and Sunshine Coast. We remove dust, paint, stickers and grout haze before handover."
+        title="Post Construction Cleaning Brisbane, Logan & Gold Coast"
+        description="Post construction and builders cleaning in Brisbane, Logan, the Gold Coast and Sunshine Coast. We remove dust, paint, stickers and grout haze before handover."
         keywords={[
           'post construction cleaning Brisbane',
           'builder clean Brisbane',
@@ -103,7 +104,7 @@ const PostConstructionPage = () => {
             Post-Construction Cleaning
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="service-description text-white/80 text-lg max-w-2xl mx-auto mb-8">
-            Transform your freshly built or renovated property from a work zone into a spotless, handover-ready home across Brisbane, Gold Coast &amp; Sunshine Coast.
+            Transform your freshly built or renovated property from a work zone into a spotless, handover-ready home across Brisbane, Logan, Gold Coast &amp; Sunshine Coast.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/request-quote" className="btn-primary btn-lg">Get a Free Quote</Link>
@@ -219,7 +220,7 @@ const PostConstructionPage = () => {
         <div className="container-custom">
           <div className="text-center mb-10">
             <span className="section-label">Queensland Coverage</span>
-            <h2 className="section-title mt-2">Post-Construction Coverage Across Brisbane, Gold Coast &amp; Sunshine Coast</h2>
+            <h2 className="section-title mt-2">Post-Construction Coverage Across Brisbane, Logan, Gold Coast &amp; Sunshine Coast</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {SUBURB_REGIONS.map((region) => (
@@ -228,9 +229,7 @@ const PostConstructionPage = () => {
                 <p className="text-xs text-neutral-500 mb-4">{region.shortDesc}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {region.suburbs.map((suburb) => (
-                    <span key={suburb} className="text-xs px-2.5 py-1 rounded-full bg-orange-50 text-neutral-700 border border-orange-100">
-                      {suburb}
-                    </span>
+                    <SuburbTag key={suburb} name={suburb} className="bg-orange-50" />
                   ))}
                 </div>
               </div>
@@ -308,7 +307,7 @@ const PostConstructionPage = () => {
             <span className="text-4xl mb-4 block">🏗️</span>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Build?</h2>
             <p className="text-white/80 text-lg max-w-xl mx-auto mb-8">
-              Contact us today for a free, no-obligation quote across Brisbane, Gold Coast &amp; Sunshine Coast. We work around builder timelines and accommodate same-week handovers.
+              Contact us today for a free, no-obligation quote across Brisbane, Logan, Gold Coast &amp; Sunshine Coast. We work around builder timelines and accommodate same-week handovers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/request-quote" className="bg-white text-blue-900 font-bold px-8 py-3.5 rounded-2xl hover:bg-blue-50 transition-colors">

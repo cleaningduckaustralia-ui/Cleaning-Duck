@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
 import { publicAsset } from '../../utils/pathHelpers';
+import EstimateCTA from '../common/EstimateCTA';
 
 const features = [
   {
@@ -20,7 +21,7 @@ const features = [
       </svg>
     ),
     title: 'REIQ-Approved Bond Checklists',
-    description: 'Every bond clean follows real estate agency standards across Brisbane, Gold Coast & Sunshine Coast from oven to skirting boards.',
+    description: 'Every bond clean follows real estate agency standards across Brisbane, Logan, Gold Coast & Sunshine Coast from oven to skirting boards.',
   },
   {
     icon: (
@@ -129,7 +130,7 @@ const WhyChooseUs = () => {
               Your Bond, Post Construction &amp; Pre Sale Specialists
             </h2>
             <p className="text-neutral-500 leading-relaxed mb-8" data-speakable="true">
-              Cleaning Duck Australia is recognised across Brisbane, Gold Coast, and the Sunshine Coast
+              Cleaning Duck Australia is recognised across Brisbane, Logan, Gold Coast, and the Sunshine Coast
               as a trusted <strong>cleaning team</strong> backed by a{' '}
               <strong>100% Bond-Back Guarantee</strong>, as well as a trusted partner for{' '}
               <strong>Post Construction Cleaning</strong>, <strong>Pre Sale Cleaning</strong>,
@@ -156,9 +157,10 @@ const WhyChooseUs = () => {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link to="/request-quote" className="btn-primary text-center">Get Free Bond Quote</Link>
-              <Link to="/services/end-of-lease-cleaning" className="btn-outline-primary text-center">See Bond Checklist</Link>
+            <div className="mt-8">
+              <EstimateCTA align="left" buttonClass="btn-primary">
+                <Link to="/checklist" className="btn-outline-primary text-center">See Bond Checklist</Link>
+              </EstimateCTA>
             </div>
           </motion.div>
         </div>
